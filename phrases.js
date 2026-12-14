@@ -470,6 +470,100 @@ Without community there is no liberation. | Audre Lorde | D | freedom, devotion
 Wha gawn bad a maanin, cyaan kum gud a evelin. | Jamaican proverb (National Library of Jamaica) | L | warning, grief | when something started wrong and can't be patched now
 If yu noh mash ants, yu noh fine him guts. | Jamaican proverb (National Library of Jamaica) | L | judgment | when you only learn who someone is once you're close
 Big blanket mek man sleep late. | Jamaican proverb (National Library of Jamaica) | L | warning, wit | when comfort is making someone lazy
+Wha rain can't full, dew can't full. | Guyanese proverb (Brown Girl Magazine) | L | judgment, wit | when the big try already failed
+Nah tek fiyah stick ah night for wha you can see in the day. | Guyanese proverb (Brown Girl Magazine) | L | warning, wit | when someone ignores what's plain in front of them
+Who does eat fiyah does shit cold. | Guyanese proverb (Brown Girl Magazine) | L | warning, menace | when someone wouldn't listen
+Cat foot soft but he does scratch hard. | Guyanese proverb (Brown Girl Magazine) | L | warning, menace | when someone sweet is underestimated
+If oil ah float, watah deh ah bottom. | Guyanese proverb (Brown Girl Magazine) | L | wit, judgment | when one small sign gives the whole thing away
+After laugh come cry. | Guyanese proverb (Brown Girl Magazine) | L | ache, warning | when joy feels too good to last
+Every bush ah man night time. | Guyanese proverb (Brown Girl Magazine) | L | ache, wit | when fear is making everything look bigger
+Fish and cast-net nah friend. | Guyanese proverb (Brown Girl Magazine) | L | judgment, wit | when two people will never get along
+One one dutty does mek dam. | Guyanese proverb (Brown Girl Magazine) | L | faith, wit | when small steps are adding up
+Moon ah run till daylight ketch am. | Guyanese proverb (Brown Girl Magazine) | L | warning, menace | when someone thinks they got away with it
+Nah every big head get sense. | Guyanese proverb (Brown Girl Magazine) | L | wit, judgment | when someone looks smart but isn't
+Nah tek yuh mattie eye fuh see. | Guyanese proverb (Brown Girl Magazine) | L | wit, freedom | when you're hearing it secondhand
+Nah put all two foot in di river if yuh want see how deep. | Guyanese proverb (Brown Girl Magazine) | L | warning, wit | when you're about to go all in too fast
+Turtle nah want trouble, mek he walk with he house pon he back. | Guyanese proverb (Brown Girl Magazine) | L | wit, warning | when you're carrying your own protection
+If you nah hear, you guh feel. | Guyanese proverb (Brown Girl Magazine) | L | warning, menace | when someone won't take the warning
+All skin teeth nah laugh. | Guyanese proverb (Brown Girl Magazine) | L | warning, judgment | when someone's smile doesn't sit right
+Monkey turn captain. | Guyanese proverb (Brown Girl Magazine) | L | wit, judgment | when a clown just got put in charge
+If meh bin know, always deh behind di door. | Guyanese proverb (Brown Girl Magazine) | L | wit, judgment | when someone says they didn't know
+Sorry fah magga dog, magga dog turn round bite you. | Guyanese proverb (Brown Girl Magazine) | L | warning, ache | when kindness got bitten
+When man mek sugar, he mattie ah suck am. | Guyanese proverb (Brown Girl Magazine) | L | wit, judgment | when people show up only for the sweet part
+You tell Tara and Tara tell Tara. | Guyanese proverb (Brown Girl Magazine) | L | wit, warning | when you know a secret won't stay one
+Wha does hurt eye does mek nose run watah. | Guyanese proverb (Brown Girl Magazine) | L | tenderness, ache | when one of yours gets hurt and you feel it
+Wha sweet ah goat mouth does sour he backside. | Guyanese proverb (Brown Girl Magazine) | L | warning, wit | when pleasure now will cost later
+When bird fly too fast, he pass he nest. | Guyanese proverb (Brown Girl Magazine) | L | warning, longing | when you're moving too fast to land
+One man money mek too much man cry. | Guyanese proverb (Brown Girl Magazine) | L | judgment, wit | when the money brings out the mourners
+Yuh diggin hole to fill hole. | Guyanese proverb (Brown Girl Magazine) | L | wit, judgment | when the fix is making it worse
+Gi Jack he jacket. | Guyanese proverb (Brown Girl Magazine) | L | pride, judgment | when someone deserves their credit
+Good livin nah long life. | Guyanese proverb (Brown Girl Magazine) | L | wit, warning | when comfort is mistaken for health
+Nah cut yuh nose fuh spile yuh face. | Guyanese proverb (Brown Girl Magazine) | L | warning, wit | when anger is about to hurt you more than them
+Ole fiyah does ketch flame quick. | Guyanese proverb (Brown Girl Magazine) | L | longing, hunger | when an old love is warming back up
+If dutty deh ah roof top, yuh barrel ah ketch am. | Guyanese proverb (Brown Girl Magazine) | L | warning, judgment | when children are picking up what they see
+Easy snake does bite hot. | Guyanese proverb (Brown Girl Magazine) | L | menace, warning | when the quiet one is the danger
+If snake bite ya and yuh see lizard, yuh does run. | Guyanese proverb (Things Guyana) | L | ache, warning | when an old hurt makes you jumpy
+When ya hand in lion mouth, tek time draw it out. | Guyanese proverb (Things Guyana) | L | warning, wit | when you're in danger and need to move careful
+Wanti all, getti none. | Guyanese proverb (Things Guyana) | L | warning, wit | when greed is about to cost everything
+Cockroach nah get no right in fowl party. | Guyanese proverb (Things Guyana) | L | warning, judgment | when someone is where they don't belong
+New broom sweep clean, but old broom know de corner. | Guyanese proverb (Things Guyana) | L | pride, wit | when the new thing is shiny but the old one knows
+Cold water does cool hot iron. | Guyanese proverb (Things Guyana) | L | tenderness, wit | when somebody needs to calm down
+Empty barrel mek de most noise. | Guyanese proverb (Things Guyana) | L | judgment, wit | when the loudest person knows the least
+Yuh gon learn, either in joke or in cry. | Guyanese proverb (Things Guyana) | L | warning, menace | when a lesson is coming either way
+Every bread have a cheese. | Trinidadian saying (Matador Network) | L | tenderness, wit | when someone thinks nobody's meant for them
+Yuh cyah make love on hungry belly. | Trinidadian saying (Matador Network) | L | wit, judgment | when love is trying to pay the rent
+To boil down like bhaji. | Trinidadian saying (Matador Network) | L | wit, tenderness | when someone's rage suddenly goes soft
+Higher monkey climb, the more he show he ass. | Trinidadian saying (Matador Network) | L | judgment, wit | when success is showing who someone really is
+Playing dead to ketch corbeau alive. | Trinidadian saying (Matador Network) | L | menace, wit | when you're letting them think you don't know
+Yuh cyah play mas if yuh fraid powder. | Trinidadian saying (Matador Network) | L | defiance, swagger | when someone wants the fun but not the mess
+When yuh neighbor house on fire, wet yours. | Trinidadian saying (Matador Network) | L | warning, wit | when trouble is next door
+When de mark buss. | Trinidadian saying (Matador Network) | L | menace, wit | when the secret finally comes out
+Crapaud smoke yuh pipe. | Trinidadian saying (Matador Network) | L | menace, wit | when someone is in deep trouble now
+Take in front before in front take yuh. | Trinidadian saying (Matador Network) | L | warning, wit | when it's better to confess first
+Dog doh make cat. | Trinidadian saying (Matador Network) | L | wit, judgment | when the child is just like the parent
+Yuh fadder is a glassmaker or wha? | Trinidadian saying (Matador Network) | L | wit, swagger | when someone is blocking your view
+I wasn't invited to the wedding so doh invite me to the funeral. | Trinidadian saying (Matador Network) | L | defiance, ache | when they left you out and now they need you
+Hog run for him life, dog run for him character. | Bahamian proverb (Wikiquote) | L | wit, judgment | when everyone is running for different reasons
+Dead hog no fear boiling water. | Bahamian proverb (Wikiquote) | L | defiance, grief | when there's nothing left to lose
+Cockroach nebber so drunk he no crossy fowl-yard. | Bahamian proverb (Wikiquote) | L | wit, warning | when even reckless people know their limits
+When cockroach gib dance, him no ax fowl. | Bahamian proverb (Wikiquote) | L | warning, wit | when the invitation has a motive
+Ole firestick no hard fo catch. | Bahamian proverb (Wikiquote) | L | longing, hunger | when an old flame is easy to light
+Fattening frog for snake. | Bahamian proverb (Wikiquote) | L | warning, ache | when you're feeding someone who'll turn on you
+Fisherman never smell he own basket. | Bahamian proverb (Wikiquote) | L | judgment, wit | when someone can't see their own faults
+Some man bu'n dem hand when they only mean to warm dem. | Bahamian proverb (Wikiquote) | L | ache, warning | when good intentions got you burned
+Stone at sea bottom no know sun hot. | Bahamian proverb (Wikiquote) | L | judgment, ache | when someone comfortable judges your struggle
+Spider and fly no make bargain. | Bahamian proverb (Wikiquote) | L | menace, warning | when there's no deal with someone who wants to eat you
+Greedy choke puppy. | Bahamian proverb (Wikiquote) | L | warning, wit | when greed is about to backfire
+Hungry fowl wake soon. | Bahamian proverb (Wikiquote) | L | hunger, pride | when need is getting you up early
+Trouble nebber blow shell. | Bahamian proverb (Wikiquote) | L | warning, ache | when trouble came with no warning
+Cuss cuss no bore hole in skin. | Bahamian proverb (Wikiquote) | L | defiance, swagger | when their words can't touch you
+Sleep hab no massa. | Bahamian proverb (Wikiquote) | L | freedom, tenderness | when rest comes on its own time
+Hot needle burn thread. | Bahamian proverb (Wikiquote) | L | warning, wit | when rushing is ruining it
+Shoe know if stocking hab hole. | Bahamian proverb (Wikiquote) | L | ache, solitude | when only you know what's really wrong
+Lizard no plant corn but him hab plenty. | Bahamian proverb (Wikiquote) | L | judgment, wit | when someone eats without working
+Seven year no nough to wash speckle off guinea hen' back. | Bahamian proverb (Wikiquote) | L | judgment, wit | when someone will never change
+Hand go, hand come. | Bahamian proverb (Wikiquote) | L | faith, warning | when what you give comes back
+Rain nebber fall at one man door. | Bahamian proverb (Wikiquote) | L | tenderness, faith | when you feel like you're the only one suffering
+Wha sweeten yu mouth goin bitter yu tail. | Bahamian proverb (Wikiquote) | L | warning, wit | when the flattery is too sweet
+When you think is bush, is people. | Vincentian proverb (One News St Vincent) | L | warning, wit | when you think no one is watching
+Hog been ask e moma why e mouth long so, e moma say wait, your time ah come. | Vincentian proverb (One News St Vincent) | L | wit, warning | when a young one judges what they haven't lived
+Throw sprat to catch whale. | Vincentian proverb (One News St Vincent) | L | menace, wit | when a small bait will draw out the big truth
+Mouth open, story jump out. | Vincentian proverb (One News St Vincent) | L | wit, warning | when someone talks too freely
+What is a joke for school children might be death for the crapaud. | Vincentian proverb (One News St Vincent) | L | ache, warning | when your joke is somebody else's wound
+See me and come live with me are two different things. | Vincentian proverb (One News St Vincent) | L | judgment, wit | when you only know them from a distance
+Take time and kill ants and you will find its belly. | Vincentian proverb (One News St Vincent) | L | faith, pride | when patience will get you there
+Mother prime say it won't always be so. | Vincentian proverb (One News St Vincent) | L | faith, tenderness | when it's hard right now
+Where horse reach, donkey go reach. | Vincentian proverb (One News St Vincent) | L | defiance, pride | when they think you can't get where they are
+One day go be conquer day. | Vincentian proverb (One News St Vincent) | L | defiance, faith | when you've been held down too long
+Today for you, tomorrow for me. | Vincentian proverb (One News St Vincent) | L | faith, menace | when it's their turn now but yours is coming
+Weh eye nah see, heart nah grieve. | Vincentian proverb (One News St Vincent) | L | ache, tenderness | when not knowing is mercy
+Moon run until day catch um. | Vincentian proverb (One News St Vincent) | L | warning, menace | when the lie is running out of night
+All fish does bite but shark does get the blame. | Vincentian proverb (One News St Vincent) | L | ache, judgment | when you're blamed for what everyone does
+What does not kill, will fatten. | Vincentian proverb (One News St Vincent) | L | defiance, rebirth | when the hard thing is making you stronger
+Pot ah tell kettle e batty black. | Vincentian proverb (One News St Vincent) | L | wit, judgment | when someone criticizes what they do too
+Fool ah talk, but nah fool ah listen. | Vincentian proverb (One News St Vincent) | L | wit, judgment | when you hear nonsense but take the lesson
+What done gone bad ah marning can't come good ah evening. | Vincentian proverb (One News St Vincent) | L | ache, judgment | when it started wrong
+Pickney who nah hear go drink hot water without sugar. | Vincentian proverb (One News St Vincent) | L | warning, wit | when a child won't listen
 `;
 const norm=s=>s.toLowerCase().replace(/\s+/g,' ').trim();
 const hid=s=>{let h=5381;for(const c of norm(s))h=((h<<5)+h+c.codePointAt(0))>>>0;return 's'+h.toString(36)};
