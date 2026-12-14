@@ -460,6 +460,16 @@ If you sing of beauty though alone in the heart of the desert you will have an a
 This is a terrible hour, but it is often that darkest point which precedes the rise of day. | Charlotte Brontë, Shirley | D | faith, rebirth
 Yu cyaan sidung pahn cow bak cuss cow kin. | Jamaican proverb (National Library of Jamaica) | L | judgment, warning | when someone bad-mouths the one who's carrying them
 Payshent man ride danki. | Jamaican proverb (National Library of Jamaica) | L | faith | when you're waiting your turn and you know it's coming
+A truth is to be known always, to be uttered sometimes. | Kahlil Gibran, Sand and Foam | D | judgment, solitude
+At times the hiding (shame) overpowers the knowing (passion). | Marina Tsvetaeva | D | ache, hunger
+As a rule, be more. | Ocean Vuong, On Earth We're Briefly Gorgeous | D | pride, freedom
+Remember: The rules, like streets, can only take you to known places. | Ocean Vuong, On Earth We're Briefly Gorgeous | D | freedom, defiance
+Every day you play with the light of the universe. | Pablo Neruda, Twenty Love Poems | D | wonder, devotion
+I am the darker brother. | Langston Hughes, I, Too | D | pride
+Without community there is no liberation. | Audre Lorde | D | freedom, devotion
+Wha gawn bad a maanin, cyaan kum gud a evelin. | Jamaican proverb (National Library of Jamaica) | L | warning, grief | when something started wrong and can't be patched now
+If yu noh mash ants, yu noh fine him guts. | Jamaican proverb (National Library of Jamaica) | L | judgment | when you only learn who someone is once you're close
+Big blanket mek man sleep late. | Jamaican proverb (National Library of Jamaica) | L | warning, wit | when comfort is making someone lazy
 `;
 const norm=s=>s.toLowerCase().replace(/\s+/g,' ').trim();
 const hid=s=>{let h=5381;for(const c of norm(s))h=((h<<5)+h+c.codePointAt(0))>>>0;return 's'+h.toString(36)};
