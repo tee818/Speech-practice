@@ -161,6 +161,66 @@ And if the world has ceased to hear you, / say to the silent earth: I flow. | Ra
 Nothing is more unbearable, once one has it, than freedom. | James Baldwin | D | freedom, ache
 everything is about reaching the ending except for the ending which is about wanting to go back to the start | fishandshesmygills on Tumblr | D | longing, grief
 your soul deserved sunlight | isa b. (shared in web weavings) | D | tenderness, grief
+The wonder is not that so many are ruined but that so many survive. | James Baldwin | D | grief, rebirth
+The sea rises, the light fails, lovers cling to each other and children cling to us. | James Baldwin, Nothing Personal | D | devotion, grief
+Love is a battle, love is a war; love is a growing up. | James Baldwin | D | devotion, ache
+Passion is terrifying, it can rock you, change you, bring your head under | James Baldwin, Just Above My Head | D | hunger, surrender
+without love, pleasure withers quickly, becomes a foul taste on the palate | James Baldwin, Just Above My Head | D | hunger, ache
+Everyone wishes to be loved, but, in the event, nearly no one can bear it. | James Baldwin, Tell Me How Long the Train's Been Gone | D | longing, ache
+Everyone desires love but also finds it impossible to believe that he deserves it. | James Baldwin, Tell Me How Long the Train's Been Gone | D | longing, ache
+if one can live with one's own pain, then one respects the pain of others | James Baldwin, Tell Me How Long the Train's Been Gone | D | tenderness, ache
+Love him and let him love you. | James Baldwin, Giovanni's Room | D | devotion, surrender
+Somebody, your father or mine, should have told us that not many people have ever died of love. | James Baldwin, Giovanni's Room | D | grief, wit
+People are trapped in history and history is trapped in them. | James Baldwin, Stranger in the Village | D | grief, judgment
+The betrayal of a belief is not the same thing as ceasing to believe. | James Baldwin | D | faith, ache
+Everything depends on how relentlessly one forces from experience the last drop, sweet or bitter | James Baldwin, Autobiographical Notes | D | hunger
+People pay for what they do, and, still more, for what they have allowed themselves to become. | James Baldwin, No Name in the Street | D | judgment, warning
+Despair is a sin. | James Baldwin | D | faith, defiance
+Perhaps the turning point in one's life is realizing that to be treated like a victim is not necessarily to become one. | James Baldwin | D | defiance, rebirth
+Maybe everything bad that happens to you makes you weaker, and so you can stand less and less. | James Baldwin, Giovanni's Room | D | ache, grief
+You wanna fly, you got to give up the shit that weighs you down. | Toni Morrison, Song of Solomon | D | freedom
+Freeing yourself was one thing; claiming ownership of that freed self was another. | Toni Morrison, Beloved | D | freedom, rebirth
+Love is or it ain't. Thin love ain't love at all. | Toni Morrison, Beloved | D | devotion, judgment
+Definitions belong to the definers, not the defined. | Toni Morrison, Beloved | D | defiance, pride
+Don't ever think I fell for you, or fell over you. I didn't fall in love, I rose in it. | Toni Morrison, Jazz | D | devotion, pride
+You your own best thing, Sethe. You are. | Toni Morrison, Beloved | D | tenderness, rebirth
+Like any artist without an art form, she became dangerous. | Toni Morrison, Sula | D | menace, hunger
+Love is never any better than the lover. | Toni Morrison, The Bluest Eye | D | judgment, ache
+The function of freedom is to free someone else. | Toni Morrison | D | freedom, devotion
+Me and you, we got more yesterday than anybody. We need some kind of tomorrow. | Toni Morrison, Beloved | D | longing, tenderness
+He wants to put his story next to hers. | Toni Morrison, Beloved | D | devotion, tenderness
+Sifting daylight dissolves the memory, turns it into dust motes floating in light. | Toni Morrison, Beloved | D | grief
+What difference do it make if the thing you scared of is real or not? | Toni Morrison | D | ache, warning
+i don't pay attention to the / world ending. / it has ended for me / many times / and began again in the morning. | Nayyirah Waheed, salt. | D | rebirth, grief
+i bleed every month. but do not die. how am i not magic. | Nayyirah Waheed, salt. | D | pride, wonder
+you broke the ocean in half to be here. only to meet nothing that wants you. | Nayyirah Waheed, salt. | D | grief, solitude
+both. i want to stay. i want to leave. i am three oceans away from my soul. | Nayyirah Waheed, salt. | D | longing, ache
+i have always been the woman of my dreams. | Nayyirah Waheed, salt. | D | pride, swagger
+can we speak in flowers. / it will be easier for me to understand. | Nayyirah Waheed, salt. | D | tenderness
+if someone does not want me it is not the end of the world. but if i do not want me. the world is nothing but endings. | Nayyirah Waheed, salt. | D | pride, ache
+you. / not wanting me. / was / the beginning of me / wanting myself. | Nayyirah Waheed, salt. | D | rebirth, pride
+poetry. / is the fire leaving my body. | Nayyirah Waheed, salt. | D | hunger
+she asked ‘you are in love what does love look like’ to which i replied ‘like everything i’ve ever lost come back to me.’ | Nayyirah Waheed, salt. | D | devotion, wonder
+if the ocean can calm itself so can you. we are both salt water mixed with air. | Nayyirah Waheed, salt. | D | tenderness, faith
+The Earth would die / If the sun stopped kissing her. | Hafiz, as rendered by Daniel Ladinsky | D | devotion
+Not loving is a letting go. / Listen, / The terrain around here / Is / Far too / Dangerous / For / That. | Hafiz, as rendered by Daniel Ladinsky | D | devotion, warning
+Lean your sweet neck and mouth / Out of that dark nest where you hide, / I will pour effulgence into your mind. | Hafiz, as rendered by Daniel Ladinsky | D | hunger, tenderness
+This sky / Where we live / Is no place to lose your wings / So love, love / Love. | Hafiz, as rendered by Daniel Ladinsky | D | freedom, devotion
+The tide of my love has risen so high let me flood over you. | Hafiz, as rendered by Daniel Ladinsky | D | devotion, hunger
+Nelly, I am Heathcliff — he's always, always in my mind | Emily Brontë, Wuthering Heights | D | devotion
+Be with me always — take any form — drive me mad! | Emily Brontë, Wuthering Heights | D | longing, grief
+Catherine Earnshaw, may you not rest as long as I am living! | Emily Brontë, Wuthering Heights | D | grief, fury
+The murdered do haunt their murderers, I believe | Emily Brontë, Wuthering Heights | D | menace, grief
+I have no pity! I have no pity! The more the worms writhe, the more I yearn to crush out their entrails! | Emily Brontë, Wuthering Heights | D | menace
+Oh, if God would but give me strength to strangle him in my last agony, I'd go to hell with joy. | Emily Brontë, Wuthering Heights | D | fury, menace
+I've dreamt in my life dreams that have stayed with me ever after | Emily Brontë, Wuthering Heights | D | wonder
+Heaven did not seem to be my home; and I broke my heart with weeping to come back to earth | Emily Brontë, Wuthering Heights | D | longing, devotion
+My great thought in living is himself. | Emily Brontë, Wuthering Heights | D | devotion
+My love for Heathcliff resembles the eternal rocks beneath: a source of little visible delight, but necessary. | Emily Brontë, Wuthering Heights | D | devotion
+If all else perished, and he remained, I should still continue to be | Emily Brontë, Wuthering Heights | D | devotion
+Whatever our souls are made of, his and mine are the same | Emily Brontë, Wuthering Heights | D | devotion, wonder
+My soul's bliss kills my body, but does not satisfy itself. | Emily Brontë, Wuthering Heights | D | hunger, ache
+Will you forget me — will you be happy when I am in the earth? | Emily Brontë, Wuthering Heights | D | grief, longing
 `;
 const norm=s=>s.toLowerCase().replace(/\s+/g,' ').trim();
 const hid=s=>{let h=5381;for(const c of norm(s))h=((h<<5)+h+c.codePointAt(0))>>>0;return 's'+h.toString(36)};
