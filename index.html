@@ -180,7 +180,10 @@ nav a{font-size:12px}
 .bank .it b{font:600 22px/1.15 var(--serif);color:var(--acc)}
 .bank .it p{margin:4px 0;font-size:15px}
 .bank .it .n{color:var(--soft);font-size:13px}
-.search{width:100%;min-height:48px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--deep);font-size:16px}
+.search{width:100%;min-height:48px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--deep);font-size:16px;margin-top:8px}
+.phr.long{font-size:clamp(24px,6vw,34px);line-height:1.2}
+.phr.deep,.bank .it b.deep{font-style:italic}
+.bank .it b.deep{font-size:20px;line-height:1.3}
 </style>
 </head>
 <body>
@@ -303,19 +306,19 @@ nav a{font-size:12px}
 </section>
 
 <section id="phrase" data-view>
-  <h2>Phrases</h2>
-  <p class="mute">Everyday words that carry feeling. Said out loud often enough, they start to come without reaching.</p>
+  <h2>The library</h2>
+  <p class="mute">Whole lines that carry feeling: how people really talk, and the writers who bled on the page. It keeps growing. Add your own anytime.</p>
   <div class="steps" id="phsub"></div>
 
   <div class="sub" id="ph-today">
     <div class="phr" id="phbig"></div>
     <p class="org" id="phorg"></p>
-    <p class="mean" id="phmean"></p>
+    <div class="tags" id="phmean"></div>
     <p class="ex" id="phex"></p>
-    <p class="small" id="phnote"></p>
+    <p class="small" id="phnote" hidden></p>
     <p class="mute" id="phempty" hidden>Your drill history below is all still here.</p>
-    <div class="row"><button class="btn quiet" id="phswap">A different phrase</button></div>
-    <p class="mute" style="margin-top:14px">Say it in three sentences of your own. About your day, someone you love, or one of your characters.</p>
+    <div class="row"><button class="btn quiet" id="phswap">A different line</button></div>
+    <p class="mute" style="margin-top:14px">Say it out loud like you mean it. Then answer it, or use it, in three sentences of your own. About your day, someone you love, or one of your characters.</p>
     <div class="dial" data-dial><svg viewBox="0 0 120 120"><circle class="tr" cx="60" cy="60" r="54"/><circle class="pg" cx="60" cy="60" r="54"/></svg><div class="t">1:30</div></div>
     <div class="row" style="justify-content:center"><button class="btn main" id="phgo">Start</button></div>
     <button class="listen" data-v="ph-today" data-box="phtext"></button>
@@ -324,12 +327,12 @@ nav a{font-size:12px}
     <div class="live" id="phlive"></div>
     <p class="stat" id="phstat"></p>
     <div class="player" id="phplay"></div>
-    <h3>Phrases loaded</h3>
+    <h3>Lines loaded</h3>
     <div class="words" id="phlog"></div>
   </div>
 
   <div class="sub" id="ph-shift">
-    <p class="mute">Here's how it sounds in a report. Say it the way you'd say it to someone close.</p>
+    <p class="mute">Here it is, said flat. Say it with heat, the way it really feels.</p>
     <div class="formal" id="shf"></div>
     <div class="tags" id="shtags"></div>
     <div class="row"><button class="btn quiet" id="shnew">Another sentence</button></div>
@@ -362,30 +365,39 @@ nav a{font-size:12px}
   </div>
 
   <div class="sub" id="ph-bank">
-    <input class="search" id="bq" type="search" placeholder="Search phrases or meanings">
+    <details class="reveal" id="addwrap"><summary><b>Add a line</b> <span class="small">· yours, or one you found</span></summary>
+      <textarea class="say" id="addp" style="min-height:80px" placeholder="The line, word for word"></textarea>
+      <input class="search" id="addby" placeholder="Who it's from (leave empty if it's yours)">
+      <div class="tags" id="adds"></div>
+      <p class="small" style="margin-top:8px">What it carries</p>
+      <div class="tags" id="addt"></div>
+      <input class="search" id="addtx" placeholder="Other feelings, with commas">
+      <input class="search" id="addw" placeholder="When you'd say it (optional)">
+      <div class="row"><button class="btn main" id="addgo">Add to the library</button></div>
+      <p class="small" id="addstat"></p>
+    </details>
+    <input class="search" id="bq" type="search" placeholder="Search lines, writers or feelings">
+    <div class="tags" id="bshelf"></div>
     <div class="tags" id="btags"></div>
     <p class="small" id="bcount"></p>
     <div class="bank" id="blist"></div>
-    <details class="reveal" id="bcheckwrap" style="margin-top:22px"><summary><b>Check these</b> <span class="small">· ones I couldn't confirm</span></summary>
-      <p class="small">I believe these are real, but I couldn't confirm the meaning or who uses them in a source I could read in full. They're kept out of the drills and games. Your call.</p>
-      <div class="bank" id="bcheck"></div>
-    </details>
+    <p class="small" id="bhid" style="margin-top:14px"></p>
   </div>
 </section>
 
 <section id="log" data-view>
   <h2>Every attempt</h2>
-  <p class="mute">Every sprint, answer, pause drill, phrase and game is kept here with its date, time and result, so you can see the line move.</p>
+  <p class="mute">Every sprint, answer, pause drill, line and game is kept here with its date, time and result, so you can see the line move.</p>
   <h3>Sprints, best each day</h3>
   <svg class="chart" id="chart3"></svg>
   <h3>Sixty-second answers</h3>
   <p class="small">Words spoken in each answer, and fillers (um, uh, you know, I mean) underneath.</p>
   <svg class="chart" id="chart4"></svg>
-  <h3>Phrase games, best each day</h3>
+  <h3>Library games, best each day</h3>
   <p class="small">Cards you had, out of the cards you saw, in each game.</p>
   <svg class="chart" id="chart5"></svg>
-  <h3>Phrases and shifts</h3>
-  <p class="small">How many phrase-loaded and register-shift tries you did each day.</p>
+  <h3>Lines loaded and said hotter</h3>
+  <p class="small">How many line-loaded and say-it-hotter tries you did each day.</p>
   <svg class="chart" id="chart6"></svg>
   <div id="alog"></div>
   <h3>Your data</h3>
@@ -402,7 +414,7 @@ nav a{font-size:12px}
 
 <nav><div id="nav"></div></nav>
 
-<script src="phrases.js?v=3"></script>
+<script src="phrases.js?v=4"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -422,7 +434,7 @@ const QS=['What does a perfect slow morning look like for you?','Describe a smel
 const WORDS=[...new Set(('abandonment acceptance admiration adoration affection agitation alarm alienation aloofness amazement ambivalence amusement anger angst anguish annoyance anticipation anxiety apathy apprehension ardor astonishment awe awkwardness belonging betrayal bewilderment bitterness bittersweetness bliss boredom bravado calm chagrin comfort compassion compersion composure confidence confusion consternation contempt contentment courage craving curiosity cynicism defeat defiance dejection delight desire despair desolation determination devotion dignity disappointment disconnection discontent discouragement disdain disgust disillusionment dismay disquiet distress dread eagerness ecstasy elation embarrassment empathy emptiness enchantment ennui envy euphoria exasperation exhaustion exhilaration fascination fear ferocity fondness foreboding forlornness fragility freedom frustration fury gladness glee gloom gratitude grief guilt heartache heaviness helplessness homesickness hope hopelessness horror hostility humiliation humility hurt impatience indifference indignation infatuation insecurity inspiration intimidation irritation isolation jealousy joy jubilance languor liberation loathing loneliness longing love lust melancholy mischief misery mortification neediness nostalgia numbness obsession offense outrage overwhelm panic passion peace pensiveness pity playfulness poignancy powerlessness pride rage rapture rawness regret rejection relief reluctance remorse reproach resentment resignation restlessness reverence revulsion righteousness sadness satisfaction saudade schadenfreude scorn security self-pity sentimentality serenity shame sheepishness shock skepticism smugness sorrow spite sullenness surrender suspense sympathy tenderness tension terror thrill timidity torment tranquility trepidation triumph trust uncertainty unease unworthiness vindication vulnerability wariness weariness wistfulness woe wonder worry wrath wretchedness yearning zeal zest').split(' '))];
 const KINDS=[['restart','Restart'],['circle','Circling'],['miss','Missed word'],['other','Something else']];
 const FILLS=[['clean','Clean silences'],['few','A few fillers'],['many','Lots of fillers']];
-const DR=[['sprints','Retrieval sprints','3 min','Sprints'],['answer','The sixty-second answer','2 min','60 s'],['loop','The transcript loop','8 min','Loop'],['pause','Pause drill','1 min','Pause'],['word','One word loaded','all day','Word'],['phrase','Phrase loaded','2 min','Phrases','phrase-today'],['shift','Register shift','1 min',null,'phrase-shift']];
+const DR=[['sprints','Retrieval sprints','3 min','Sprints'],['answer','The sixty-second answer','2 min','60 s'],['loop','The transcript loop','8 min','Loop'],['pause','Pause drill','1 min','Pause'],['word','One word loaded','all day','Word'],['phrase','Line loaded','2 min','Library','phrase-today'],['shift','Say it hotter','1 min',null,'phrase-shift']];
 const ROUNDS=[['cat','Category'],['letter','Letter'],['feel','Feeling words']];
 const STOP=new Set('a an and the of or to in on at is it its i im um umm uh uhh uhm er erm ah hmm mm so and then also okay ok yeah like um-hmm'.split(' '));
 
@@ -432,13 +444,13 @@ function sprintCount(text,round,letter){const set=new Set(toks(text).filter(w=>!
 function fillers(text){const t=' '+String(text||'').toLowerCase().replace(/[^a-z'\s]/g,' ')+' ';return (t.match(/\s(um+|uh+|uhm|erm|er|ah|hmm+)(?=\s)/g)||[]).length+(t.match(/\syou know\s/g)||[]).length+(t.match(/\si mean\s/g)||[]).length}
 
 /* ---------- storage ---------- */
-const S={days:{},repairs:{},attempts:{}};
-try{const l=JSON.parse(localStorage.getItem('speech-practice-v1')||'{}');S.days=l.days||{};S.repairs=l.repairs||{};S.attempts=l.attempts||{}}catch(e){}
+const S={days:{},repairs:{},attempts:{},lib:{}};
+try{const l=JSON.parse(localStorage.getItem('speech-practice-v1')||'{}');S.days=l.days||{};S.repairs=l.repairs||{};S.attempts=l.attempts||{};S.lib=l.lib||{}}catch(e){}
 let saveOk=true;
-const keep=()=>{try{localStorage.setItem('speech-practice-v1',JSON.stringify({v:3,days:S.days,repairs:S.repairs,attempts:S.attempts}));saveOk=true}catch(e){saveOk=false}setSave()};
+const keep=()=>{try{localStorage.setItem('speech-practice-v1',JSON.stringify({v:4,days:S.days,repairs:S.repairs,attempts:S.attempts,lib:S.lib}));saveOk=true}catch(e){saveOk=false}setSave()};
 /* Sync: a clean place for account sync later (for example Firebase).
    Every change already passes through Sync.push / Sync.remove with a stable path:
-   'd<YYYY-MM-DD>', 'lists/attempts/<id>', 'lists/repairs/<id>'. Nothing is sent anywhere today. */
+   'd<YYYY-MM-DD>', 'lists/attempts/<id>', 'lists/repairs/<id>', 'lists/lib/<id>'. Nothing is sent anywhere today. */
 const Sync={enabled:false,push(rel,obj){},remove(rel){}};
 let persisted=false;
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persisted().then(p=>p||navigator.storage.persist()).then(p=>{persisted=!!p;setSave()}).catch(()=>{})}catch(e){}
@@ -474,8 +486,8 @@ function route(){const h=location.hash.slice(1),hv=h.split('-')[0],v=VIEWS.inclu
 $('#nav').innerHTML=[['today','Today']].concat(DR.filter(d=>d[3]).map(d=>[d[0],d[3]]),[['log','Log']]).map(([v,l])=>`<a href="#${v}" data-v="${v}">${l}</a>`).join('');
 window.addEventListener('hashchange',route);
 
-const RING=DR.filter(d=>(window.PHRASES||[]).length||!['phrase','shift'].includes(d[0]));
-function renderToday(){const k=today(),f=doneOf(k),n=RING.filter(d=>f[d[0]]).length;
+const RINGF=()=>DR.filter(d=>LIB().length||!['phrase','shift'].includes(d[0]));
+function renderToday(){const RING=RINGF(),k=today(),f=doneOf(k),n=RING.filter(d=>f[d[0]]).length;
   $('#date').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
   const C=2*Math.PI*52,seg=C/RING.length;
   $('#ringsvg').innerHTML=`<circle cx="60" cy="60" r="52" stroke="var(--deep)" stroke-width="12"/>`+RING.map((d,i)=>`<circle cx="60" cy="60" r="52" stroke="${f[d[0]]?'var(--acc)':'var(--line)'}" stroke-dasharray="${seg-7} ${C-seg+7}" stroke-dashoffset="${-i*seg-3.5}"/>`).join('');
@@ -704,69 +716,96 @@ $('#wswap').onclick=()=>{const cur=wordOf();saveDay({word:pick(WORDS.filter(w=>w
 $('#wused').onclick=()=>saveDay({wordUsed:true,wordNote:$('#wnote').value.trim(),word:wordOf()});
 $('#wnote').addEventListener('change',()=>{if(day().wordUsed)saveDay({wordNote:$('#wnote').value.trim()})});
 
-/* ---------- phrases: phrase loaded, register shift, games, bank ---------- */
-const PH=window.PHRASES||[],PCHK=window.PHRASE_CHECK||[];
-const MAIN=PH.filter(x=>!x.t.includes('grammar'));
-const FEEL=['tender','devotion','longing','desire','flirt','grief','hurt','fury','cutting','boundary','playful','joy','praise','pride','fear','shame','tired','comfort','apology','resolve','disbelief','gossip'];
-const ORIGS=['AAVE','Drag and ballroom','Current slang','Everyday'];
-const SUBS=[['today','Phrase loaded'],['shift','Register shift'],['games','Games'],['bank','The bank']];
-const GAMES=[['finish','Finish it','Finish'],['plain','Say it plainer','Plainer'],['feel','Feeling to phrase','Feeling'],['rapid','Rapid swap','Rapid']];
-const GHOW={finish:'You get the start of a phrase. Say the whole thing, then use it in a quick sentence. Tap Had it or Pass.',
-  plain:'A stiff, formal sentence comes up. Say it the everyday way. Tap Had it if a real phrase came to you. Show me gives one from the bank.',
-  feel:'A feeling comes up. Say any phrase that carries it, then put it in a sentence. Show me gives a few from the bank.',
-  rapid:'Formal sentences, a new one every six seconds. Say the everyday version before it moves on. Tap Had it when one comes.'};
-let sub='today',curPh=null,curSh=null,curG=null,shItem=null,game='finish',bTag='',bQ='',phT,shT;
+/* ---------- the living library: line loaded, say it hotter, games, library ---------- */
+const SEED=window.PHRASES||[];
+const pid=window.PHRASE_ID||(s=>'s'+s);
+const normL=s=>String(s||'').toLowerCase().replace(/\s+/g,' ').trim();
+function LIB(){const L=S.lib||{},seed=(window.PHRASES||[]).filter(x=>!(L[x.id]&&L[x.id].off));
+  return seed.concat(Object.values(L).filter(l=>l.mine&&!l.off&&l.p).sort((a,b)=>a.at-b.at))}
+const MINE=()=>Object.values(S.lib).filter(l=>l.mine&&!l.off&&l.p);
+const findLine=p=>SEED.find(x=>x.p===p)||Object.values(S.lib).find(l=>l.mine&&l.p===p)||null;
+const FEEL=['devotion','hunger','longing','tenderness','surrender','grief','ache','solitude','menace','fury','warning','defiance','judgment','swagger','pride','wit','faith','wonder','freedom','rebirth'];
+const FLAT=[['I care about you a lot.','devotion'],['You matter to me more than most people.','devotion'],['I would do anything for you.','devotion'],
+  ['I am very attracted to you.','hunger'],['I want you.','hunger'],['I want more out of life than this.','hunger'],
+  ['I miss you.','longing'],['I wish you were here.','longing'],['I keep waiting for you to come back.','longing'],
+  ['I am sad that they are gone.','grief'],['It still hurts that they died.','grief'],['I lost something I can\'t get back.','grief'],
+  ['It hurts more than I let people see.','ache'],['I am tired of carrying this.','ache'],
+  ['Please don\'t do that again.','menace'],['You will regret treating me that way.','menace'],['If you hurt me, I will hurt you back.','menace'],
+  ['I am very angry with you.','fury'],['What you did was wrong.','fury'],
+  ['I am paying attention to how you treat me.','warning'],['Be careful who you trust.','warning'],['That choice will come back on you.','warning'],
+  ['I will not let you control me.','defiance'],['You cannot scare me.','defiance'],['I am not going to stop talking.','defiance'],
+  ['You are acting like you are better than me.','judgment'],['You are not being honest.','judgment'],['That person is a bad influence.','judgment'],
+  ['I am good at what I do.','swagger'],['I don\'t need your approval.','swagger'],['I am doing well, thank you.','swagger'],
+  ['I am proud of who I am.','pride'],['I know my worth.','pride'],
+  ['You are being ridiculous.','wit'],['Stop talking so much.','wit'],['That is not going to work on me.','wit'],
+  ['You are safe with me.','tenderness'],['Be gentle with yourself.','tenderness'],
+  ['I give up fighting this feeling.','surrender'],['I need you more than I want to admit.','surrender'],
+  ['I want to be free.','freedom'],['I want to live fully.','freedom'],
+  ['I believe things will get better.','faith'],['I trust that it will work out.','faith'],
+  ['This moment is beautiful.','wonder'],['I am amazed by you.','wonder'],
+  ['I feel alone, even around people.','solitude'],['I need some time by myself.','solitude'],
+  ['I came through it changed.','rebirth'],['I am starting over.','rebirth']];
+const SUBS=[['today','Line loaded'],['shift','Say it hotter'],['games','Games'],['bank','The library']];
+const GAMES=[['finish','Finish the line','Finish'],['plain','Say it hotter','Hotter'],['feel','Feeling to line','Feeling'],['rapid','Rapid heat','Rapid']];
+const GHOW={finish:'You get the start of a line. Say the whole thing, then say why it lands. Tap Had it or Pass.',
+  plain:'A flat sentence comes up. Say it with heat, the way it really feels. Tap Had it when yours lands. Show me gives lines from the library.',
+  feel:'A feeling comes up. Say any line that carries it, from the library or your own mouth. Show me gives a few.',
+  rapid:'Flat sentences, a new one every six seconds. Put heat in it before it moves on. Tap Had it when one comes.'};
+let sub='today',curPh=null,curSh=null,curG=null,shItem=null,game='finish',bTag='',bShelf='',bQ='',bDel=null,phT,shT,addS='living',addT=new Set();
 const dayN=k=>{const [y,m,dd]=k.split('-').map(Number);return Math.round(Date.UTC(y,m-1,dd)/864e5)};
-function phraseOf(k=today()){const d=S.days[k];if(d&&d.phrase){const f=PH.find(x=>x.p===d.phrase);if(f)return f}return MAIN.length?MAIN[(dayN(k)*7907)%MAIN.length]:null}
-const coreOf=p=>toks(String(p).replace(/\(.*?\)/g,' ').replace(/_+\w*/g,' '));
+function phraseOf(k=today()){const d=S.days[k];if(d&&d.phrase){const f=findLine(d.phrase);if(f)return f}const L=LIB();return L.length?L[(dayN(k)*7907)%L.length]:null}
+const coreOf=p=>toks(String(p).replace(/\(.*?\)/g,' ').replace(/_+\w*/g,' ')).slice(0,5);
 function usedCount(p,text){const c=coreOf(p),w=toks(text);if(!c.length)return 0;let n=0;for(let i=0;i+c.length<=w.length;i++)if(c.every((x,j)=>w[i+j]===x))n++;return n}
+const withTag=(t,n,not)=>{const xs=LIB().filter(x=>x.t.includes(t)&&x.p!==not),s=[];while(s.length<n&&s.length<xs.length){const y=pick(xs);if(!s.includes(y))s.push(y)}return s};
+const shelfName=x=>x.mine?'yours':x.s==='deep'?'deep line':'living phrase';
+const byOf=x=>x.by||(x.mine?'You':'');
 const phBusy=()=>!!(T&&String(T.view).startsWith('ph-'))||starting;
 function setSub(x){if(SUBS.some(s=>s[0]===x))sub=x;drawSub()}
 function drawSub(){$('#phsub').innerHTML=SUBS.map(([k,l])=>`<button data-sub="${k}" class="${k===sub?'cur':''}">${l}</button>`).join('');
   SUBS.forEach(([k])=>$('#ph-'+k).classList.toggle('on',k===sub));if(sub==='bank')renderBank()}
 $('#phsub').addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(!b||phBusy())return;sub=b.dataset.sub;drawSub()});
 
-/* phrase loaded */
+/* line loaded */
 function phStat(a){if(!a)return'';const has=a.text&&a.text.trim(),u=has?usedCount(a.phrase,a.text):0;
-  return(has?`${toks(a.text).length} words · the phrase heard ${u} time${u===1?'':'s'}`:'')+(a.done?(has?' · ':'')+'saved at '+clock(a.at):'')}
-function renderPhrase(){const it=phraseOf();
-  const none=!it;['phorg','phmean','phex','phswap','phgo'].forEach(i=>{$('#'+i).hidden=none});if(none)$('#phnote').hidden=true;
-  $('#phempty').hidden=true;
-  if(!it){$('#phbig').textContent=PH.length?'The phrase list didn\'t load. Reload the app once you\'re online.':'The phrase bank is empty for now.';$('#phempty').hidden=!!PH.length}
-  else{$('#phbig').textContent=it.p;$('#phorg').textContent=[it.o].concat(it.t.filter(t=>t!=='grammar')).join(' · ');
-  $('#phmean').textContent=it.m;$('#phex').textContent=it.e;$('#phnote').textContent=it.n;$('#phnote').hidden=!it.n}
+  return(has?`${toks(a.text).length} words · the line heard ${u} time${u===1?'':'s'}`:'')+(a.done?(has?' · ':'')+'saved at '+clock(a.at):'')}
+function renderPhrase(){const it=phraseOf(),none=!it;
+  if(it){const d=S.days[today()];if(!d||!d.phrase){const dd=day();dd.phrase=it.p;dd.upd=Date.now();put('d'+today(),dd)}}
+  ['phorg','phmean','phex','phswap','phgo'].forEach(i=>{$('#'+i).hidden=none});$('#phnote').hidden=true;$('#phempty').hidden=!none;
+  if(none)$('#phbig').textContent='The library is empty. Add a line of your own in The library.';
+  else{const big=$('#phbig');big.textContent=it.p;big.classList.toggle('long',it.p.length>70);big.classList.toggle('deep',it.s==='deep');
+    $('#phorg').textContent=[byOf(it),shelfName(it)].filter(Boolean).join(' · ');
+    $('#phmean').innerHTML=it.t.map(t=>`<span>${esc(t)}</span>`).join('');$('#phex').textContent=it.w?'When you\'d say it: '+it.w:'';$('#phex').hidden=!it.w}
   $('#phstat').textContent=phStat(curPh);
   const xs=atts('phrase').slice().reverse();
-  $('#phlog').innerHTML=xs.length?xs.slice(0,60).map(a=>`<div><b>${esc(a.phrase)}</b><span>${esc((a.text||'').slice(0,160))}</span><span class="small" style="flex:none">${esc(nice(a.date))}</span></div>`).join(''):'<p class="small">Each phrase you say in your own sentences gets filed here.</p>';
-  renderShift();renderGames();if(sub==='bank'&&!$('#blist').children.length)renderBank()}
-$('#phswap').onclick=()=>{if(phBusy())return;const cur=phraseOf(),pool=MAIN.filter(x=>x!==cur);if(!pool.length)return;curPh=null;$('#phtext').value='';$('#phplay').replaceChildren();saveDay({phrase:pick(pool).p})};
+  $('#phlog').innerHTML=xs.length?xs.slice(0,60).map(a=>`<div><b>${esc(a.phrase)}</b><span>${esc((a.text||'').slice(0,160))}</span><span class="small" style="flex:none">${esc(nice(a.date))}</span></div>`).join(''):'<p class="small">Each line you say and answer gets filed here.</p>';
+  renderShift();renderGames();if(sub==='bank')renderBank()}
+$('#phswap').onclick=()=>{if(phBusy())return;const cur=phraseOf(),pool=LIB().filter(x=>x!==cur);if(!pool.length)return;curPh=null;$('#phtext').value='';$('#phplay').replaceChildren();saveDay({phrase:pick(pool).p})};
 function phEdit(){sofar('ph-today',$('#phtext').value);if(!curPh)return;curPh.text=$('#phtext').value;$('#phstat').textContent=phStat(curPh);
   if(curPh.done){clearTimeout(phT);phT=setTimeout(()=>{saveAtt(curPh);render()},700)}}
 $('#phgo').onclick=async()=>{if(T&&T.view==='ph-today')return stopTimer();if(starting)return;const it=phraseOf();if(!it)return;starting=true;prime();
-  curPh={id:newId(),kind:'phrase',phrase:it.p,date:today(),at:Date.now(),text:'',secs:90};$('#phplay').replaceChildren();
+  curPh={id:newId(),kind:'phrase',phrase:it.p,by:byOf(it),date:today(),at:Date.now(),text:'',secs:90};$('#phplay').replaceChildren();
   await capture('ph-today',$('#phtext'),$('#phlive'),phEdit).catch(()=>{});starting=false;
   startTimer('ph-today',90,async(full,ms)=>{const blob=await endCapture('ph-today');$('#phlive').textContent='';curPh.text=$('#phtext').value;
     if(!full&&!curPh.text.trim()&&!(blob&&ms>4000)){curPh=null;renderPhrase();return}
     curPh.secs=Math.round(ms/1000);curPh.full=full;curPh.done=true;saveAtt(curPh);render();await attachRec(curPh.id,blob,$('#phplay'));render()})};
 $('#phtext').addEventListener('input',phEdit);
 
-/* register shift */
-const SHP=PH.filter(x=>x.f);
-function newShift(){const pool=SHP.filter(x=>x!==shItem);shItem=pool.length?pick(pool):null}
+/* say it hotter */
+function newShift(){const tags=new Set(LIB().flatMap(x=>x.t)),pool=FLAT.filter(f=>tags.has(f[1])&&(!shItem||f[0]!==shItem.f));shItem=pool.length?(([f,t])=>({f,t}))(pick(pool)):null}
 function renderShift(){if(!shItem)newShift();$('#shnew').hidden=$('#shgo').hidden=!shItem;
-  if(!shItem){$('#shf').textContent='No sentences yet. They come with the new phrase bank.';$('#shtags').innerHTML='';$('#shrev').hidden=true;$('#shstat').textContent='';return}
+  if(!shItem){$('#shf').textContent='Add a few lines to the library and the flat sentences come with them.';$('#shtags').innerHTML='';$('#shrev').hidden=true;$('#shstat').textContent='';return}
   const it=curSh&&curSh.item||shItem;
-  $('#shf').textContent=it.f;$('#shtags').innerHTML=it.t.filter(t=>t!=='grammar').map(t=>`<span>${esc(t)}</span>`).join('');
+  $('#shf').textContent=it.f;$('#shtags').innerHTML=`<span>${esc(it.t)}</span>`;
   const done=!!(curSh&&curSh.done);$('#shrev').hidden=!done;
-  if(done)$('#shrev').innerHTML=`<p class="small">One everyday way to say it</p><b style="font:600 26px/1.2 var(--serif);color:var(--acc)">${esc(it.p)}</b><p class="ex">${esc(it.e)}</p><p class="small">${esc(it.m)}. Yours counts too if it sounds like you.</p>`;
+  if(done)$('#shrev').innerHTML=`<p class="small">Lines in the library that carry ${esc(it.t)}</p>`+curSh.picks.map(x=>`<b style="display:block;font:600 22px/1.25 var(--serif);color:var(--acc);margin:8px 0 2px">${esc(x.p)}</b><p class="small">${esc(byOf(x))}</p>`).join('')+`<p class="small">Yours counts if it has heat and sounds like you.</p>`;
   $('#shstat').textContent=done?'Saved at '+clock(curSh.at)+' · '+atts('shift',today()).length+' today':''}
 $('#shnew').onclick=()=>{if(phBusy())return;curSh=null;$('#shtext').value='';$('#shplay').replaceChildren();newShift();renderShift()};
 function shEdit(){sofar('ph-shift',$('#shtext').value);if(!curSh)return;curSh.text=$('#shtext').value;
   if(curSh.done){clearTimeout(shT);shT=setTimeout(()=>{saveAtt(curSh.save());render()},700)}}
 $('#shgo').onclick=async()=>{if(T&&T.view==='ph-shift')return stopTimer();if(starting||!shItem)return;starting=true;prime();
   if(curSh&&curSh.done){newShift();$('#shtext').value=''}
-  const it=shItem,a={id:newId(),kind:'shift',formal:it.f,phrase:it.p,date:today(),at:Date.now(),text:'',secs:30};
-  curSh={item:it,a,done:false,text:'',at:a.at,save(){a.text=this.text;return a}};
+  const it=shItem,picks=withTag(it.t,3),a={id:newId(),kind:'shift',formal:it.f,feel:it.t,phrase:picks.map(x=>x.p).join(' · '),date:today(),at:Date.now(),text:'',secs:30};
+  curSh={item:it,picks,a,done:false,text:'',at:a.at,save(){a.text=this.text;return a}};
   $('#shplay').replaceChildren();renderShift();
   await capture('ph-shift',$('#shtext'),$('#shlive'),shEdit).catch(()=>{});starting=false;
   startTimer('ph-shift',30,async(full,ms)=>{const blob=await endCapture('ph-shift');$('#shlive').textContent='';curSh.text=$('#shtext').value;
@@ -776,25 +815,26 @@ $('#shtext').addEventListener('input',shEdit);
 
 /* games */
 const gBest=(k,g)=>{const xs=atts('game',k).filter(a=>a.game===g).map(a=>a.score||0);return xs.length?Math.max(...xs):null};
-function makeCard(g,seen){const fresh=xs=>{const f=xs.filter(x=>!seen.has(x.p));return pick(f.length?f:xs)};
-  if(g==='finish'){const it=fresh(MAIN.filter(x=>coreOf(x.p).length>=3)),w=it.p.split(' '),h=Math.ceil(w.length/2);seen.add(it.p);
-    return{lbl:'Finish it',q:w.slice(0,h).join(' ')+' …',a:it.p,sub:it.m}}
-  if(g==='feel'){const t=pick(FEEL.filter(t=>MAIN.filter(x=>x.t.includes(t)).length>=4)),xs=MAIN.filter(x=>x.t.includes(t)),s=[];
-    while(s.length<3){const y=pick(xs);if(!s.includes(y))s.push(y)}
-    return{lbl:'Something that sounds like',q:t,a:s.map(x=>x.p).join(' · '),sub:'Any phrase that carries it counts.'}}
-  const it=fresh(MAIN.filter(x=>x.f));seen.add(it.p);
-  return{lbl:g==='rapid'?'Quick, the everyday way':'Say it plainer',q:it.f,a:it.p,sub:it.e,formal:true}}
+const canPlay=()=>LIB().filter(x=>toks(x.p).length>=4).length>=1;
+function makeCard(g,seen){const L=LIB(),fresh=(xs,key)=>{const f=xs.filter(x=>!seen.has(key(x)));return pick(f.length?f:xs)};
+  if(g==='finish'){const it=fresh(L.filter(x=>toks(x.p).length>=4),x=>x.p),w=it.p.split(' '),h=Math.ceil(w.length/2);seen.add(it.p);
+    return{lbl:'Finish the line',q:w.slice(0,h).join(' ')+' …',a:it.p,sub:byOf(it)}}
+  const tags=new Set(L.flatMap(x=>x.t));
+  if(g==='feel'){const ok=FEEL.concat([...tags]).filter((t,i,a)=>a.indexOf(t)===i&&L.filter(x=>x.t.includes(t)).length>=2),t=ok.length?pick(ok):pick([...tags]);
+    return{lbl:'Something that carries',q:t,a:withTag(t,3).map(x=>x.p).join('\n'),sub:'Any line that carries it counts, yours too.'}}
+  const pool=FLAT.filter(f=>tags.has(f[1])),[f,t]=fresh(pool.length?pool:FLAT,x=>x[0]);seen.add(f);
+  return{lbl:g==='rapid'?'Quick, with heat':'Say it hotter',q:f,a:withTag(t,2).map(x=>x.p).join('\n'),sub:t,formal:true}}
 function nextCard(){if(!curG)return;curG.card=makeCard(curG.game,curG.seen);curG.cardAt=Date.now();drawCard()}
-function markCard(ok){if(!curG||!curG.card||curG.done)return;curG.items.push({q:curG.card.q,a:curG.card.a,ok});curG.total++;if(ok)curG.score++;nextCard();
+function markCard(ok){if(!curG||!curG.card||curG.done)return;const c=curG.card;curG.items.push({q:c.q,a:c.formal?c.q:c.a,ok});curG.total++;if(ok)curG.score++;nextCard();
   $('#gstat').textContent=`${curG.score} of ${curG.total} so far`}
 function drawCard(){const run=!!(T&&T.view==='ph-games'&&curG&&!curG.done);$('#gbtns').hidden=!run;
-  let h;
-  if(run&&curG.card){const c=curG.card;h=`<div class="lbl">${esc(c.lbl)}</div><div class="q"${c.formal?' style="font-size:clamp(22px,5.5vw,30px);color:var(--ink)"':''}>${esc(c.q)}</div>${c.shown?`<div class="a"><b style="color:var(--acc)">${esc(c.a)}</b><br>${esc(c.sub)}</div>`:''}`}
-  else if(curG&&curG.done)h=`<div class="lbl">${esc((GAMES.find(g=>g[0]===curG.game)||['',''])[1])}</div><div class="q">${curG.score} of ${curG.total}</div><div class="a">${curG.items.filter(x=>!x.ok).slice(0,6).map(x=>esc(x.a)).join('<br>')||'You had every card.'}</div>`;
-  else if(!MAIN.length)h=`<div class="lbl">${esc((GAMES.find(g=>g[0]===game)||['',''])[1])}</div><div class="a" style="font-size:17px">The games come back once the new phrase bank is in.</div>`;
-  else h=`<div class="lbl">${esc((GAMES.find(g=>g[0]===game)||['',''])[1])}</div><div class="a" style="font-size:17px">Press Start. Cards come up here, and it records you while you play.</div>`;
+  let h;const nm=g=>(GAMES.find(x=>x[0]===g)||['',''])[1];
+  if(run&&curG.card){const c=curG.card;h=`<div class="lbl">${esc(c.lbl)}</div><div class="q"${c.formal?' style="font-size:clamp(22px,5.5vw,30px);color:var(--ink)"':''}>${esc(c.q)}</div>${c.shown?`<div class="a"><b style="color:var(--acc);white-space:pre-line">${esc(c.a)}</b><br>${esc(c.sub)}</div>`:''}`}
+  else if(curG&&curG.done)h=`<div class="lbl">${esc(nm(curG.game))}</div><div class="q">${curG.score} of ${curG.total}</div><div class="a" style="white-space:pre-line">${curG.items.filter(x=>!x.ok).slice(0,6).map(x=>esc(x.a)).join('\n')||'You had every card.'}</div>`;
+  else if(!canPlay())h=`<div class="lbl">${esc(nm(game))}</div><div class="a" style="font-size:17px">The games need a few lines in the library first.</div>`;
+  else h=`<div class="lbl">${esc(nm(game))}</div><div class="a" style="font-size:17px">Press Start. Cards come up here, and it records you while you play.</div>`;
   $('#gcard').innerHTML=h}
-function renderGames(){$('#ggo').hidden=!MAIN.length;$('#gpick').innerHTML=GAMES.map(([k,l])=>`<button data-g="${k}" class="${k===game?'cur':''}">${l}</button>`).join('');$('#ghow').textContent=GHOW[game];
+function renderGames(){$('#ggo').hidden=!canPlay();$('#gpick').innerHTML=GAMES.map(([k,l])=>`<button data-g="${k}" class="${k===game?'cur':''}">${l}</button>`).join('');$('#ghow').textContent=GHOW[game];
   const k=today();$('#gfigs').innerHTML=GAMES.map(([g,,s])=>{const b=gBest(k,g);return`<div><b>${b===null?'·':b}</b><span>${s}</span></div>`}).join('');
   drawCard();$('#gstat').textContent=curG?`${curG.score} of ${curG.total}`+(curG.done?' · saved at '+clock(curG.at):' so far'):''}
 $('#gpick').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b||phBusy())return;game=b.dataset.g;curG=null;$('#gtext').value='';$('#gplay').replaceChildren();renderGames()});
@@ -804,7 +844,7 @@ $('#gshow').onclick=()=>{if(curG&&curG.card){curG.card.shown=true;drawCard()}};
 function gEdit(){sofar('ph-games',$('#gtext').value);if(!curG)return;curG.text=$('#gtext').value;
   if(curG.done){clearTimeout(curG.t);curG.t=setTimeout(()=>{saveAtt(gAtt(curG));render()},700)}}
 const gAtt=g=>Object.assign(S.attempts[g.id]||{},{id:g.id,kind:'game',game:g.game,date:g.date,at:g.at,score:g.score,total:g.total,items:g.items,text:g.text||'',secs:g.secs});
-$('#ggo').onclick=async()=>{if(T&&T.view==='ph-games')return stopTimer();if(starting||!MAIN.length)return;starting=true;prime();
+$('#ggo').onclick=async()=>{if(T&&T.view==='ph-games')return stopTimer();if(starting||!canPlay())return;starting=true;prime();
   curG={id:newId(),game,date:today(),at:Date.now(),score:0,total:0,items:[],text:'',secs:60,seen:new Set(),done:false};$('#gplay').replaceChildren();
   await capture('ph-games',$('#gtext'),$('#glive'),gEdit).catch(()=>{});starting=false;
   const g=curG;
@@ -815,29 +855,51 @@ $('#ggo').onclick=async()=>{if(T&&T.view==='ph-games')return stopTimer();if(star
   nextCard();$('#gstat').textContent='0 of 0 so far'};
 $('#gtext').addEventListener('input',gEdit);
 
-/* bank */
-function renderBank(){const chips=[['','All']].concat(ORIGS.map(o=>[o,o]),FEEL.filter(t=>PH.some(x=>x.t.includes(t))).map(t=>[t,t]),[['grammar','grammar']]);
-  $('#btags').innerHTML=chips.map(([k,l])=>`<button data-t="${esc(k)}" class="${k===bTag?'cur':''}">${esc(l)}</button>`).join('');
-  const q=bQ.trim().toLowerCase(),xs=PH.filter(x=>(!bTag||x.t.includes(bTag)||x.o===bTag)&&(!q||(x.p+' '+x.m+' '+x.e).toLowerCase().includes(q)));
-  $('#bcount').textContent=PH.length?xs.length+' of '+PH.length+' phrases':'';$('#bq').hidden=$('#btags').hidden=!PH.length;$('#bcheckwrap').hidden=!PCHK.length;
-  $('#blist').innerHTML=xs.map(x=>`<div class="it"><b>${esc(x.p)}</b> <span class="org">${esc(x.o)}</span><p>${esc(x.m)}</p><p class="ex" style="font-size:17px">${esc(x.e)}</p>${x.n?`<p class="n">${esc(x.n)}</p>`:''}<div class="tags">${x.t.map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="row"><button class="btn quiet" data-load="${x.id}">Make this today's phrase</button></div></div>`).join('')||(PH.length?'<p class="small">Nothing matches that yet.</p>':'<p class="small">The phrase bank is empty for now.</p>');
-  $('#bcheck').innerHTML=PCHK.map(([p,m,w])=>`<div class="it"><b>${esc(p)}</b><p>${esc(m)}</p><p class="n">${esc(w)}</p></div>`).join('')}
+/* the library */
+function saveLib(l){l.upd=Date.now();S.lib[l.id]=l;put('lists/lib/'+l.id,l)}
+function drawAddTags(){$('#addt').innerHTML=FEEL.map(t=>`<button data-at="${t}" class="${addT.has(t)?'cur':''}">${t}</button>`).join('');
+  $('#adds').innerHTML=[['living','Living phrase'],['deep','Deep line']].map(([k,l])=>`<button data-s="${k}" class="${k===addS?'cur':''}">${l}</button>`).join('')}
+$('#addt').addEventListener('click',e=>{const b=e.target.closest('[data-at]');if(!b)return;const t=b.dataset.at;addT.has(t)?addT.delete(t):addT.add(t);drawAddTags()});
+$('#adds').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;addS=b.dataset.s;drawAddTags()});
+$('#addgo').onclick=()=>{const p=$('#addp').value.trim().replace(/\s+/g,' '),st=t=>{$('#addstat').textContent=t};
+  if(toks(p).length<2)return st('A line needs at least two words.');
+  if(LIB().some(x=>normL(x.p)===normL(p)))return st('That one is already in the library.');
+  const t=[...addT].concat($('#addtx').value.split(',').map(x=>x.trim().toLowerCase()).filter(Boolean)).filter((x,i,a)=>a.indexOf(x)===i);
+  saveLib({id:'m'+newId(),mine:true,p,by:$('#addby').value.trim(),s:addS,t,w:$('#addw').value.trim(),at:Date.now()});
+  ['#addp','#addby','#addtx','#addw'].forEach(s=>{$(s).value=''});addT=new Set();drawAddTags();bShelf='mine';bTag='';st('Added. It\'s under Yours, and it joins the daily line and the games.');render()};
+function renderBank(){const L=LIB(),cnt=f=>L.filter(f).length;
+  const shelves=[['','All',L.length],['living','Living phrases',cnt(x=>!x.mine&&x.s==='living')],['deep','Deep lines',cnt(x=>!x.mine&&x.s==='deep')],['mine','Yours',cnt(x=>x.mine)]];
+  $('#bshelf').innerHTML=shelves.map(([k,l,n])=>`<button data-sh="${k}" class="${k===bShelf?'cur':''}">${l} ${n}</button>`).join('');
+  const inShelf=x=>!bShelf||(bShelf==='mine'?x.mine:!x.mine&&x.s===bShelf);
+  const tags=FEEL.concat(L.flatMap(x=>x.t)).filter((t,i,a)=>a.indexOf(t)===i&&L.some(x=>inShelf(x)&&x.t.includes(t)));
+  $('#btags').innerHTML=[['','Any feeling']].concat(tags.map(t=>[t,t])).map(([k,l])=>`<button data-t="${esc(k)}" class="${k===bTag?'cur':''}">${esc(l)}</button>`).join('');
+  const q=bQ.trim().toLowerCase(),xs=L.filter(x=>inShelf(x)&&(!bTag||x.t.includes(bTag))&&(!q||(x.p+' '+x.by+' '+x.t.join(' ')+' '+x.w).toLowerCase().includes(q)));
+  $('#bcount').textContent=xs.length+' of '+L.length+' lines';
+  $('#blist').innerHTML=xs.map(x=>`<div class="it"><b class="${x.s==='deep'?'deep':''}">${esc(x.p)}</b><p class="n">${esc([byOf(x),shelfName(x)].filter(Boolean).join(' · '))}</p>${x.w?`<p>When you'd say it: ${esc(x.w)}</p>`:''}<div class="tags">${x.t.map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="row"><button class="btn quiet" data-load="${esc(x.id)}">Make this today's line</button><button class="btn quiet" data-off="${esc(x.id)}">${bDel===x.id?(x.mine?'Remove for good?':'Hide it?'):(x.mine?'Remove':'Not for me')}</button></div></div>`).join('')||'<p class="small">Nothing matches that yet.</p>';
+  const hid=SEED.filter(x=>S.lib[x.id]&&S.lib[x.id].off).length;
+  $('#bhid').innerHTML=hid?`${hid} line${hid===1?'':'s'} hidden. <button class="btn quiet" id="unhide">Bring them back</button>`:''}
+$('#bshelf').addEventListener('click',e=>{const b=e.target.closest('[data-sh]');if(!b)return;bShelf=b.dataset.sh;bTag='';renderBank()});
 $('#btags').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;bTag=b.dataset.t;renderBank()});
 $('#bq').addEventListener('input',()=>{bQ=$('#bq').value;renderBank()});
-$('#blist').addEventListener('click',e=>{const b=e.target.closest('[data-load]');if(!b||phBusy())return;const it=PH[+b.dataset.load];if(!it)return;
-  curPh=null;$('#phtext').value='';$('#phplay').replaceChildren();sub='today';drawSub();saveDay({phrase:it.p});window.scrollTo(0,0)});
+$('#blist').addEventListener('click',e=>{const ld=e.target.closest('[data-load]'),of=e.target.closest('[data-off]');
+  if(ld){if(phBusy())return;const it=LIB().find(x=>x.id===ld.dataset.load);if(!it)return;
+    curPh=null;$('#phtext').value='';$('#phplay').replaceChildren();sub='today';drawSub();saveDay({phrase:it.p});window.scrollTo(0,0);return}
+  if(of){const id=of.dataset.off;if(bDel!==id){bDel=id;renderBank();return}bDel=null;
+    const mine=S.lib[id]&&S.lib[id].mine;saveLib(mine?Object.assign(S.lib[id],{off:true}):{id,off:true});shItem=null;render()}});
+$('#bhid').addEventListener('click',e=>{if(!e.target.closest('#unhide'))return;SEED.forEach(x=>{const l=S.lib[x.id];if(l&&l.off)saveLib({id:x.id,off:false})});render()});
+drawAddTags();
 
 function drawPhraseCharts(){const cols={finish:'var(--acc)',plain:'var(--rose)',feel:'var(--soft)',rapid:'var(--mute)'};
   const ks=[...new Set(atts('game').map(a=>a.date))].sort().slice(-30);
   lineChart($('#chart5'),ks,GAMES.map(([g,,s],i)=>({name:s,col:cols[g],main:i===0,get:k=>gBest(k,g)})),nice);
   const pk=[...new Set(atts('phrase').concat(atts('shift')).map(a=>a.date))].sort().slice(-30);
-  lineChart($('#chart6'),pk,[{name:'Phrases',col:'var(--acc)',main:true,get:k=>atts('phrase',k).length},{name:'Shifts',col:'var(--rose)',get:k=>atts('shift',k).length}],nice)}
+  lineChart($('#chart6'),pk,[{name:'Lines',col:'var(--acc)',main:true,get:k=>atts('phrase',k).length},{name:'Hotter',col:'var(--rose)',get:k=>atts('shift',k).length}],nice)}
 drawSub();
 
 /* ---------- log ---------- */
 let delAtt=null;
-function attLine(a){if(a.kind==='phrase')return[`Phrase loaded · ${a.phrase}`,a.text&&a.text.trim()?usedCount(a.phrase,a.text):'·','times used'];
-  if(a.kind==='shift')return['Register shift',toks(a.text).length,'words'];
+function attLine(a){if(a.kind==='phrase')return[`Line loaded · ${a.phrase}`,a.text&&a.text.trim()?usedCount(a.phrase,a.text):'·','times used'];
+  if(a.kind==='shift')return['Say it hotter',toks(a.text).length,'words'];
   if(a.kind==='game')return[`Game · ${(GAMES.find(g=>g[0]===a.game)||['',''])[1]}`,(a.score||0)+'/'+(a.total||0),'had it'];
   if(a.kind==='sprint')return[`Sprint · ${a.prompt}`,a.count||0,'words'];
   if(a.kind==='answer')return['Sixty-second answer',toks(a.text).length,'words · '+fillers(a.text)+' fillers'];
@@ -845,7 +907,7 @@ function attLine(a){if(a.kind==='phrase')return[`Phrase loaded · ${a.phrase}`,a
 function renderLog(){const all=Object.values(S.attempts).sort((a,b)=>b.at-a.at);let html='',last='';
   if(!all.length){$('#alog').innerHTML='<p class="small" style="margin-top:24px">Your attempts collect here from the first sprint on.</p>';return}
   all.forEach(a=>{if(a.date!==last){last=a.date;html+=`<p class="dayhd">${esc(nice(a.date))}</p>`}const [t,n,u]=attLine(a);
-    html+=`<details class="att" data-id="${esc(a.id)}"><summary><span>${esc(clock(a.at))} · ${esc(t)}${a.rec?' · ♪':''}</span><b>${esc(n)}</b><small class="mute">${esc(u)}</small></summary>${a.kind==='answer'?`<p>${esc(a.q)}</p>`:''}${a.kind==='shift'?`<p>From: ${esc(a.formal)}</p>`:''}${a.kind==='game'&&a.items?`<p>${a.items.map(x=>(x.ok?'✓ ':'· ')+esc(x.a)).join('\n')}</p>`:''}<p>${esc(a.text||'No words were written down for this one.')}</p>${a.rec?'':'<p class="small">No recording kept for this one.</p>'}<div class="player" data-p="${esc(a.id)}"></div><div class="row"><button class="btn quiet" data-delatt="${esc(a.id)}">${delAtt===a.id?'Remove for good?':'Remove'}</button></div></details>`});
+    html+=`<details class="att" data-id="${esc(a.id)}"><summary><span>${esc(clock(a.at))} · ${esc(t)}${a.rec?' · ♪':''}</span><b>${esc(n)}</b><small class="mute">${esc(u)}</small></summary>${a.kind==='answer'?`<p>${esc(a.q)}</p>`:''}${a.kind==='shift'?`<p>Said flat: ${esc(a.formal)}</p>`:''}${a.kind==='game'&&a.items?`<p>${a.items.map(x=>(x.ok?'✓ ':'· ')+esc(x.a)).join('\n')}</p>`:''}<p>${esc(a.text||'No words were written down for this one.')}</p>${a.rec?'':'<p class="small">No recording kept for this one.</p>'}<div class="player" data-p="${esc(a.id)}"></div><div class="row"><button class="btn quiet" data-delatt="${esc(a.id)}">${delAtt===a.id?'Remove for good?':'Remove'}</button></div></details>`});
   const open=[...document.querySelectorAll('#alog details[open]')].map(d=>d.dataset.id);
   $('#alog').innerHTML=html;open.forEach(id=>{const d=document.querySelector(`#alog details[data-id="${CSS.escape(id)}"]`);if(d){d.open=true;playerFor(d.querySelector('[data-p]'),id)}})}
 $('#alog').addEventListener('toggle',e=>{const d=e.target;if(d.open)playerFor(d.querySelector('[data-p]'),d.dataset.id)},true);
@@ -865,7 +927,7 @@ const bs=t=>{$('#bkstat').textContent=t};
 const b64=blob=>new Promise(res=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]||'');r.onerror=()=>res('');try{r.readAsDataURL(blob)}catch(e){res('')}});
 function allRecIds(){return new Promise(res=>{if(!idb)return res([]);try{const r=idb.transaction('rec').objectStore('rec').getAllKeys();r.onsuccess=()=>res(r.result||[]);r.onerror=()=>res([])}catch(e){res([])}})}
 async function backup(withRec){bs('Getting your backup ready…');
-  const out={app:'speech-practice',v:1,exported:new Date().toISOString(),days:S.days,repairs:S.repairs,attempts:S.attempts};
+  const out={app:'speech-practice',v:1,exported:new Date().toISOString(),days:S.days,repairs:S.repairs,attempts:S.attempts,lib:S.lib};
   if(withRec){out.recs={};for(const id of await allRecIds()){const f=await recGet(id);if(f)out.recs[id]={type:f.type||'audio/webm',data:await b64(f)}}}
   const name='speech-practice-'+today()+(withRec?'-with-recordings':'')+'.json';
   const file=new File([JSON.stringify(out)],name,{type:'application/json'});
@@ -876,7 +938,7 @@ $('#bk').onclick=()=>backup(false);
 $('#bkr').onclick=()=>backup(true);
 $('#rs').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
   try{const txt=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result));r.onerror=rej;r.readAsText(f)});const d=JSON.parse(txt);if(d.app!=='speech-practice')throw 0;let n=0;
-    ['days','repairs','attempts'].forEach(k=>Object.entries(d[k]||{}).forEach(([id,v])=>{const cur=S[k][id];if(!cur||(v.upd||v.at||0)>=(cur.upd||cur.at||0)){S[k][id]=v;n++}}));
+    ['days','repairs','attempts','lib'].forEach(k=>Object.entries(d[k]||{}).forEach(([id,v])=>{const cur=S[k][id];if(!cur||(v.upd||v.at||0)>=(cur.upd||cur.at||0)){S[k][id]=v;n++}}));
     let r=0;for(const [id,x] of Object.entries(d.recs||{})){try{const bin=atob(x.data),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);if(await recPut(id,new Blob([u8],{type:x.type})))r++}catch(_){}}
     keep();render();bs('Restored '+n+' entries'+(r?' and '+r+' recordings':'')+'.')}
   catch(_){bs('That file isn\'t a Speech practice backup.')}};

@@ -7,14 +7,18 @@ A small daily practice app for speaking under live load. Seven drills, about twe
 3. **The transcript loop**: play back the answer, tap the sentence where the bridge gave out, say just that sentence again better, and keep the pair.
 4. **Pause drill**: a minute of speech with a breathing cue for silent beats at phrase boundaries; fillers are counted.
 5. **One word loaded**: one feeling word a day to use aloud in a real sentence.
-6. **Phrase loaded**: one phrase a day from the bank, said in three of your own sentences, recorded.
+6. **Line loaded**: one line a day from the library, said aloud and then answered or used in three of your own sentences, recorded.
 7. **Register shift**: a stiff, formal sentence comes up; say it the way you'd say it to someone close. Recorded, then one everyday version from the bank is shown.
 
-The **Phrases** tab also has four 60-second games that pull from the bank (Finish it, Say it plainer, Feeling to phrase, Rapid swap), and the bank itself with search and feeling tags.
+7. **Say it hotter**: a flat sentence, said with heat in thirty seconds; then the library shows lines that carry the same feeling.
 
-## The phrase bank
+The **Library** tab also has four 60-second games that pull from the library (Finish the line, Say it hotter, Feeling to line, Rapid heat), and the library itself with shelves, feeling tags, search, and a form to add your own lines.
 
-`phrases.js` is empty for now. The Phrases tab keeps its drills, games and your saved attempts, and fills back in once a new bank is added there.
+## The living library
+
+`phrases.js` holds the seed library: one entry per line, `line | who | shelf | feelings | when you'd say it`. Shelf `L` is a living phrase (how people really talk), `D` is a deep line (poems, novels, letters). Each entry's id is made from its text, so new finds go at the end of the list and nothing saved is disturbed.
+
+Lines added in the app are kept on the phone with everything else, and go into backups. "Not for me" hides a seed line without deleting it; "Bring them back" undoes that.
 
 ## How it works
 
