@@ -160,6 +160,7 @@ textarea.rec{border-color:var(--acc);box-shadow:0 0 0 3px rgba(242,180,140,.18)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 nav div{grid-template-columns:repeat(8,minmax(0,1fr))!important}
 nav a{font-size:12px}
+[hidden]{display:none!important}
 .sub{display:none}.sub.on{display:block}
 .phr{font:600 clamp(34px,9vw,54px)/1.05 var(--serif);color:var(--acc);margin:16px 0 6px;overflow-wrap:anywhere}
 .mean{font-size:17px;margin:4px 0}
@@ -345,10 +346,10 @@ nav a{font-size:12px}
   <div class="sub" id="ph-games">
     <div class="steps" id="gpick"></div>
     <p class="mute" id="ghow"></p>
-    <div class="dial" data-dial><svg viewBox="0 0 120 120"><circle class="tr" cx="60" cy="60" r="54"/><circle class="pg" cx="60" cy="60" r="54"/></svg><div class="t">1:00</div></div>
-    <div class="row" style="justify-content:center"><button class="btn main" id="ggo">Start</button></div>
     <div class="card2" id="gcard"></div>
     <div class="row" style="justify-content:center" id="gbtns" hidden><button class="btn main" id="ghad">Had it</button><button class="btn" id="gpass">Pass</button><button class="btn quiet" id="gshow">Show me</button></div>
+    <div class="dial" data-dial><svg viewBox="0 0 120 120"><circle class="tr" cx="60" cy="60" r="54"/><circle class="pg" cx="60" cy="60" r="54"/></svg><div class="t">1:00</div></div>
+    <div class="row" style="justify-content:center"><button class="btn main" id="ggo">Start</button></div>
     <button class="listen" data-v="ph-games" data-box="gtext"></button>
     <p class="sofar" id="sofar-ph-games"></p>
     <textarea class="say" id="gtext" style="min-height:100px" placeholder="What you say during the game lands here."></textarea>
