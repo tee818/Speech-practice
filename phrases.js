@@ -564,6 +564,217 @@ Pot ah tell kettle e batty black. | Vincentian proverb (One News St Vincent) | L
 Fool ah talk, but nah fool ah listen. | Vincentian proverb (One News St Vincent) | L | wit, judgment | when you hear nonsense but take the lesson
 What done gone bad ah marning can't come good ah evening. | Vincentian proverb (One News St Vincent) | L | ache, judgment | when it started wrong
 Pickney who nah hear go drink hot water without sugar. | Vincentian proverb (One News St Vincent) | L | warning, wit | when a child won't listen
+That the Devil will make a ladder out of your spine. | Irish curse (Irish Times) | L | menace, fury | when someone crossed you past forgiving
+Six horseloads of graveyard clay upon you. | Irish curse (Irish Times) | L | menace, fury | when you want them buried in it
+Weariness of heart upon you. | Irish curse (Irish Times) | L | menace, ache | when you want them to feel what they did
+Long may you be astray. | Irish curse (Irish Times) | L | menace, solitude | when you want them lost
+That you may never be heard of again. | Irish curse (Irish Times) | L | menace, freedom | when you're done with someone for good
+That you may leave without returning. | Irish curse (Irish Times) | L | menace, freedom | when you want them out and gone
+That night will befall you. | Irish curse (Irish Times) | L | menace, fury | when you're wishing them darkness
+That the twelve devils take you with them. | Irish curse (Irish Times) | L | menace, wit | when one devil isn't enough
+May the cat eat you and may the divil eat the cat. | Irish curse (Ireland Calling) | L | menace, wit | when you want them gone with no trace
+May you find the bees but not the honey! | Irish curse (Ireland Calling) | L | menace, wit | when you wish them all the sting and none of the sweet
+May you be plagued by a powerful itch and never have the nails to scratch it. | Irish curse (Ireland Calling) | L | menace, wit | when you want them to suffer slowly
+May the divil take your last shilling. | Irish curse (Ireland Calling) | L | menace, wit | when someone greedy needs a lesson
+May you never have a hearth to call your own. | Irish curse (Ireland Calling) | L | menace, ache | when you wish them no home
+May you marry in haste and repent at leisure. | Irish curse (Ireland Calling) | L | menace, wit | when someone rushes into the wrong love
+May you have a little skillet, / May you have little in it, / May you have to break it, / To find the little bit in it. | Irish curse (Ireland Calling) | L | menace, wit | when you want to curse with a smile
+May those who love us love us. | Irish toast (Ireland Calling) | L | devotion, tenderness | when you're raising a glass to your people
+May the devil cut the head off you and make a day's work of your neck. | Irish curse (IrishCentral) | L | menace, fury | when the anger wants to take its time
+May your obituary be written in weasel's piss. | Irish curse (IrishCentral) | L | menace, wit | when they deserve no respect even after
+There's no use boiling your cabbage twice. | Irish proverb (IrishCentral) | L | wit, freedom | when you keep going over the same worry
+The older the fiddle the sweeter the tune. | Irish proverb (IrishCentral) | L | pride, swagger | when age is making you better
+A woman planted feathers in the dunkel and thought she'd grow hens. | Irish proverb (IrishCentral) | L | wit, judgment | when someone expects the impossible
+It's often that a man's mouth broke his nose. | Irish proverb (IrishCentral) | L | warning, wit | when someone's talk is about to cost them
+If there was work in the bed he'd sleep on the floor. | Irish proverb (IrishCentral) | L | wit, judgment | when someone is famously lazy
+You'll never plough a field by turning it over in your mind. | Irish proverb (IrishCentral) | L | pride, freedom | when you're thinking instead of doing
+He didn't lick it off a stone. | Irish proverb (IrishCentral) | L | wit, judgment | when you can see where they get it from
+I wouldn't call the Queen my aunt. | Irish proverb (IrishCentral) | L | swagger, freedom | when you're so content nobody could improve it
+What I'm afraid to hear I had better say first myself. | Irish proverb (IrishCentral) | L | pride, defiance | when you'd rather name your flaw before they do
+It's a long road there's no turn in. | Irish proverb (IrishCentral) | L | faith, tenderness | when it feels like it'll never change
+An empty sack does not stand. | Irish proverb (IrishCentral) | L | judgment, wit | when the bluff is about to fall
+Even black hens lay white eggs. | Irish proverb (IrishCentral) | L | wit, wonder | when looks are fooling people
+The road to Heaven is well signposted, but it's badly lit at night. | Irish proverb (IrishCentral) | L | faith, ache | when you know the right way but can't see it
+A lamb's bleat is often more telling than a dog's bark. | Irish proverb (IrishCentral) | L | tenderness, wit | when the quiet voice says more
+No matter how many rooms you have in your house you can only sleep in the one bed. | Irish proverb (IrishCentral) | L | wit, freedom | when more stuff won't fix it
+It's a lonely washing that has no man's shirt in it. | Irish proverb (IrishCentral) | L | longing, solitude | when the house feels empty of someone
+Many a good tree grew on shallow ground. | Irish proverb (The Irish Road Trip) | L | pride, rebirth | when they doubt you because of where you're from
+Hunger is good sauce. | Irish proverb (The Irish Road Trip) | L | hunger, wit | when wanting it makes it taste better
+It takes one beetle to know another! | Irish proverb (The Irish Road Trip) | L | wit, judgment | when it takes one to know one
+An old dog for a hard road. | Irish proverb (The Irish Road Trip) | L | pride, swagger | when experience is what's needed
+A friend's eye is a good mirror. | Irish proverb (The Irish Road Trip) | L | tenderness, judgment | when you need an honest friend
+No morning's sun lasts all day. | Irish proverb (The Irish Road Trip) | L | ache, faith | when good or bad, it will change
+The truth never choked a man. | Irish proverb (The Irish Road Trip) | L | defiance, pride | when you're scared to say what's real
+Complain that you have no shoes until you meet a man who has no feet. | Irish proverb (The Irish Road Trip) | L | judgment, tenderness | when perspective is needed
+Wilful waste makes woeful want. | Irish proverb (The Irish Road Trip) | L | warning, wit | when someone is throwing it all away
+Time and patience brings a snail to Cork. | Irish proverb (The Irish Road Trip) | L | faith, pride | when slow is still getting there
+A silent mouth is sweet to hear! | Irish proverb (The Irish Road Trip) | L | wit, judgment | when you wish they'd stop talking
+Never buy through your ears but through your eyes. | Irish proverb (The Irish Road Trip) | L | warning, wit | when you're hearing too much and seeing too little
+The slow horse reaches the mill. | Irish proverb (The Irish Road Trip) | L | faith, pride | when you're behind but still going
+Treachery returns to the traitor. | Irish proverb (The Irish Road Trip) | L | menace, faith | when someone betrayed you
+A good run is better than a bad stand. | Irish proverb (The Irish Road Trip) | L | freedom, wit | when leaving is the smart move
+What's rare is wonderful. | Irish proverb (The Irish Road Trip) | L | wonder, pride | when you're the rare one
+It's better to wear out than to rust out. | Irish proverb (The Irish Road Trip) | L | pride, defiance | when you'd rather burn than wait
+A little help is better than a lot of pity. | Irish proverb (The Irish Road Trip) | L | judgment, tenderness | when sympathy isn't enough
+You'll never get dry by standing in the rain. | Irish proverb (The Irish Road Trip) | L | freedom, warning | when you need to leave what's soaking you
+Time is a good storyteller. | Irish proverb (The Irish Road Trip) | L | faith, menace | when the truth will come out in time
+A wild goose never reared a tame gosling. | Irish proverb (The Irish Road Trip) | L | wit, pride | when the child is as wild as the parent
+It's not a delay to stop and sharpen the scythe. | Irish proverb (The Irish Road Trip) | L | tenderness, faith | when you need to rest and prepare
+Better quarrels than loneliness. | Irish proverb (The Irish Road Trip) | L | longing, solitude | when even fighting beats being alone
+Eaten bread is soon forgotten. | Irish proverb (The Irish Road Trip) | L | ache, judgment | when they forgot what you gave
+Seven is a lie (eight is not the truth). | Yiddish proverb (Wikiquote) | L | wit, judgment | when the story keeps growing
+A wise man hears one word and understands two. | Yiddish proverb (Wikiquote) | L | wit, pride | when you caught what they didn't say
+A tree doesn't fall with one blow. | Yiddish proverb (Wikiquote) | L | faith, defiance | when one try didn't do it
+Don't pour oil on fire. | Yiddish proverb (Wikiquote) | L | warning, wit | when you're about to make it worse
+Sometimes the cure is worse than the disease. | Yiddish proverb (Wikiquote) | L | warning, ache | when the fix hurts more than the problem
+If a stone stays in one place, it becomes overgrown with grass. | Yiddish proverb (Wikiquote) | L | freedom, warning | when you've stayed still too long
+When one lives, one experiences. | Yiddish proverb (Wikiquote) | L | wonder, faith | when life surprises you
+Be wary in front of a billy goat, in back of a horse, or on any side of a fool. | Yiddish proverb (Wikiquote) | L | wit, warning | when there's a fool nearby
+You can't make a shtreimel from a pig's tail. | Yiddish proverb (Wikiquote) | L | wit, judgment | when no polish will fix what it is
+Man plans and God laughs. | Yiddish proverb (Wikiquote) | L | faith, wit | when your plans just fell apart
+Two mountains can't come together, but two people can. | Yiddish proverb (Wikiquote) | L | tenderness, longing | when you're hoping to meet again
+Even silence speaks. | Yiddish proverb (Wikiquote) | L | ache, wonder | when their silence said everything
+Still water digs deep. | Yiddish proverb (Wikiquote) | L | menace, wonder | when the quiet one runs deep
+May a child be named after you soon. | Yiddish curse (Unpacked) | L | menace, wit | when you want to curse politely
+May you lie in the ground and bake bagels. | Yiddish curse (Unpacked) | L | menace, wit | when you want them gone and busy
+May you make a fortune and afford your medical bills. | Yiddish curse (Unpacked) | L | menace, wit | when the blessing is the curse
+I should outlive him long enough to bury him. | Yiddish curse (Unpacked) | L | menace, swagger | when you plan to outlast them
+May you be so rich your widow's new husband will never have to work another day. | Yiddish curse (Aish) | L | menace, wit | when the curse hides inside a blessing
+You should be turned into a blintze, and a cat should eat you. | Yiddish curse (Aish) | L | menace, wit | when you want them gone with a laugh
+May your wife eat matzah in bed and may you roll in the crumbs. | Yiddish curse (Aish) | L | wit, menace | when you want them irritated for life
+May the lice in your shirt marry the bedbugs in your mattress, and may their offspring set up residence in your underwear. | Yiddish curse (Aish) | L | menace, wit | when you want to curse with flair
+May you be reincarnated as a lamp: hang by day, burn by night, and be snuffed out in the morning. | Yiddish curse (Aish) | L | menace, wit | when the curse should be clever
+Go to hell and bake bagels! | Yiddish curse (Aish) | L | menace, wit | when you're telling someone to get lost
+Stay healthy because you can kill yourself later. | Yiddish saying (Aish) | L | wit, tenderness | when the worry is too much
+May all your teeth fall out but one, and may that one give you a toothache. | Yiddish curse (Aish) | L | menace, wit | when you want lasting suffering
+A black year. | Yiddish curse (Kveller) | L | menace, fury | when you're done wishing them well
+May a wheel run over your skull. | Yiddish curse (Kveller) | L | menace, fury | when anger wants to be loud
+You're a long time deid. | Scottish saying (FamilySearch) | L | freedom, wonder | when you need permission to enjoy life
+Yer aff yer heid! | Scottish saying (FamilySearch) | L | wit, judgment | when someone has lost their mind
+Haud yer weesht! | Scottish saying (FamilySearch) | L | wit, menace | when someone needs to be quiet
+Guid gear comes in sma' bulk. | Scottish saying (FamilySearch) | L | pride, swagger | when they underestimate the small one
+Lang may yer lum reek! | Scottish saying (FamilySearch) | L | tenderness, faith | when you wish someone a long warm life
+Whit's fur ye'll no go past ye. | Scottish saying (FamilySearch) | L | faith, freedom | when you're worried you'll miss what's yours
+Dinnae marry fur money! | Scottish saying (FamilySearch) | L | wit, judgment | when money is tempting someone into love
+Keep the heid! | Scottish saying (FamilySearch) | L | tenderness, pride | when someone needs to stay calm
+Gie it laldy. | Scottish saying (FamilySearch) | L | swagger, freedom | when it's time to go all out
+Up tae high doh. | Scottish saying (The Scotsman) | L | fury, wit | when someone is wound all the way up
+Pin yer lugs back. | Scottish saying (The Scotsman) | L | menace, wit | when they need to really listen
+Yer bum's oot the windae. | Scottish saying (The Scotsman) | L | wit, judgment | when someone is talking nonsense
+Is the cat deid? | Scottish saying (The Scotsman) | L | wit, swagger | when someone's trousers are too short
+Fine words butter no parsnips. | Yorkshire saying (Yorkshire Evening Post) | L | judgment, wit | when sweet talk isn't enough
+Who's she? The cat's mother? | Yorkshire saying (Yorkshire Evening Post) | L | wit, judgment | when someone calls you "she" in front of you
+If you had a brain you'd be dangerous. | Yorkshire saying (Yorkshire Evening Post) | L | wit, judgment | when someone is being daft
+Were you born in a barn? | Yorkshire saying (Yorkshire Evening Post) | L | wit, judgment | when someone left the door open
+There are none so deaf as those who will not hear. | Quebec saying (Our Languages blog) | L | judgment, ache | when someone refuses to listen
+She doesn't have both feet in the same clog. | Quebec saying (Our Languages blog) | L | pride, swagger | when a woman is resourceful
+It's better for them to be together than to spoil things for two other people. | Quebec saying (Our Languages blog) | L | wit, judgment | when two awful people found each other
+Does a sick person want to be well? | Quebec saying (Our Languages blog) | L | wit, hunger | when the answer is obviously yes
+The dead are dead only when people stop talking about them. | Quebec saying (Our Languages blog) | L | grief, devotion | when you're keeping someone alive by remembering
+Sweet mouth buys horses on credit. | Caribbean Creole proverb, trans. Otto Massiah (Caribbean History Archives) | L | wit, warning | when charm is writing checks it can't cash
+When you see your friend's beard on fire, sprinkle yours. | Caribbean Creole proverb, trans. Otto Massiah (Caribbean History Archives) | L | warning, wit | when trouble is close to you
+Accidents don't threaten like rain. | Caribbean Creole proverb, trans. Otto Massiah (Caribbean History Archives) | L | warning, ache | when it hit with no warning
+The shoe alone knows if the socks have holes. | Caribbean Creole proverb, trans. Otto Massiah (Caribbean History Archives) | L | solitude, ache | when only you know what's really going on
+Only the knife knows what is in the inside of the pumpkin. | Caribbean Creole proverb, trans. Otto Massiah (Caribbean History Archives) | L | wonder, solitude | when you can't know someone's insides
+Trouble made the monkey eat pepper. | Caribbean Creole proverb, trans. Otto Massiah (Caribbean History Archives) | L | ache, defiance | when hard times made you do what you had to
+If the frog tells you that the crocodile has sore eyes believe him. | Caribbean Creole proverb, trans. Otto Massiah (Caribbean History Archives) | L | wit, warning | when the one closest knows best
+One finger can't catch fleas. | Caribbean Creole proverb, trans. Otto Massiah (Caribbean History Archives) | L | tenderness, faith | when you can't do it alone
+A penny will buy trouble which pounds cannot buy. | Caribbean Creole proverb, trans. Otto Massiah (Caribbean History Archives) | L | warning, ache | when a small mistake costs big
+If lizards were eatable they would not be so common about. | Caribbean Creole proverb, trans. Otto Massiah (Caribbean History Archives) | L | wit, judgment | when something is everywhere for a reason
+Bless your heart. | Southern saying (AOL) | L | wit, tenderness | when you mean it kindly, or not kindly at all
+She was madder than a wet hen. | Southern saying (AOL) | L | fury, wit | when someone is furious
+I don't have a dog in this fight. | Southern saying (AOL) | L | freedom, wit | when it's not your business
+Happy as a pig in mud. | Southern saying (AOL) | L | swagger, freedom | when you're perfectly content
+No bigger than a minnow in a fishing pond. | Southern saying (AOL) | L | wit, judgment | when it turned out tiny
+You can't make a silk purse out of a sow's ear. | Southern saying (AOL) | L | judgment, wit | when nothing will dress it up
+It'll make you wanna slap your mama. | Southern saying (AOL) | L | hunger, swagger | when the food is that good
+Too big for his britches. | Southern saying (AOL) | L | judgment, wit | when someone thinks too much of himself
+She's got gumption. | Southern saying (AOL) | L | pride, defiance | when a woman has nerve
+A rooster one day and a feather duster the next. | Southern saying (AOL) | L | warning, wit | when the top is slippery
+Quit being ugly. | Southern saying (AOL) | L | judgment, menace | when someone is acting mean
+He thinks the sun comes up just to hear him crow. | Southern saying (AOL) | L | wit, judgment | when someone is full of himself
+Livin' in high cotton. | Southern saying (AOL) | L | swagger, pride | when you're living well
+The porch light's on but no one's home. | Southern saying (AOL) | L | wit, judgment | when someone isn't all there
+He ain't got the sense God gave a goose. | Southern saying (AOL) | L | wit, judgment | when someone has no common sense
+Pretty is as pretty does. | Southern saying (AOL) | L | judgment, pride | when looks are covering bad behavior
+Can't never could. | Southern saying (AOL) | L | defiance, pride | when someone talks themselves out of it
+It'll all come out in the wash. | Southern saying (AOL) | L | faith, tenderness | when it's a mess right now
+This ain't my first rodeo. | Southern saying (AOL) | L | swagger, pride | when they think you're new to this
+That dog won't hunt. | Southern saying (AOL) | L | judgment, wit | when the excuse doesn't work
+I want to hug your neck. | Southern saying (AOL) | L | tenderness, longing | when you've missed someone
+Don't mistake endurance for hospitality. | Southern grandma saying (Yahoo) | L | wit, judgment | when someone has stayed too long
+If it had been a snake, it would have bitten you. | Southern grandma saying (Yahoo) | L | wit, tenderness | when it was right in front of you
+If you lie down with dogs, you'll get up with fleas. | Southern grandma saying (Yahoo) | L | warning, judgment | when the company you keep is rubbing off
+A trouble shared is a trouble halved. | Southern grandma saying (Yahoo) | L | tenderness, faith | when someone is carrying it alone
+You're a day late and a dollar short. | Southern grandma saying (Yahoo) | L | wit, judgment | when someone came too late with too little
+Don't take any wooden nickels. | Southern grandma saying (Yahoo) | L | warning, tenderness | when you send someone off into the world
+Sweatin' like a sinner in church. | Southern saying (Life on Summerhill) | L | wit, menace | when someone is nervous and guilty
+Rode hard and put up wet. | Southern saying (Life on Summerhill) | L | ache, wit | when you're worn all the way out
+Busier than a one-legged man in a butt-kicking contest. | Southern saying (Life on Summerhill) | L | wit, swagger | when you're swamped
+Good Lord willing and the creek don't rise. | Southern saying (Life on Summerhill) | L | faith, tenderness | when you're promising if nothing stops you
+Ugly as homemade sin. | Southern saying (Life on Summerhill) | L | wit, judgment | when something is truly ugly
+Can't carry a tune in a bucket. | Southern saying (Life on Summerhill) | L | wit, judgment | when someone can't sing
+He doesn't know where his behind hangs. | Virginia folk saying (B.W. Green, via Blind Pig and the Acorn) | L | wit, judgment | when someone is too proud to know himself
+He knows where the shoe pinches. | Virginia folk saying (B.W. Green, via Blind Pig and the Acorn) | L | ache, tenderness | when someone has lived the hurt
+He furnished the stick to break his own head. | Virginia folk saying (B.W. Green, via Blind Pig and the Acorn) | L | judgment, wit | when someone set up their own downfall
+He has found a mare's nest, and is laughing at the eggs. | Virginia folk saying (B.W. Green, via Blind Pig and the Acorn) | L | wit, judgment | when someone is thrilled about nothing
+He had hardly gotten warm in the nest before he had to go. | Virginia folk saying (B.W. Green, via Blind Pig and the Acorn) | L | ache, longing | when the good thing ended too soon
+He looks like a motherless colt with his lip hanging. | Virginia folk saying (B.W. Green, via Blind Pig and the Acorn) | L | ache, tenderness | when someone looks lost and sad
+Help to salt, help to sorrow. | Virginia folk saying (B.W. Green, via Blind Pig and the Acorn) | L | warning, ache | when spilled salt brings bad luck
+He's got a head and so has a pin. | Virginia folk saying (B.W. Green, via Blind Pig and the Acorn) | L | wit, judgment | when someone has nothing up there
+He was born tired. | Virginia folk saying (B.W. Green, via Blind Pig and the Acorn) | L | wit, judgment | when someone is famously lazy
+He would skin a louse for his hide and tallow. | Virginia folk saying (B.W. Green, via Blind Pig and the Acorn) | L | wit, judgment | when someone is impossibly stingy
+Hew to the line, let the chips fall where they will. | Virginia folk saying (B.W. Green, via Blind Pig and the Acorn) | L | defiance, pride | when you're doing right no matter what
+His father will never be dead as long as he lives. | Virginia folk saying (B.W. Green, via Blind Pig and the Acorn) | L | tenderness, grief | when a child carries a parent's face
+He is eating his white bread now. | Virginia folk saying (B.W. Green, via Blind Pig and the Acorn) | L | warning, wit | when someone's easy days won't last
+His cheese fell off his cracker. | Appalachian saying (Blind Pig and the Acorn reader) | L | wit, judgment | when someone has lost it
+He could stop on a dime and give you nine cents change! | Appalachian saying (Blind Pig and the Acorn reader) | L | swagger, wit | when someone is precise and sharp
+She must of been vaccinated with a victrola needle. | Appalachian saying (Blind Pig and the Acorn reader) | L | wit, judgment | when someone never stops talking
+They got their nose turned so high if it rained they'd drown. | Appalachian saying (Blind Pig and the Acorn reader) | L | wit, judgment | when someone is stuck up
+I was born at night, but it wasn't last night! | Appalachian saying (Blind Pig and the Acorn reader) | L | swagger, defiance | when someone thinks you're naive
+I'd know that old hide in a tan yard. | Appalachian saying (Blind Pig and the Acorn reader) | L | tenderness, wit | when you'd know them anywhere
+I wouldn't trust him in the outhouse with a muzzle on. | Appalachian saying (Blind Pig and the Acorn reader) | L | judgment, warning | when someone can't be trusted at all
+She looks like she was weaned on a pickle. | Appalachian saying (Blind Pig and the Acorn reader) | L | wit, judgment | when someone is sour
+Her wood is wet. | Appalachian saying (Blind Pig and the Acorn reader) | L | wit, judgment | when someone can't get fired up
+No bird ever flew so high he didn't have to land sometime. | Appalachian saying (Blind Pig and the Acorn reader) | L | warning, menace | when someone is acting high and mighty
+That's so good it's sinful. | Appalachian saying (Blind Pig and the Acorn reader) | L | hunger, swagger | when something is too good
+I'm not the one or the two. | Black saying (Defender Network) | L | swagger, defiance | when they mistake you for someone they can try
+If you get your han' in a debil mout' tek it out. | Jamaican proverb (National Library of Jamaica) | L | warning, wit | when you're caught in danger
+No wait till drum beat before you grine you axe. | Jamaican proverb (National Library of Jamaica) | L | warning, pride | when you need to get ready early
+You 'fraid fe yeye, you neber nyam head. | Jamaican proverb (National Library of Jamaica) | L | defiance, hunger | when fear is keeping you from the good part
+Cowad man kip soun' bone. | Jamaican proverb (National Library of Jamaica) | L | warning, wit | when caution is the smart move
+Dawg no hol ef im ha bone. | Jamaican proverb (National Library of Jamaica) | L | wit, judgment | when someone content stops complaining
+When chubble tek yu, pikney shut fit yu. | Jamaican proverb (National Library of Jamaica) | L | ache, grief | when hard times are humbling you
+Yu cyaan ketch Quaku, yu ketch im shut. | Jamaican proverb (National Library of Jamaica) | L | menace, wit | when they can't reach the person so they go after what's theirs
+Mischiff kum by de poun' an' go by de ownse. | Jamaican proverb (National Library of Jamaica) | L | ache, warning | when trouble came fast and is leaving slow
+Poun' ah fret cyaan pay ownse ah dett. | Jamaican proverb (National Library of Jamaica) | L | freedom, wit | when worry isn't fixing anything
+Monkey know which tree to climb. | Trinidadian saying (Matador Network) | L | judgment, warning | when someone always picks the soft target
+Hog say bathe in the first water. | Vincentian proverb (One News St Vincent) | L | hunger, swagger | when you need to move first
+If crab nah walk, e nar geh fat. | Vincentian proverb (One News St Vincent) | L | hunger, freedom | when you have to go out and find it
+Parsons say christen yo pickney first. | Vincentian proverb (One News St Vincent) | L | devotion, tenderness | when your own come first
+Guinea pig nar bring ram goat. | Vincentian proverb (One News St Vincent) | L | wit, judgment | when the child is just like the parent
+The wasteful will always want. | Vincentian proverb (One News St Vincent) | L | warning, judgment | when someone keeps throwing it away
+Goat say him hab wool; sheep say him hab har. | Bahamian proverb (Wikiquote) | L | wit, judgment | when someone is bragging about what they don't have
+Man can't whistle and smoke one time. | Bahamian proverb (Wikiquote) | L | wit, tenderness | when you're trying to do two things at once
+Yer play with puppy, him lick you mouth. | Bahamian proverb (Wikiquote) | L | warning, wit | when you got too familiar and they took liberties
+De rope you pulling, no de rope i cutting. | Bahamian proverb (Wikiquote) | L | defiance, judgment | when they're blaming you for their own doing
+Fool talk much, wise men talk less. | Bahamian proverb (Wikiquote) | L | wit, judgment | when silence is smarter
+Hog know where to rub he skin. | Bahamian proverb (Wikiquote) | L | wit, freedom | when you know your own needs
+Baby who ah cry ah house, and ah door, ah di same ting. | Guyanese proverb (Brown Girl Magazine) | L | tenderness, devotion | when you care for every child as your own
+If yuh gah balls nah laugh gody man. | Guyanese proverb (Brown Girl Magazine) | L | warning, wit | when someone mocks a trouble that could come for them
+Better to bend than to break. | Irish proverb (The Irish Road Trip) | L | tenderness, rebirth | when giving a little will save you
+There's no hearth like your own hearth. | Irish proverb (The Irish Road Trip) | L | tenderness, longing | when you're longing for home
+You never miss the water till the well has run dry. | Irish proverb (The Irish Road Trip) | L | grief, longing | when you realize what you lost
+The day will come when the cow will have use for her tail. | Irish proverb (The Irish Road Trip) | L | faith, menace | when what they mocked will be needed
+For every mile of road there are two miles of ditches. | Irish proverb (IrishCentral) | L | wit, judgment | when there's another side to the story
+As the old cock crows the young cock learns. | Irish proverb (IrishCentral) | L | warning, tenderness | when children are watching
+No need to fear the ill wind when your haystacks are tied down. | Irish proverb (IrishCentral) | L | pride, faith | when you've prepared and can rest
+You'll arrive back with one arm as long as the other. | Irish proverb (IrishCentral) | L | wit, ache | when the errand will come to nothing
+Telephone, telegraph, tell a woman. | Irish proverb (IrishCentral) | L | wit, warning | when news is about to travel
+It's as easy to catch a cold in a King's castle as in a shepherd's hut. | Irish proverb (IrishCentral) | L | wit, judgment | when money can't protect them
+It is the place below that is meant for you, you devil. | Irish curse (Irish Times) | L | menace, fury | when someone is truly wicked
+More than you can shake a stick at. | Southern grandma saying (Yahoo) | L | swagger, wit | when there's plenty
+Too many cooks spoil the gravy. | Southern grandma saying (Yahoo) | L | wit, judgment | when too many people are involved
 `;
 const norm=s=>s.toLowerCase().replace(/\s+/g,' ').trim();
 const hid=s=>{let h=5381;for(const c of norm(s))h=((h<<5)+h+c.codePointAt(0))>>>0;return 's'+h.toString(36)};
