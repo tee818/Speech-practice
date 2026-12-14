@@ -313,6 +313,7 @@ nav a{font-size:12px}
     <p class="mean" id="phmean"></p>
     <p class="ex" id="phex"></p>
     <p class="small" id="phnote"></p>
+    <p class="mute" id="phempty" hidden>Your drill history below is all still here.</p>
     <div class="row"><button class="btn quiet" id="phswap">A different phrase</button></div>
     <p class="mute" style="margin-top:14px">Say it in three sentences of your own. About your day, someone you love, or one of your characters.</p>
     <div class="dial" data-dial><svg viewBox="0 0 120 120"><circle class="tr" cx="60" cy="60" r="54"/><circle class="pg" cx="60" cy="60" r="54"/></svg><div class="t">1:30</div></div>
@@ -365,7 +366,7 @@ nav a{font-size:12px}
     <div class="tags" id="btags"></div>
     <p class="small" id="bcount"></p>
     <div class="bank" id="blist"></div>
-    <details class="reveal" style="margin-top:22px"><summary><b>Check these</b> <span class="small">· ones I couldn't confirm</span></summary>
+    <details class="reveal" id="bcheckwrap" style="margin-top:22px"><summary><b>Check these</b> <span class="small">· ones I couldn't confirm</span></summary>
       <p class="small">I believe these are real, but I couldn't confirm the meaning or who uses them in a source I could read in full. They're kept out of the drills and games. Your call.</p>
       <div class="bank" id="bcheck"></div>
     </details>
@@ -401,7 +402,7 @@ nav a{font-size:12px}
 
 <nav><div id="nav"></div></nav>
 
-<script src="phrases.js?v=2"></script>
+<script src="phrases.js?v=3"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -473,13 +474,14 @@ function route(){const h=location.hash.slice(1),hv=h.split('-')[0],v=VIEWS.inclu
 $('#nav').innerHTML=[['today','Today']].concat(DR.filter(d=>d[3]).map(d=>[d[0],d[3]]),[['log','Log']]).map(([v,l])=>`<a href="#${v}" data-v="${v}">${l}</a>`).join('');
 window.addEventListener('hashchange',route);
 
-function renderToday(){const k=today(),f=doneOf(k),n=DR.filter(d=>f[d[0]]).length;
+const RING=DR.filter(d=>(window.PHRASES||[]).length||!['phrase','shift'].includes(d[0]));
+function renderToday(){const k=today(),f=doneOf(k),n=RING.filter(d=>f[d[0]]).length;
   $('#date').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
-  const C=2*Math.PI*52,seg=C/DR.length;
-  $('#ringsvg').innerHTML=`<circle cx="60" cy="60" r="52" stroke="var(--deep)" stroke-width="12"/>`+DR.map((d,i)=>`<circle cx="60" cy="60" r="52" stroke="${f[d[0]]?'var(--acc)':'var(--line)'}" stroke-dasharray="${seg-7} ${C-seg+7}" stroke-dashoffset="${-i*seg-3.5}"/>`).join('');
+  const C=2*Math.PI*52,seg=C/RING.length;
+  $('#ringsvg').innerHTML=`<circle cx="60" cy="60" r="52" stroke="var(--deep)" stroke-width="12"/>`+RING.map((d,i)=>`<circle cx="60" cy="60" r="52" stroke="${f[d[0]]?'var(--acc)':'var(--line)'}" stroke-dasharray="${seg-7} ${C-seg+7}" stroke-dashoffset="${-i*seg-3.5}"/>`).join('');
   $('#ringword').textContent=wordOf(k);
-  $('#ringcount').textContent=n===DR.length?'all '+DR.length+' done':n+' of '+DR.length+' done';
-  $('#drills').innerHTML=DR.map(d=>`<a class="drill${f[d[0]]?' done':''}" href="#${d[4]||d[0]}" style="color:inherit;text-decoration:none"><span class="tick"></span><span class="nm">${d[1]}</span><span class="mn">${d[2]}</span></a>`).join('');
+  $('#ringcount').textContent=n===RING.length?'all '+RING.length+' done':n+' of '+RING.length+' done';
+  $('#drills').innerHTML=RING.map(d=>`<a class="drill${f[d[0]]?' done':''}" href="#${d[4]||d[0]}" style="color:inherit;text-decoration:none"><span class="tick"></span><span class="nm">${d[1]}</span><span class="mn">${d[2]}</span></a>`).join('');
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('done',a.dataset.v==='phrase'?!!(f.phrase&&f.shift):!!f[a.dataset.v]))}
 
 /* ---------- timer + chime ---------- */
@@ -728,14 +730,16 @@ $('#phsub').addEventListener('click',e=>{const b=e.target.closest('[data-sub]');
 function phStat(a){if(!a)return'';const has=a.text&&a.text.trim(),u=has?usedCount(a.phrase,a.text):0;
   return(has?`${toks(a.text).length} words · the phrase heard ${u} time${u===1?'':'s'}`:'')+(a.done?(has?' · ':'')+'saved at '+clock(a.at):'')}
 function renderPhrase(){const it=phraseOf();
-  if(!it){$('#phbig').textContent='The phrase list didn\'t load. Reload the app once you\'re online.';return}
-  $('#phbig').textContent=it.p;$('#phorg').textContent=[it.o].concat(it.t.filter(t=>t!=='grammar')).join(' · ');
-  $('#phmean').textContent=it.m;$('#phex').textContent=it.e;$('#phnote').textContent=it.n;$('#phnote').hidden=!it.n;
+  const none=!it;['phorg','phmean','phex','phswap','phgo'].forEach(i=>{$('#'+i).hidden=none});if(none)$('#phnote').hidden=true;
+  $('#phempty').hidden=true;
+  if(!it){$('#phbig').textContent=PH.length?'The phrase list didn\'t load. Reload the app once you\'re online.':'The phrase bank is empty for now.';$('#phempty').hidden=!!PH.length}
+  else{$('#phbig').textContent=it.p;$('#phorg').textContent=[it.o].concat(it.t.filter(t=>t!=='grammar')).join(' · ');
+  $('#phmean').textContent=it.m;$('#phex').textContent=it.e;$('#phnote').textContent=it.n;$('#phnote').hidden=!it.n}
   $('#phstat').textContent=phStat(curPh);
   const xs=atts('phrase').slice().reverse();
   $('#phlog').innerHTML=xs.length?xs.slice(0,60).map(a=>`<div><b>${esc(a.phrase)}</b><span>${esc((a.text||'').slice(0,160))}</span><span class="small" style="flex:none">${esc(nice(a.date))}</span></div>`).join(''):'<p class="small">Each phrase you say in your own sentences gets filed here.</p>';
   renderShift();renderGames();if(sub==='bank'&&!$('#blist').children.length)renderBank()}
-$('#phswap').onclick=()=>{if(phBusy())return;const cur=phraseOf();curPh=null;$('#phtext').value='';$('#phplay').replaceChildren();saveDay({phrase:pick(MAIN.filter(x=>x!==cur)).p})};
+$('#phswap').onclick=()=>{if(phBusy())return;const cur=phraseOf(),pool=MAIN.filter(x=>x!==cur);if(!pool.length)return;curPh=null;$('#phtext').value='';$('#phplay').replaceChildren();saveDay({phrase:pick(pool).p})};
 function phEdit(){sofar('ph-today',$('#phtext').value);if(!curPh)return;curPh.text=$('#phtext').value;$('#phstat').textContent=phStat(curPh);
   if(curPh.done){clearTimeout(phT);phT=setTimeout(()=>{saveAtt(curPh);render()},700)}}
 $('#phgo').onclick=async()=>{if(T&&T.view==='ph-today')return stopTimer();if(starting)return;const it=phraseOf();if(!it)return;starting=true;prime();
@@ -749,7 +753,8 @@ $('#phtext').addEventListener('input',phEdit);
 /* register shift */
 const SHP=PH.filter(x=>x.f);
 function newShift(){const pool=SHP.filter(x=>x!==shItem);shItem=pool.length?pick(pool):null}
-function renderShift(){if(!shItem)newShift();if(!shItem)return;
+function renderShift(){if(!shItem)newShift();$('#shnew').hidden=$('#shgo').hidden=!shItem;
+  if(!shItem){$('#shf').textContent='No sentences yet. They come with the new phrase bank.';$('#shtags').innerHTML='';$('#shrev').hidden=true;$('#shstat').textContent='';return}
   const it=curSh&&curSh.item||shItem;
   $('#shf').textContent=it.f;$('#shtags').innerHTML=it.t.filter(t=>t!=='grammar').map(t=>`<span>${esc(t)}</span>`).join('');
   const done=!!(curSh&&curSh.done);$('#shrev').hidden=!done;
@@ -786,9 +791,10 @@ function drawCard(){const run=!!(T&&T.view==='ph-games'&&curG&&!curG.done);$('#g
   let h;
   if(run&&curG.card){const c=curG.card;h=`<div class="lbl">${esc(c.lbl)}</div><div class="q"${c.formal?' style="font-size:clamp(22px,5.5vw,30px);color:var(--ink)"':''}>${esc(c.q)}</div>${c.shown?`<div class="a"><b style="color:var(--acc)">${esc(c.a)}</b><br>${esc(c.sub)}</div>`:''}`}
   else if(curG&&curG.done)h=`<div class="lbl">${esc((GAMES.find(g=>g[0]===curG.game)||['',''])[1])}</div><div class="q">${curG.score} of ${curG.total}</div><div class="a">${curG.items.filter(x=>!x.ok).slice(0,6).map(x=>esc(x.a)).join('<br>')||'You had every card.'}</div>`;
+  else if(!MAIN.length)h=`<div class="lbl">${esc((GAMES.find(g=>g[0]===game)||['',''])[1])}</div><div class="a" style="font-size:17px">The games come back once the new phrase bank is in.</div>`;
   else h=`<div class="lbl">${esc((GAMES.find(g=>g[0]===game)||['',''])[1])}</div><div class="a" style="font-size:17px">Press Start. Cards come up here, and it records you while you play.</div>`;
   $('#gcard').innerHTML=h}
-function renderGames(){$('#gpick').innerHTML=GAMES.map(([k,l])=>`<button data-g="${k}" class="${k===game?'cur':''}">${l}</button>`).join('');$('#ghow').textContent=GHOW[game];
+function renderGames(){$('#ggo').hidden=!MAIN.length;$('#gpick').innerHTML=GAMES.map(([k,l])=>`<button data-g="${k}" class="${k===game?'cur':''}">${l}</button>`).join('');$('#ghow').textContent=GHOW[game];
   const k=today();$('#gfigs').innerHTML=GAMES.map(([g,,s])=>{const b=gBest(k,g);return`<div><b>${b===null?'·':b}</b><span>${s}</span></div>`}).join('');
   drawCard();$('#gstat').textContent=curG?`${curG.score} of ${curG.total}`+(curG.done?' · saved at '+clock(curG.at):' so far'):''}
 $('#gpick').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b||phBusy())return;game=b.dataset.g;curG=null;$('#gtext').value='';$('#gplay').replaceChildren();renderGames()});
@@ -798,7 +804,7 @@ $('#gshow').onclick=()=>{if(curG&&curG.card){curG.card.shown=true;drawCard()}};
 function gEdit(){sofar('ph-games',$('#gtext').value);if(!curG)return;curG.text=$('#gtext').value;
   if(curG.done){clearTimeout(curG.t);curG.t=setTimeout(()=>{saveAtt(gAtt(curG));render()},700)}}
 const gAtt=g=>Object.assign(S.attempts[g.id]||{},{id:g.id,kind:'game',game:g.game,date:g.date,at:g.at,score:g.score,total:g.total,items:g.items,text:g.text||'',secs:g.secs});
-$('#ggo').onclick=async()=>{if(T&&T.view==='ph-games')return stopTimer();if(starting)return;starting=true;prime();
+$('#ggo').onclick=async()=>{if(T&&T.view==='ph-games')return stopTimer();if(starting||!MAIN.length)return;starting=true;prime();
   curG={id:newId(),game,date:today(),at:Date.now(),score:0,total:0,items:[],text:'',secs:60,seen:new Set(),done:false};$('#gplay').replaceChildren();
   await capture('ph-games',$('#gtext'),$('#glive'),gEdit).catch(()=>{});starting=false;
   const g=curG;
@@ -813,8 +819,8 @@ $('#gtext').addEventListener('input',gEdit);
 function renderBank(){const chips=[['','All']].concat(ORIGS.map(o=>[o,o]),FEEL.filter(t=>PH.some(x=>x.t.includes(t))).map(t=>[t,t]),[['grammar','grammar']]);
   $('#btags').innerHTML=chips.map(([k,l])=>`<button data-t="${esc(k)}" class="${k===bTag?'cur':''}">${esc(l)}</button>`).join('');
   const q=bQ.trim().toLowerCase(),xs=PH.filter(x=>(!bTag||x.t.includes(bTag)||x.o===bTag)&&(!q||(x.p+' '+x.m+' '+x.e).toLowerCase().includes(q)));
-  $('#bcount').textContent=xs.length+' of '+PH.length+' phrases';
-  $('#blist').innerHTML=xs.map(x=>`<div class="it"><b>${esc(x.p)}</b> <span class="org">${esc(x.o)}</span><p>${esc(x.m)}</p><p class="ex" style="font-size:17px">${esc(x.e)}</p>${x.n?`<p class="n">${esc(x.n)}</p>`:''}<div class="tags">${x.t.map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="row"><button class="btn quiet" data-load="${x.id}">Make this today's phrase</button></div></div>`).join('')||'<p class="small">Nothing matches that yet.</p>';
+  $('#bcount').textContent=PH.length?xs.length+' of '+PH.length+' phrases':'';$('#bq').hidden=$('#btags').hidden=!PH.length;$('#bcheckwrap').hidden=!PCHK.length;
+  $('#blist').innerHTML=xs.map(x=>`<div class="it"><b>${esc(x.p)}</b> <span class="org">${esc(x.o)}</span><p>${esc(x.m)}</p><p class="ex" style="font-size:17px">${esc(x.e)}</p>${x.n?`<p class="n">${esc(x.n)}</p>`:''}<div class="tags">${x.t.map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="row"><button class="btn quiet" data-load="${x.id}">Make this today's phrase</button></div></div>`).join('')||(PH.length?'<p class="small">Nothing matches that yet.</p>':'<p class="small">The phrase bank is empty for now.</p>');
   $('#bcheck').innerHTML=PCHK.map(([p,m,w])=>`<div class="it"><b>${esc(p)}</b><p>${esc(m)}</p><p class="n">${esc(w)}</p></div>`).join('')}
 $('#btags').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;bTag=b.dataset.t;renderBank()});
 $('#bq').addEventListener('input',()=>{bQ=$('#bq').value;renderBank()});
