@@ -8,8 +8,6 @@ A small daily practice app for speaking under live load. Seven drills, about twe
 4. **Pause drill**: a minute of speech with a breathing cue for silent beats at phrase boundaries; fillers are counted.
 5. **One word loaded**: one feeling word a day to use aloud in a real sentence.
 6. **Line loaded**: one line a day from the library, said aloud and then answered or used in three of your own sentences, recorded.
-7. **Register shift**: a stiff, formal sentence comes up; say it the way you'd say it to someone close. Recorded, then one everyday version from the bank is shown.
-
 7. **Say it hotter**: a flat sentence, said with heat in thirty seconds; then the library shows lines that carry the same feeling.
 
 The **Library** tab also has four 60-second games that pull from the library (Finish the line, Say it hotter, Feeling to line, Rapid heat), and the library itself with shelves, feeling tags, search, and a form to add your own lines.
