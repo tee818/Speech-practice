@@ -308,7 +308,7 @@ nav a{font-size:11.5px}
 </section>
 
 <section id="phrase" data-view>
-  <h2>The library</h2>
+  <h2>Gestalts</h2>
   <p class="mute">Whole lines that carry feeling: how people really talk, and the writers who bled on the page. It keeps growing. Add your own anytime.</p>
   <div class="steps" id="phsub"></div>
 
@@ -375,7 +375,7 @@ nav a{font-size:11.5px}
       <div class="tags" id="addt"></div>
       <input class="search" id="addtx" placeholder="Other feelings, with commas">
       <input class="search" id="addw" placeholder="When you'd say it (optional)">
-      <div class="row"><button class="btn main" id="addgo">Add to the library</button></div>
+      <div class="row"><button class="btn main" id="addgo">Add to Gestalts</button></div>
       <p class="small" id="addstat"></p>
     </details>
     <input class="search" id="bq" type="search" placeholder="Search lines, writers or feelings">
@@ -389,7 +389,7 @@ nav a{font-size:11.5px}
 
 <section id="book" data-view>
   <h2>The Book</h2>
-  <p class="mute">Every line in your library, sorted by the moments you'd reach for it, with what it means. Your own lines join in by their feelings.</p>
+  <p class="mute">Every line in Gestalts, sorted by the moments you'd reach for it, with what it means. Your own lines join in by their feelings.</p>
   <input class="search" id="kq" type="search" placeholder="Search a line, a meaning or a writer">
   <div class="tags" id="kmom"></div>
   <div id="khead"></div>
@@ -405,7 +405,7 @@ nav a{font-size:11.5px}
   <h3>Sixty-second answers</h3>
   <p class="small">Words spoken in each answer, and fillers (um, uh, you know, I mean) underneath.</p>
   <svg class="chart" id="chart4"></svg>
-  <h3>Library games, best each day</h3>
+  <h3>Gestalts games, best each day</h3>
   <p class="small">Cards you had, out of the cards you saw, in each game.</p>
   <svg class="chart" id="chart5"></svg>
   <h3>Lines loaded and said hotter</h3>
@@ -447,7 +447,7 @@ const QS=['What does a perfect slow morning look like for you?','Describe a smel
 const WORDS=[...new Set(('abandonment acceptance admiration adoration affection agitation alarm alienation aloofness amazement ambivalence amusement anger angst anguish annoyance anticipation anxiety apathy apprehension ardor astonishment awe awkwardness belonging betrayal bewilderment bitterness bittersweetness bliss boredom bravado calm chagrin comfort compassion compersion composure confidence confusion consternation contempt contentment courage craving curiosity cynicism defeat defiance dejection delight desire despair desolation determination devotion dignity disappointment disconnection discontent discouragement disdain disgust disillusionment dismay disquiet distress dread eagerness ecstasy elation embarrassment empathy emptiness enchantment ennui envy euphoria exasperation exhaustion exhilaration fascination fear ferocity fondness foreboding forlornness fragility freedom frustration fury gladness glee gloom gratitude grief guilt heartache heaviness helplessness homesickness hope hopelessness horror hostility humiliation humility hurt impatience indifference indignation infatuation insecurity inspiration intimidation irritation isolation jealousy joy jubilance languor liberation loathing loneliness longing love lust melancholy mischief misery mortification neediness nostalgia numbness obsession offense outrage overwhelm panic passion peace pensiveness pity playfulness poignancy powerlessness pride rage rapture rawness regret rejection relief reluctance remorse reproach resentment resignation restlessness reverence revulsion righteousness sadness satisfaction saudade schadenfreude scorn security self-pity sentimentality serenity shame sheepishness shock skepticism smugness sorrow spite sullenness surrender suspense sympathy tenderness tension terror thrill timidity torment tranquility trepidation triumph trust uncertainty unease unworthiness vindication vulnerability wariness weariness wistfulness woe wonder worry wrath wretchedness yearning zeal zest').split(' '))];
 const KINDS=[['restart','Restart'],['circle','Circling'],['miss','Missed word'],['other','Something else']];
 const FILLS=[['clean','Clean silences'],['few','A few fillers'],['many','Lots of fillers']];
-const DR=[['sprints','Retrieval sprints','3 min','Sprints'],['answer','The sixty-second answer','2 min','60 s'],['loop','The transcript loop','8 min','Loop'],['pause','Pause drill','1 min','Pause'],['word','One word loaded','all day','Word'],['phrase','Line loaded','2 min','Library','phrase-today'],['shift','Say it hotter','1 min',null,'phrase-shift']];
+const DR=[['sprints','Retrieval sprints','3 min','Sprints'],['answer','The sixty-second answer','2 min','60 s'],['loop','The transcript loop','8 min','Loop'],['pause','Pause drill','1 min','Pause'],['word','One word loaded','all day','Word'],['phrase','Line loaded','2 min','Gestalts','phrase-today'],['shift','Say it hotter','1 min',null,'phrase-shift']];
 const ROUNDS=[['cat','Category'],['letter','Letter'],['feel','Feeling words']];
 const STOP=new Set('a an and the of or to in on at is it its i im um umm uh uhh uhm er erm ah hmm mm so and then also okay ok yeah like um-hmm'.split(' '));
 
@@ -758,11 +758,11 @@ const FLAT=[['I care about you a lot.','devotion'],['You matter to me more than 
   ['This moment is beautiful.','wonder'],['I am amazed by you.','wonder'],
   ['I feel alone, even around people.','solitude'],['I need some time by myself.','solitude'],
   ['I came through it changed.','rebirth'],['I am starting over.','rebirth']];
-const SUBS=[['today','Line loaded'],['shift','Say it hotter'],['games','Games'],['bank','The library']];
+const SUBS=[['today','Line loaded'],['shift','Say it hotter'],['games','Games'],['bank','Gestalts']];
 const GAMES=[['finish','Finish the line','Finish'],['plain','Say it hotter','Hotter'],['feel','Feeling to line','Feeling'],['rapid','Rapid heat','Rapid']];
 const GHOW={finish:'You get the start of a line. Say the whole thing, then say why it lands. Tap Had it or Pass.',
-  plain:'A flat sentence comes up. Say it with heat, the way it really feels. Tap Had it when yours lands. Show me gives lines from the library.',
-  feel:'A feeling comes up. Say any line that carries it, from the library or your own mouth. Show me gives a few.',
+  plain:'A flat sentence comes up. Say it with heat, the way it really feels. Tap Had it when yours lands. Show me gives lines from Gestalts.',
+  feel:'A feeling comes up. Say any line that carries it, from Gestalts or your own mouth. Show me gives a few.',
   rapid:'Flat sentences, a new one every six seconds. Put heat in it before it moves on. Tap Had it when one comes.'};
 let sub='today',curPh=null,curSh=null,curG=null,shItem=null,game='finish',bTag='',bShelf='',bQ='',bDel=null,phT,shT,addS='living',addT=new Set();
 const dayN=k=>{const [y,m,dd]=k.split('-').map(Number);return Math.round(Date.UTC(y,m-1,dd)/864e5)};
@@ -784,7 +784,7 @@ function phStat(a){if(!a)return'';const has=a.text&&a.text.trim(),u=has?usedCoun
 function renderPhrase(){const it=phraseOf(),none=!it;
   if(it){const d=S.days[today()];if(!d||!d.phrase){const dd=day();dd.phrase=it.p;dd.upd=Date.now();put('d'+today(),dd)}}
   ['phorg','phmean','phex','phswap','phgo'].forEach(i=>{$('#'+i).hidden=none});$('#phnote').hidden=true;$('#phempty').hidden=!none;
-  if(none)$('#phbig').textContent='The library is empty. Add a line of your own in The library.';
+  if(none)$('#phbig').textContent='Gestalts is empty. Add a line of your own in Gestalts.';
   else{const big=$('#phbig');big.textContent=it.p;big.classList.toggle('long',it.p.length>70);big.classList.toggle('deep',it.s==='deep');
     $('#phorg').textContent=[byOf(it),shelfName(it)].filter(Boolean).join(' · ');
     $('#phmean').innerHTML=it.t.map(t=>`<span>${esc(t)}</span>`).join('');$('#phex').textContent=it.w?'When you\'d say it: '+it.w:'';$('#phex').hidden=!it.w}
@@ -806,11 +806,11 @@ $('#phtext').addEventListener('input',phEdit);
 /* say it hotter */
 function newShift(){const tags=new Set(LIB().flatMap(x=>x.t)),pool=FLAT.filter(f=>tags.has(f[1])&&(!shItem||f[0]!==shItem.f));shItem=pool.length?(([f,t])=>({f,t}))(pick(pool)):null}
 function renderShift(){if(!shItem)newShift();$('#shnew').hidden=$('#shgo').hidden=!shItem;
-  if(!shItem){$('#shf').textContent='Add a few lines to the library and the flat sentences come with them.';$('#shtags').innerHTML='';$('#shrev').hidden=true;$('#shstat').textContent='';return}
+  if(!shItem){$('#shf').textContent='Add a few lines to Gestalts and the flat sentences come with them.';$('#shtags').innerHTML='';$('#shrev').hidden=true;$('#shstat').textContent='';return}
   const it=curSh&&curSh.item||shItem;
   $('#shf').textContent=it.f;$('#shtags').innerHTML=`<span>${esc(it.t)}</span>`;
   const done=!!(curSh&&curSh.done);$('#shrev').hidden=!done;
-  if(done)$('#shrev').innerHTML=`<p class="small">Lines in the library that carry ${esc(it.t)}</p>`+curSh.picks.map(x=>`<b style="display:block;font:600 22px/1.25 var(--serif);color:var(--acc);margin:8px 0 2px">${esc(x.p)}</b><p class="small">${esc(byOf(x))}</p>`).join('')+`<p class="small">Yours counts if it has heat and sounds like you.</p>`;
+  if(done)$('#shrev').innerHTML=`<p class="small">Lines in Gestalts that carry ${esc(it.t)}</p>`+curSh.picks.map(x=>`<b style="display:block;font:600 22px/1.25 var(--serif);color:var(--acc);margin:8px 0 2px">${esc(x.p)}</b><p class="small">${esc(byOf(x))}</p>`).join('')+`<p class="small">Yours counts if it has heat and sounds like you.</p>`;
   $('#shstat').textContent=done?'Saved at '+clock(curSh.at)+' · '+atts('shift',today()).length+' today':''}
 $('#shnew').onclick=()=>{if(phBusy())return;curSh=null;$('#shtext').value='';$('#shplay').replaceChildren();newShift();renderShift()};
 function shEdit(){sofar('ph-shift',$('#shtext').value);if(!curSh)return;curSh.text=$('#shtext').value;
@@ -844,7 +844,7 @@ function drawCard(){const run=!!(T&&T.view==='ph-games'&&curG&&!curG.done);$('#g
   let h;const nm=g=>(GAMES.find(x=>x[0]===g)||['',''])[1];
   if(run&&curG.card){const c=curG.card;h=`<div class="lbl">${esc(c.lbl)}</div><div class="q"${c.formal?' style="font-size:clamp(22px,5.5vw,30px);color:var(--ink)"':''}>${esc(c.q)}</div>${c.shown?`<div class="a"><b style="color:var(--acc);white-space:pre-line">${esc(c.a)}</b><br>${esc(c.sub)}</div>`:''}`}
   else if(curG&&curG.done)h=`<div class="lbl">${esc(nm(curG.game))}</div><div class="q">${curG.score} of ${curG.total}</div><div class="a" style="white-space:pre-line">${curG.items.filter(x=>!x.ok).slice(0,6).map(x=>esc(x.a)).join('\n')||'You had every card.'}</div>`;
-  else if(!canPlay())h=`<div class="lbl">${esc(nm(game))}</div><div class="a" style="font-size:17px">The games need a few lines in the library first.</div>`;
+  else if(!canPlay())h=`<div class="lbl">${esc(nm(game))}</div><div class="a" style="font-size:17px">The games need a few lines in Gestalts first.</div>`;
   else h=`<div class="lbl">${esc(nm(game))}</div><div class="a" style="font-size:17px">Press Start. Cards come up here, and it records you while you play.</div>`;
   $('#gcard').innerHTML=h}
 function renderGames(){$('#ggo').hidden=!canPlay();$('#gpick').innerHTML=GAMES.map(([k,l])=>`<button data-g="${k}" class="${k===game?'cur':''}">${l}</button>`).join('');$('#ghow').textContent=GHOW[game];
@@ -876,7 +876,7 @@ $('#addt').addEventListener('click',e=>{const b=e.target.closest('[data-at]');if
 $('#adds').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;addS=b.dataset.s;drawAddTags()});
 $('#addgo').onclick=()=>{const p=$('#addp').value.trim().replace(/\s+/g,' '),st=t=>{$('#addstat').textContent=t};
   if(toks(p).length<2)return st('A line needs at least two words.');
-  if(LIB().some(x=>normL(x.p)===normL(p)))return st('That one is already in the library.');
+  if(LIB().some(x=>normL(x.p)===normL(p)))return st('That one is already in Gestalts.');
   const t=[...addT].concat($('#addtx').value.split(',').map(x=>x.trim().toLowerCase()).filter(Boolean)).filter((x,i,a)=>a.indexOf(x)===i);
   saveLib({id:'m'+newId(),mine:true,p,by:$('#addby').value.trim(),s:addS,t,w:$('#addw').value.trim(),at:Date.now()});
   ['#addp','#addby','#addtx','#addw'].forEach(s=>{$(s).value=''});addT=new Set();drawAddTags();bShelf='mine';bTag='';st('Added. It\'s under Yours, and it joins the daily line and the games.');render()};
