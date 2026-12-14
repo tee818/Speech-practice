@@ -221,6 +221,245 @@ If all else perished, and he remained, I should still continue to be | Emily Bro
 Whatever our souls are made of, his and mine are the same | Emily Brontë, Wuthering Heights | D | devotion, wonder
 My soul's bliss kills my body, but does not satisfy itself. | Emily Brontë, Wuthering Heights | D | hunger, ache
 Will you forget me — will you be happy when I am in the earth? | Emily Brontë, Wuthering Heights | D | grief, longing
+I'm tired, tired of being enclosed here. | Emily Brontë, Wuthering Heights | D | freedom, ache
+You are worse than twenty foes, you poisonous friend! | Emily Brontë, Wuthering Heights | D | fury, judgment
+I shouldn't care what you suffered. I care nothing for your sufferings. | Emily Brontë, Wuthering Heights | D | menace
+Oh, God! It's a long fight, I wish it were over! | Emily Brontë, Wuthering Heights | D | ache
+Proud people breed sad sorrows for themselves. | Emily Brontë, Wuthering Heights | D | judgment, warning
+I assure you, a tiger, or a venomous serpent could not rouse terror in me equal to that which he wakens. | Emily Brontë, Wuthering Heights | D | menace
+Oh, God, I know no joy as great as a moment of rushing into a new love, no ecstasy like that of a new love. | Anaïs Nin | D | hunger, wonder
+The body is an instrument which only gives off music when it is used as a body. | Anaïs Nin | D | hunger
+Always an orchestra, and just as music traverses walls, so sensuality traverses the body and reaches up to ecstasy. | Anaïs Nin | D | hunger
+It is the gong of the orgasm. | Anaïs Nin | D | hunger
+For you and for me the highest moment, the keenest joy, is not when our minds dominate but when we lose our minds | Anaïs Nin | D | surrender, hunger
+Ecstasy is the moment of exaltation from wholeness! | Anaïs Nin | D | hunger, wonder
+I refuse to live in the ordinary world as ordinary women. | Anaïs Nin | D | defiance, freedom
+I will not adjust myself to the world. I am adjusted to myself. | Anaïs Nin | D | pride, defiance
+I feel a fatigue at feeling, at the fervor of my dreams, the fever of my thought, the intensity of my hallucinations. | Anaïs Nin | D | ache
+To withhold from living is to die ... the more you give of yourself to life the more life nourishes you. | Anaïs Nin | D | freedom, hunger
+But for a woman, the climax is not in the birth, but in the moment when man rests inside of her. | Anaïs Nin | D | hunger, surrender
+People living deeply have no fear of death. | Anaïs Nin | D | freedom, faith
+Someday I'll be locked up for love insanity. | Anaïs Nin | D | devotion, wit
+I have to be a Spanish savage at some time of the day. | Anaïs Nin | D | freedom, wit
+Only in the fever of creation could she recreate her own lost life. | Anaïs Nin | D | rebirth, hunger
+Twelve years weigh on a person like pounds of lead. | Clarice Lispector | D | grief
+I have been sculpted into so many statues and haven't frozen in place | Clarice Lispector | D | rebirth, defiance
+Yet around her things were living so violently sometimes. | Clarice Lispector, O Lustre | D | wonder
+Courage however was deciding to start. | Clarice Lispector | D | rebirth
+jealousy, it was jealousy, the cold hand mashing her slowly, squeezing her, diminishing her soul. | Clarice Lispector, Near to the Wild Heart | D | ache, fury
+Freedom isn't enough. What I desire doesn't have a name yet. | Clarice Lispector, Near to the Wild Heart | D | hunger, freedom
+there are so many things in me besides what I know, so many things always silent. Why unspeaking? | Clarice Lispector, Near to the Wild Heart | D | solitude
+Oh God! Having just one life was so little. | Clarice Lispector | D | hunger
+Could love be giving your own solitude to another? | Clarice Lispector | D | devotion, solitude
+I'm an insurmountable mountain along my own path. | Clarice Lispector | D | ache
+Living isn't courage, knowing that you're living, that's courage | Clarice Lispector, The Passion According to G.H. | D | wonder
+By not being, I was. To the edge of what I wasn't, I was. | Clarice Lispector, The Passion According to G.H. | D | solitude
+Oh, but to reach silence, what a huge effort of voice. | Clarice Lispector, The Passion According to G.H. | D | ache
+I want to possess the atoms of time. | Clarice Lispector, Agua viva | D | hunger
+I write as if to save somebody’s life. Probably my own. | Clarice Lispector, A Breath of Life | D | hunger, rebirth
+Life is a kind of madness that death makes. | Clarice Lispector, A Breath of Life | D | grief
+Suffering for a being deepens the heart within the heart. | Clarice Lispector, A Breath of Life | D | devotion, ache
+I don't have anything to nourish me: I eat myself | Clarice Lispector, A Breath of Life | D | hunger, solitude
+And I scream: I feel, I suffer, I am happy, I am moved. | Clarice Lispector, A Breath of Life | D | hunger, wonder
+More than anything, I search for myself in my great void. | Clarice Lispector, A Breath of Life | D | solitude
+Sometimes writing a single line is enough to save your own heart. | Clarice Lispector, A Breath of Life | D | rebirth
+One monkey don't stop no show! | Black saying (Proverbicals) | L | swagger, defiance | when one person drops out and you're going on without them
+God does not bless mess. | Black saying (Proverbicals) | L | judgment, faith | when someone wants a blessing on something crooked
+Love don't love nobody. | Black saying (Proverbicals) | L | ache, warning | when love just hurt somebody and they're surprised
+We ain't what we want to be; we ain't what we gonna be; but thank God, we ain't what we was. | Black saying (Proverbicals) | L | rebirth, faith | when you're not there yet but you've come a long way
+It takes a heap of licks to strike a nail in the dark. | Black saying (Proverbicals) | L | faith, ache | when something hard is taking many tries
+When I get on you I am going to pay you for old and new. | Black saying (Proverbicals) | L | menace, warning | when they've been getting away with things for a while
+You better go on somewhere with that! | Black saying (Proverbicals) | L | defiance, wit | when someone brings you nonsense
+God can do anything but fail. | Black saying (Proverbicals) | L | faith | when nothing else is holding you up
+Girl, have several seats. | Black saying (Proverbicals) | L | judgment, wit | when someone is doing way too much
+A empty wagon makes a lot of noise. | Black saying (Proverbicals) | L | judgment, wit | when the loudest one has the least to say
+Mothers raise their daughters and let their sons grow up. | Black saying (Proverbicals) | L | judgment | when a grown man still can't do for himself
+Old Satan couldn't get along without plenty of help. | Black saying (Proverbicals) | L | judgment, warning | when somebody helped the trouble along
+Stop crying before I give you something to cry about. | Black mama saying (MadameNoire) | L | menace, wit
+You got McDonald’s money? | Black mama saying (MadameNoire) | L | wit | when someone wants what they can't pay for
+We got food at the house. | Black mama saying (MadameNoire) | L | wit, judgment | when someone wants to spend when there's no need
+I do not care what their mama does. I am not their mama. | Black mama saying (MadameNoire) | L | defiance, wit | when someone points to what others are allowed to do
+Even a broke clock is right twice a day. | Black mama wisdom (Defender Network) | L | wit, judgment | when someone who's usually wrong gets one right
+You ain't got a pot nor window. | Black saying (Defender Network) | L | wit, judgment | when someone has big plans and nothing under them
+You don't know nuthin' 'bout dat, see. | Black saying (Defender Network) | L | swagger, pride | when an elder shows they still have it
+Fix it, Jesus. | Black saying (Defender Network) | L | faith, surrender | when things seem past fixing
+A whole nutha level | Black saying (Defender Network) | L | swagger, wonder | when something goes far past what you expected
+Mouths don't empty themselves unless ears are sympathetic and knowing. | Zora Neale Hurston, Mules and Men | D | tenderness, solitude
+Many a man thinks he is making something when he's only changing things around. | Zora Neale Hurston, Mules and Men | D | judgment, wit
+Belief in magic is older than writing. So nobody knows how it started. | Zora Neale Hurston, Mules and Men | D | faith, wonder
+I am made, crudely, for success. | Sylvia Plath, Journals | D | pride, hunger
+To the person in the bell jar, blank and stopped as a dead baby, the world itself is the bad dream. | Sylvia Plath, The Bell Jar | D | grief, solitude
+If you expect nothing from somebody you are never disappointed. | Sylvia Plath, The Bell Jar | D | ache, warning
+Woman-haters were like gods: invulnerable and chock-full of power. | Sylvia Plath, The Bell Jar | D | judgment, fury
+There must be quite a few things a hot bath won't cure, but I don't know many of them. | Sylvia Plath, The Bell Jar | D | tenderness, wit
+Every woman adores a Fascist | Sylvia Plath, Daddy | D | menace, surrender
+There's a stake in your fat black heart | Sylvia Plath, Daddy | D | fury, menace
+Now I am a lake. | Sylvia Plath | D | surrender, solitude
+The moon is no door. | Sylvia Plath, The Moon and the Yew Tree | D | solitude, grief
+I'm a riddle in nine syllables | Sylvia Plath, Metaphors | D | wonder, wit
+I have been flickering, off, on, off, on. | Sylvia Plath | D | ache
+I do it so it feels real. | Sylvia Plath, Lady Lazarus | D | ache, defiance
+I am terrified by this dark thing | Sylvia Plath, Elm | D | ache, warning
+I, too, am America. | Langston Hughes, I, Too | D | pride, defiance
+They'll see how beautiful I am | Langston Hughes, I, Too | D | pride
+My soul has grown deep like the rivers. | Langston Hughes, The Negro Speaks of Rivers | D | pride, faith
+What happens to a dream deferred? | Langston Hughes, Harlem | D | longing, warning
+Life is a broken-winged bird | Langston Hughes, Dreams | D | grief, longing
+Love is a naked shadow | Langston Hughes, Song for a Dark Girl | D | grief, ache
+I am not free while any woman is unfree, even when her shackles are very different from my own. | Audre Lorde, The Uses of Anger | D | freedom, devotion
+Each time you love, love as deeply as if it were forever | Audre Lorde | D | devotion
+Only, nothing is eternal. | Audre Lorde | D | grief
+I feel therefore I can be free. | Audre Lorde, Poetry Is Not a Luxury | D | freedom
+Poetry is not only dream or vision, it is the skeleton architecture of our lives. | Audre Lorde, Poetry Is Not a Luxury | D | wonder, pride
+Caring for myself is not self-indulgence, it is self-preservation, and that is an act of political warfare. | Audre Lorde, A Burst of Light | D | defiance, pride
+Overextending myself is not stretching myself. | Audre Lorde, A Burst of Light | D | warning, tenderness
+Every woman has a well-stocked arsenal of anger potentially useful against those oppressions | Audre Lorde, The Uses of Anger | D | fury, defiance
+Life was treasure. The only treasure. | Octavia E. Butler, Imago | D | wonder, hunger
+Sometimes, one must become a master to avoid becoming a slave. | Octavia E. Butler, Wild Seed | D | menace, defiance
+Different is dangerous. It might kill you. | Octavia E. Butler, Dawn | D | warning
+All that you touch You Change. | Octavia E. Butler, Parable of the Sower | D | wonder, rebirth
+Freedom is dangerous, Cory, but it's precious, too. | Octavia E. Butler, Parable of the Sower | D | freedom, warning
+Belief will not save you. | Octavia E. Butler, Parable of the Talents | D | warning, judgment
+A tree / Cannot grow / In its parents' shadows. | Octavia E. Butler, Parable of the Sower | D | freedom, rebirth
+Stop acting so small. You are the universe in ecstatic motion. | attributed to Rumi (Goodreads) | D | pride, wonder
+What you seek is seeking you. | attributed to Rumi (Goodreads) | D | longing, faith
+Don’t grieve. Anything you lose comes round in another form. | attributed to Rumi (Goodreads) | D | grief, faith
+If you are irritated by every rub, how will your mirror be polished? | attributed to Rumi (Goodreads) | D | judgment, rebirth
+Forget safety. Live where you fear to live. Destroy your reputation. Be notorious. | attributed to Rumi (Goodreads) | D | freedom, defiance
+My soul is from elsewhere, I'm sure of that, and I intend to end up there. | attributed to Rumi (Goodreads) | D | longing, faith
+Sell your cleverness and buy bewilderment. | attributed to Rumi (Goodreads) | D | wonder, surrender
+Lovers don't finally meet somewhere. They're in each other all along. | attributed to Rumi (Goodreads) | D | devotion
+Where there is ruin, there is hope for a treasure. | attributed to Rumi (Goodreads) | D | rebirth, faith
+Let yourself be drawn by the stronger pull of that which you truly love. | attributed to Rumi (Goodreads) | D | devotion, surrender
+The wound is the place where the Light enters you. | attributed to Rumi (Goodreads) | D | rebirth, ache
+Don't be satisfied with stories, how things have gone with others. Unfold your own myth. | attributed to Rumi (Goodreads) | D | freedom, pride
+Your pain is the breaking of the shell that encloses your understanding. | Kahlil Gibran, The Prophet | D | ache, rebirth
+Love knows not its own depth until the hour of separation. | Kahlil Gibran, The Prophet | D | longing, grief
+Half of what I say is meaningless, but I say it so that the other half may reach you. | Kahlil Gibran, Sand and Foam | D | tenderness, wit
+Strange that creatures without backbones have the hardest shells. | Kahlil Gibran, Sand and Foam | D | judgment, wit
+You are your own forerunner, and the towers you have builded are but the foundation of your giant-self. | Kahlil Gibran, The Forerunner | D | pride, rebirth
+My enemy said to me, 'Love your enemy.' And I obeyed him and loved myself. | Kahlil Gibran | D | wit, pride
+Love gives naught but itself and takes naught but from itself. | Kahlil Gibran, The Prophet | D | devotion
+My loneliness was born when men praised my talkative faults and blamed my silent virtues. | Kahlil Gibran, Sand and Foam | D | solitude
+God did not give me my life to throw away. | Charlotte Brontë, Jane Eyre | D | pride, faith
+You think wrong! — I have as much soul as you — and full as much heart! | Charlotte Brontë, Jane Eyre | D | defiance, pride
+I scorn the counterfeit sentiment you offer | Charlotte Brontë, Jane Eyre | D | judgment, defiance
+Conventionality is not morality. Self-righteousness is not religion. | Charlotte Brontë, Jane Eyre | D | judgment
+Nobody knows how many rebellions besides political rebellions ferment in the masses of life which people earth. | Charlotte Brontë, Jane Eyre | D | defiance, wonder
+Poets should be ashamed to die before they kiss the sun. | Nikki Giovanni | D | hunger, wonder
+Poets must live in misery and ecstasy, to sing a song with the katydids. | Nikki Giovanni | D | hunger, ache
+Black love is Black wealth | Nikki Giovanni | D | pride, devotion
+let's build what we become when we dream | Nikki Giovanni | D | rebirth, wonder
+if it does not delight discard the heart for poetry is joy | Nikki Giovanni | D | freedom
+Drowning is not so pitiful / As the attempt to rise. | Emily Dickinson | D | ache, grief
+Heart, we will forget him! / You and I, to-night! | Emily Dickinson | D | grief, longing
+I never hear the word 'escape' / Without a quicker blood | Emily Dickinson | D | freedom, hunger
+Not with a Club, the Heart is broken / Nor with a Stone | Emily Dickinson | D | grief, ache
+A death-blow is a life-blow to some | Emily Dickinson | D | rebirth
+I reason, earth is short, / And anguish absolute. | Emily Dickinson | D | grief
+Mine enemy is growing old | Emily Dickinson | D | menace, judgment
+What is the main thing in love? To know and to hide. | Marina Tsvetaeva | D | devotion, ache
+The passion for the hidden — the passion for the revealed. | Marina Tsvetaeva | D | hunger
+A deception that elevates us is dearer than a host of low truths. | Marina Tsvetaeva | D | wonder
+The moment we choose to love we begin to move towards freedom | bell hooks, Outlaw Culture | D | freedom, devotion
+People with healthy self-esteem do not need to create pretend identities. | bell hooks, Rock My Soul | D | pride, judgment
+grief is perhaps the last and final translation of love. | Ocean Vuong | D | grief, devotion
+Two days - today without my mother, and yesterday, when she was alive. | Ocean Vuong | D | grief
+They say nothing lasts forever but they're just scared it will last longer than they can love it. | Ocean Vuong, On Earth We're Briefly Gorgeous | D | devotion, ache
+I miss you more than I remember you. | Ocean Vuong, On Earth We're Briefly Gorgeous | D | longing, grief
+Sometimes being offered tenderness feels like the very proof that you've been ruined. | Ocean Vuong, On Earth We're Briefly Gorgeous | D | ache, tenderness
+Because the sunset, like survival, exists only on the verge of its own disappearing. | Ocean Vuong, On Earth We're Briefly Gorgeous | D | wonder, grief
+Too much joy, I swear, is lost in our desperation to keep it. | Ocean Vuong, On Earth We're Briefly Gorgeous | D | ache, longing
+What were you before you met me? / I think I was drowning / And what are you now? / Water | Ocean Vuong, On Earth We're Briefly Gorgeous | D | devotion, rebirth
+To be a monster is to be a hybrid signal, a lighthouse: both shelter and warning at once. | Ocean Vuong, On Earth We're Briefly Gorgeous | D | menace, tenderness
+I am writing you from inside a body that used to be yours. | Ocean Vuong, On Earth We're Briefly Gorgeous | D | grief, tenderness
+I'm sorry I keep saying How are you? when I really mean Are you happy? | Ocean Vuong, On Earth We're Briefly Gorgeous | D | tenderness, ache
+Green was the silence, wet was the light, / the month of June trembled like a butterfly. | Pablo Neruda, 100 Love Sonnets | D | wonder, tenderness
+so I wait for you like a lonely house / till you will see me again and live in me. / Till then my windows ache. | Pablo Neruda, 100 Love Sonnets | D | longing, solitude
+I crave your mouth, your voice, your hair. / Silent and starving, I prowl through the streets. | Pablo Neruda, 100 Love Sonnets | D | hunger, longing
+Love is a clash of lightnings | Pablo Neruda, 100 Love Sonnets | D | hunger
+I touched you and my life stopped | Pablo Neruda, 100 Love Sonnets | D | devotion, surrender
+Like a jar you housed infinite tenderness | Pablo Neruda, 100 Love Sonnets | D | tenderness
+I want / To do with you what spring does with the cherry trees. | Pablo Neruda, Twenty Love Poems | D | hunger, tenderness
+I loved her, and sometimes she loved me too. | Pablo Neruda, Twenty Love Poems | D | grief, ache
+I love what I do not have. You are so far. | Pablo Neruda, Twenty Love Poems | D | longing
+There were thirst and hunger, and you were the fruit. | Pablo Neruda, Twenty Love Poems | D | hunger
+Love is so short, forgetting is so long. | Pablo Neruda, Twenty Love Poems | D | grief, longing
+There is no greater agony than bearing an untold story inside you. | Maya Angelou | D | ache, hunger
+When someone shows you who they are believe them the first time. | Maya Angelou | D | warning, judgment
+Music was my refuge. I could crawl into the space between the notes and curl my back to loneliness. | Maya Angelou | D | solitude, tenderness
+You may not control all the events that happen to you, but you can decide not to be reduced by them. | Maya Angelou | D | defiance, pride
+Have enough courage to trust love one more time and always one more time. | Maya Angelou | D | devotion, faith
+Never make someone a priority when all you are to them is an option. | Maya Angelou | D | pride, warning
+You alone are enough. You have nothing to prove to anybody. | Maya Angelou | D | pride
+Everything in the universe has a rhythm, everything dances. | Maya Angelou | D | wonder
+My springtime, my merry faced love, my daytime, my sweetheart, laughing leaf | Sultan Suleiman (as Muhibbi), to Hürrem | D | devotion, tenderness
+My woman of the beautiful hair, my love of the slanted brow, my love of eyes full of misery | Sultan Suleiman (as Muhibbi), to Hürrem | D | devotion, hunger
+My plants, my sweet, my rose, the one only who does not distress me in this room | Sultan Suleiman (as Muhibbi), to Hürrem | D | devotion, tenderness
+I'll sing your praises always | Sultan Suleiman (as Muhibbi), to Hürrem | D | devotion
+My Badakhshan, my Baghdad and Khorasan | Sultan Suleiman (as Muhibbi), to Hürrem | D | devotion, wonder
+Pride feels no pain. | Black family saying (USC Folklore Archives) | L | pride | when you're putting up with discomfort because you're proud of how you're carrying yourself
+A man with one watch always knows what time it is, but a man with two watches is never sure. | Southern saying (USC Folklore Archives) | L | wit, judgment | when too many opinions are making you doubt
+You smell like outside. | Black mama saying (Celebree) | L | wit
+You better fix your face. | Black mama saying (Celebree) | L | warning, menace | when someone's attitude shows on their face
+You make your bed hard, you gotta lay in it. | Black saying (Rickey Smiley) | L | judgment, warning | when somebody's choices come back on them
+It takes a strong woman to fill that cup. | Black saying (Rickey Smiley) | L | pride | when you honor a woman who's carried a lot
+Go sit down somewhere. | Black saying (Rickey Smiley) | L | judgment, warning | when someone is doing too much
+You can get glad in the same pants you got mad in. | Southern mama saying (Matador) | L | wit, warning | when someone storms off mad
+Worrying is like sitting in a rockin' chair. It don't get you no further down the road. | Southern mama saying (Matador) | L | wit, faith
+They'd tear out a stop sign to argue with the hole. | Southern saying (Matador) | L | wit, judgment | when someone will argue about anything
+She could beat her own gums to death. | Southern saying (Matador) | L | wit, judgment | when someone talks without stopping
+That's a lie and the truth ain't in it. | Black elder saying (Defender Network) | L | judgment, wit | when you're calling out a straight lie
+If I had your hand I'd turn mine in. | Black elder saying (Defender Network) | L | wit | when someone else got lucky
+He tryin' to put a five-dollar hat on a nickel head. | Black elder saying (Defender Network) | L | judgment, wit | when someone is pretending to be more than they are
+I'd drink a tub of yo' baff water. | Black elder saying (Defender Network) | L | hunger, wit | when someone is just that fine
+Fine as all-da-be-damn. | Black elder saying (Defender Network) | L | hunger, swagger | when someone is unbelievably fine
+If you don't shush, I'll slap the taste out of yo' mouth. | Black elder saying (Defender Network) | L | menace, wit
+Chile, I'll whip the Black off you. | Black elder saying (Defender Network) | L | menace, wit
+Is pig pork? | Black elder saying (Defender Network) | L | wit, swagger | when the answer is obviously yes
+Peacock hide him foot when him hear 'bout him tail. | Jamaican proverb (National Library of Jamaica) | L | judgment, wit | when proud people get touchy about their weak spot
+Chicken merry, hawk deh near. | Jamaican proverb (National Library of Jamaica) | L | warning | when everything feels too sweet and you should watch your back
+Yu shake man han, but yu noh shake im hawt. | Jamaican proverb (National Library of Jamaica) | L | warning | when a friendly face doesn't show you what's inside
+Ole fiyah tick easy fe ketch. | Jamaican proverb (National Library of Jamaica) | L | longing, warning | when an old flame starts calling again
+Wha sweet a mout' hat a belly. | Jamaican proverb (National Library of Jamaica) | L | warning, hunger | when something tempting is going to cost you
+Pit inna de sky, it fall inna yuh y'eye. | Jamaican proverb (National Library of Jamaica) | L | warning, judgment | when what someone does to others is coming back
+Me come yah fe drink milk, me noh come yah fe count cow. | Jamaican proverb (National Library of Jamaica) | L | wit, defiance | when you're minding your own business
+Ebry dyay debble help teef; wan dyah Gad wi help watchman. | Jamaican proverb (National Library of Jamaica) | L | faith, judgment | when wrongdoers are winning for now
+Cack mowt kill cack. | Jamaican proverb (National Library of Jamaica) | L | warning | when someone's bragging is about to ruin them
+Waant aal, lose aal. | Jamaican proverb (National Library of Jamaica) | L | warning, hunger | when greed is about to cost everything
+Wanti wanti cyaan getti, an' getti getti noh wanti. | Jamaican proverb (National Library of Jamaica) | L | longing, wit | when you can't get what you want and don't want what you have
+Fiyah deh a muss-muss tail, him tink a cool breeze. | Jamaican proverb (National Library of Jamaica) | L | warning, wit | when someone can't see the danger right behind them
+You may shoot me with your words, / You may cut me with your eyes | Maya Angelou, Still I Rise | D | defiance, pride
+But still, like air, I'll rise. | Maya Angelou, Still I Rise | D | defiance, rebirth
+They fought too hard, they loved too well. | Maya Angelou | D | grief, devotion
+My crime is I’m alive to tell. | Maya Angelou | D | defiance, grief
+Sweet is the god but still I am in agony and far from my strength. | Sappho, trans. Willis Barnstone | D | ache, surrender
+Virginity, virginity, when you leave me, where do you go? | Sappho, trans. Willis Barnstone | D | longing, grief
+Eros has shaken my mind, wind sweeping down the mountain on oaks | Sappho, trans. Stanley Lombardo | D | hunger, surrender
+The moon has set, / And the Pleiades. / The hour has gone by. / I sleep alone. | Sappho, trans. Stanley Lombardo | D | solitude, longing
+Like the sweet apple reddening on the topmost branch | Sappho, trans. Stanley Lombardo | D | hunger, longing
+When wrath runs rampage in your heart you must hold still that rambunctious tongue! | Sappho, trans. Suzy Q. Groden | D | fury, warning
+You only have to let the soft animal of your body love what it loves. | Mary Oliver, Wild Geese | D | surrender, tenderness
+Listen. Are you breathing just a little and calling it a life? | Mary Oliver | D | hunger, judgment
+I don't want to end up simply having visited this world. | Mary Oliver, When Death Comes | D | hunger, longing
+Keep some room in your heart for the unimaginable. | Mary Oliver, Evidence | D | wonder, faith
+I believe in kindness. Also in mischief. | Mary Oliver, Evidence | D | wit, tenderness
+You can have the other words—chance, luck, coincidence, serendipity. I'll take grace. | Mary Oliver | D | faith
+You want to cry aloud for your mistakes. | Mary Oliver | D | grief, ache
+Tell me, what is it you plan to do with your one wild and precious life? | Mary Oliver, The Summer Day | D | freedom, hunger
+Instructions for living a life: Pay attention. Be astonished. Tell about it. | Mary Oliver, Red Bird | D | wonder
+Raise your words, not voice. It is rain that grows flowers, not thunder. | attributed to Rumi (Goodreads) | D | tenderness, judgment
+You were born with wings, why prefer to crawl through life? | attributed to Rumi (Goodreads) | D | freedom, defiance
+When you do things from your soul, you feel a river moving in you, a joy. | attributed to Rumi (Goodreads) | D | wonder, freedom
+Bread does not nourish me, dawn disrupts me | Pablo Neruda, 100 Love Sonnets | D | hunger, longing
+You are the trembling of time, that passes | Pablo Neruda, 100 Love Sonnets | D | tenderness, grief
+Tonight I can write the saddest lines | Pablo Neruda, Twenty Love Poems | D | grief
+The birds of night peck at the first stars that flash like my soul when I love you. | Pablo Neruda, Twenty Love Poems | D | devotion, wonder
+I know faces, because I look through the fabric my own eye weaves, and behold the reality beneath. | Kahlil Gibran, The Madman | D | judgment, wonder
+If you sing of beauty though alone in the heart of the desert you will have an audience. | Kahlil Gibran, Sand and Foam | D | solitude, faith
+This is a terrible hour, but it is often that darkest point which precedes the rise of day. | Charlotte Brontë, Shirley | D | faith, rebirth
+Yu cyaan sidung pahn cow bak cuss cow kin. | Jamaican proverb (National Library of Jamaica) | L | judgment, warning | when someone bad-mouths the one who's carrying them
+Payshent man ride danki. | Jamaican proverb (National Library of Jamaica) | L | faith | when you're waiting your turn and you know it's coming
 `;
 const norm=s=>s.toLowerCase().replace(/\s+/g,' ').trim();
 const hid=s=>{let h=5381;for(const c of norm(s))h=((h<<5)+h+c.codePointAt(0))>>>0;return 's'+h.toString(36)};
