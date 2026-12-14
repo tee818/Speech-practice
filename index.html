@@ -158,8 +158,10 @@ textarea.rec{border-color:var(--acc);box-shadow:0 0 0 3px rgba(242,180,140,.18)}
 .pair .player{margin:8px 0 0}
 @media(prefers-reduced-motion:reduce){.listen.run::before{animation:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-nav div{grid-template-columns:repeat(8,minmax(0,1fr))!important}
-nav a{font-size:12px}
+nav div{grid-template-columns:repeat(9,minmax(0,1fr))!important;gap:2px}
+nav a{font-size:11.5px}
+.bank button.it{display:block;width:100%;text-align:left;border:0;color:inherit;cursor:pointer}
+.bank button.it p{color:var(--mute)}
 [hidden]{display:none!important}
 .sub{display:none}.sub.on{display:block}
 .phr{font:600 clamp(34px,9vw,54px)/1.05 var(--serif);color:var(--acc);margin:16px 0 6px;overflow-wrap:anywhere}
@@ -385,6 +387,16 @@ nav a{font-size:12px}
   </div>
 </section>
 
+<section id="book" data-view>
+  <h2>The Book</h2>
+  <p class="mute">Every line in your library, sorted by the moments you'd reach for it, with what it means. Your own lines join in by their feelings.</p>
+  <input class="search" id="kq" type="search" placeholder="Search a line, a meaning or a writer">
+  <div class="tags" id="kmom"></div>
+  <div id="khead"></div>
+  <p class="small" id="kcount"></p>
+  <div class="bank" id="klist"></div>
+</section>
+
 <section id="log" data-view>
   <h2>Every attempt</h2>
   <p class="mute">Every sprint, answer, pause drill, line and game is kept here with its date, time and result, so you can see the line move.</p>
@@ -415,6 +427,7 @@ nav a{font-size:12px}
 <nav><div id="nav"></div></nav>
 
 <script src="phrases.js?v=5"></script>
+<script src="book.js?v=1"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -478,12 +491,12 @@ function doneOf(k=today()){const d=S.days[k]||{};
 function wordOf(k=today()){const d=S.days[k];if(d&&d.word)return d.word;const [y,m,dd]=k.split('-').map(Number);const n=Math.round(Date.UTC(y,m-1,dd)/864e5);return WORDS[(n*7919)%WORDS.length]}
 
 /* ---------- views ---------- */
-const VIEWS=['today','sprints','answer','loop','pause','word','phrase','log'];
+const VIEWS=['today','sprints','answer','loop','pause','word','phrase','book','log'];
 function route(){const h=location.hash.slice(1),hv=h.split('-')[0],v=VIEWS.includes(hv)?hv:'today';if(v==='phrase'&&h.includes('-')&&typeof setSub==='function')setSub(h.slice(7));
   document.querySelectorAll('[data-view]').forEach(s=>s.classList.toggle('on',s.id===v));
-  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));if(v==='phrase')drawSub();
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));if(v==='phrase')drawSub();if(v==='book')renderBook();
   window.scrollTo(0,0);drawCharts()}
-$('#nav').innerHTML=[['today','Today']].concat(DR.filter(d=>d[3]).map(d=>[d[0],d[3]]),[['log','Log']]).map(([v,l])=>`<a href="#${v}" data-v="${v}">${l}</a>`).join('');
+$('#nav').innerHTML=[['today','Today']].concat(DR.filter(d=>d[3]).map(d=>[d[0],d[3]]),[['book','Book'],['log','Log']]).map(([v,l])=>`<a href="#${v}" data-v="${v}">${l}</a>`).join('');
 window.addEventListener('hashchange',route);
 
 const RINGF=()=>DR.filter(d=>LIB().length||!['phrase','shift'].includes(d[0]));
@@ -889,6 +902,30 @@ $('#blist').addEventListener('click',e=>{const ld=e.target.closest('[data-load]'
 $('#bhid').addEventListener('click',e=>{if(!e.target.closest('#unhide'))return;SEED.forEach(x=>{const l=S.lib[x.id];if(l&&l.off)saveLib({id:x.id,off:false})});render()});
 drawAddTags();
 
+/* ---------- the Book ---------- */
+const MOMS=window.BOOK_MOMENTS||[],BK=window.BOOK||{};
+const F2M={devotion:'love',hunger:'want',longing:'miss',tenderness:'care',surrender:'want',grief:'hurt',ache:'hurt',solitude:'alone',menace:'cross',fury:'cross',warning:'truth',defiance:'worth',judgment:'shade',swagger:'feel',pride:'worth',wit:'shade',faith:'faith',wonder:'awe',freedom:'free',rebirth:'rise'};
+let kMom='',kQ='';
+function bookOf(x){const b=BK[x.id];if(b)return{m:b[0],mean:b[1]};
+  const m=[...new Set(x.t.map(t=>F2M[t]).filter(Boolean))].slice(0,2);return{m:m.length?m:['truth'],mean:x.mine?'Your own line.':''}}
+const momName=k=>(MOMS.find(m=>m[0]===k)||[k,k])[1];
+function renderBook(){const L=LIB().map(x=>Object.assign({b:bookOf(x)},x)),cnt=k=>L.filter(x=>x.b.m.includes(k)).length;
+  $('#kmom').innerHTML=[['','Every moment',L.length]].concat(MOMS.map(m=>[m[0],m[1],cnt(m[0])]),[['mine','Your own lines',L.filter(x=>x.mine).length]])
+    .filter(([k,,n])=>k===''||n).map(([k,l,n])=>`<button data-k="${esc(k)}" class="${k===kMom?'cur':''}">${esc(l)} ${n}</button>`).join('');
+  const q=kQ.trim().toLowerCase();
+  if(!kMom&&!q){$('#khead').innerHTML='';$('#kcount').textContent=MOMS.length+' moments, '+L.length+' lines';
+    $('#klist').innerHTML=MOMS.filter(m=>cnt(m[0])).map(m=>`<button class="it chap" data-k="${esc(m[0])}"><b>${esc(m[1])}</b><p>${esc(m[2])}</p><p class="n">${cnt(m[0])} lines</p></button>`).join('');return}
+  const m=MOMS.find(x=>x[0]===kMom);
+  $('#khead').innerHTML=m?`<h3>${esc(m[1])}</h3><p class="mute">${esc(m[2])}</p>`:kMom==='mine'?'<h3>Your own lines</h3>':'';
+  const xs=L.filter(x=>(!kMom||(kMom==='mine'?x.mine:x.b.m.includes(kMom)))&&(!q||(x.p+' '+x.by+' '+x.b.mean+' '+x.w+' '+x.b.m.map(momName).join(' ')).toLowerCase().includes(q)));
+  $('#kcount').textContent=xs.length+(xs.length===1?' line':' lines');
+  $('#klist').innerHTML=xs.map(x=>`<div class="it"><b class="${x.s==='deep'?'deep':''}">${esc(x.p)}</b><p class="n">${esc([byOf(x),shelfName(x)].filter(Boolean).join(' · '))}</p>${x.b.mean?`<p><span class="small">What it means</span><br>${esc(x.b.mean)}</p>`:''}${x.w?`<p><span class="small">Say it</span><br>${esc(x.w.charAt(0).toUpperCase()+x.w.slice(1))}</p>`:''}<div class="tags">${x.b.m.map(k=>`<span>${esc(momName(k))}</span>`).join('')}</div><div class="row"><button class="btn quiet" data-kload="${esc(x.id)}">Make this today's line</button></div></div>`).join('')||'<p class="mute">Nothing here yet.</p>'}
+$('#kmom').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;kMom=b.dataset.k;renderBook();window.scrollTo(0,0)});
+$('#kq').addEventListener('input',()=>{kQ=$('#kq').value;renderBook()});
+$('#klist').addEventListener('click',e=>{const c=e.target.closest('[data-k]');if(c){kMom=c.dataset.k;renderBook();window.scrollTo(0,0);return}
+  const ld=e.target.closest('[data-kload]');if(!ld||phBusy())return;const it=LIB().find(x=>x.id===ld.dataset.kload);if(!it)return;
+  curPh=null;$('#phtext').value='';$('#phplay').replaceChildren();sub='today';saveDay({phrase:it.p});location.hash='#phrase-today'});
+
 function drawPhraseCharts(){const cols={finish:'var(--acc)',plain:'var(--rose)',feel:'var(--soft)',rapid:'var(--mute)'};
   const ks=[...new Set(atts('game').map(a=>a.date))].sort().slice(-30);
   lineChart($('#chart5'),ks,GAMES.map(([g,,s],i)=>({name:s,col:cols[g],main:i===0,get:k=>gBest(k,g)})),nice);
@@ -916,7 +953,7 @@ $('#alog').addEventListener('click',e=>{const b=e.target.closest('[data-delatt]'
 
 /* ---------- render ---------- */
 let lastDay=today();
-function render(){renderToday();renderSprints();renderAnswer();renderLoop();pStat();renderWord();renderPhrase();renderLog();drawCharts();setSave()}
+function render(){renderToday();renderSprints();renderAnswer();renderLoop();pStat();renderWord();renderPhrase();renderBook();renderLog();drawCharts();setSave()}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&today()!==lastDay&&!T){lastDay=today();aq=null;chosen=null;curS=curA=curP=null;curPh=curSh=curG=null;sr=firstOpen();render()}});
 sr=firstOpen();render();route();
 

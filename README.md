@@ -33,3 +33,7 @@ All changes already pass through `Sync.push(path, object)` and `Sync.remove(path
 ## Hosting
 
 Any static host works. With GitHub Pages: Settings → Pages → Deploy from branch → `main` / root.
+
+## The Book
+
+A tab of its own. Every line in the library is sorted into the moments you'd reach for it (when someone crosses you, when you're in love, when you're hurting, when you're rising back up, and eleven more), with a plain sentence on what each line means and, for living phrases, when you'd say it. Your own lines join the moments that match their feelings. The meanings live in `book.js`, keyed by the same line ids as `phrases.js`; new lines get their entry added at the end.
