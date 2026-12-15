@@ -149,7 +149,7 @@ nav a{font-size:13px}
 textarea.rec{border-color:var(--acc);box-shadow:0 0 0 3px rgba(242,180,140,.18)}
 .lvl{flex:none;width:64px;height:8px;border-radius:99px;background:var(--deep);overflow:hidden}
 .lvl i{display:block;height:100%;width:0;background:var(--acc);border-radius:99px;transition:width .08s linear}
-.dev select,.data select{background:var(--deep);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:6px 10px;font:inherit;color:var(--ink);max-width:100%}
+.dev select,.data select,#ph-add select{background:var(--deep);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:6px 10px;font:inherit;color:var(--ink);max-width:100%}
 .data{display:grid;gap:12px;margin-top:10px}
 .data .row .btn{flex:1 1 220px}
 .install{background:var(--wine);border-radius:18px;padding:14px 16px;margin:14px 0 0;font-size:15px}
@@ -186,6 +186,9 @@ nav a{font-size:11.5px}
 .phr.long{font-size:clamp(24px,6vw,34px);line-height:1.2}
 .phr.deep,.bank .it b.deep{font-style:italic}
 .bank .it b.deep{font-size:20px;line-height:1.3}
+.hear{flex:none}
+.kind{display:inline-block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--acc);margin-right:6px}
+#ph-add .search{margin-top:10px}
 </style>
 </head>
 <body>
@@ -319,7 +322,7 @@ nav a{font-size:11.5px}
     <p class="ex" id="phex"></p>
     <p class="small" id="phnote" hidden></p>
     <p class="mute" id="phempty" hidden>Your drill history below is all still here.</p>
-    <div class="row"><button class="btn quiet" id="phswap">A different line</button></div>
+    <div class="row"><button class="btn hear" id="phhear" data-tts>Hear it</button><button class="btn quiet" id="phswap">A different line</button></div>
     <p class="mute" style="margin-top:14px">Say it out loud like you mean it. Then answer it, or use it, in three sentences of your own. About your day, someone you love, or one of your characters.</p>
     <div class="dial" data-dial><svg viewBox="0 0 120 120"><circle class="tr" cx="60" cy="60" r="54"/><circle class="pg" cx="60" cy="60" r="54"/></svg><div class="t">1:30</div></div>
     <div class="row" style="justify-content:center"><button class="btn main" id="phgo">Start</button></div>
@@ -366,18 +369,34 @@ nav a{font-size:11.5px}
     <div class="figs" id="gfigs" style="grid-template-columns:repeat(4,minmax(0,1fr))"></div>
   </div>
 
+  <div class="sub" id="ph-add">
+    <p class="mute">Your own gestalts, phrases, insults and lines you love. Type it, or tap Say it and talk it in. Hear it reads it back to you.</p>
+    <h3 id="addhd">Add a line</h3>
+    <div class="tags" id="addk"></div>
+    <textarea class="say" id="addp" style="min-height:90px" placeholder="The line, word for word"></textarea>
+    <div class="row"><button class="btn" id="adddict">Say it</button><button class="btn hear" id="addhear" data-tts>Hear it</button></div>
+    <p class="small" id="adddst"></p>
+    <input class="search" id="addm" placeholder="What it means to you (optional)">
+    <input class="search" id="addw" placeholder="When you'd say it (optional)">
+    <input class="search" id="addby" placeholder="Who it's from (leave empty if it's yours)">
+    <p class="small" style="margin-top:12px">What it carries (optional)</p>
+    <div class="tags" id="addt"></div>
+    <input class="search" id="addtx" placeholder="Other feelings, with commas">
+    <div class="row"><button class="btn main" id="addgo">Add to Gestalts</button><button class="btn quiet" id="addcancel" hidden>Cancel</button></div>
+    <p class="small" id="addstat"></p>
+    <div data-tts>
+      <h3>The reading voice</h3>
+      <select id="ttsv"></select>
+      <div class="tags" id="ttsr" style="margin-top:10px"></div>
+    </div>
+    <p class="small" id="ttsnote"></p>
+    <h3 id="mineh">Yours</h3>
+    <div class="tags" id="mkind"></div>
+    <div class="bank" id="mlist"></div>
+  </div>
+
   <div class="sub" id="ph-bank">
-    <details class="reveal" id="addwrap"><summary><b>Add a line</b> <span class="small">· yours, or one you found</span></summary>
-      <textarea class="say" id="addp" style="min-height:80px" placeholder="The line, word for word"></textarea>
-      <input class="search" id="addby" placeholder="Who it's from (leave empty if it's yours)">
-      <div class="tags" id="adds"></div>
-      <p class="small" style="margin-top:8px">What it carries</p>
-      <div class="tags" id="addt"></div>
-      <input class="search" id="addtx" placeholder="Other feelings, with commas">
-      <input class="search" id="addw" placeholder="When you'd say it (optional)">
-      <div class="row"><button class="btn main" id="addgo">Add to Gestalts</button></div>
-      <p class="small" id="addstat"></p>
-    </details>
+    <div class="row" style="margin-top:0"><button class="btn main" id="goadd">Add your own</button></div>
     <input class="search" id="bq" type="search" placeholder="Search lines, writers or feelings">
     <div class="tags" id="bshelf"></div>
     <div class="tags" id="btags"></div>
@@ -758,24 +777,26 @@ const FLAT=[['I care about you a lot.','devotion'],['You matter to me more than 
   ['This moment is beautiful.','wonder'],['I am amazed by you.','wonder'],
   ['I feel alone, even around people.','solitude'],['I need some time by myself.','solitude'],
   ['I came through it changed.','rebirth'],['I am starting over.','rebirth']];
-const SUBS=[['today','Line loaded'],['shift','Say it hotter'],['games','Games'],['bank','Gestalts']];
+const SUBS=[['today','Line loaded'],['shift','Say it hotter'],['games','Games'],['bank','Gestalts'],['add','Add yours']];
 const GAMES=[['finish','Finish the line','Finish'],['plain','Say it hotter','Hotter'],['feel','Feeling to line','Feeling'],['rapid','Rapid heat','Rapid']];
 const GHOW={finish:'You get the start of a line. Say the whole thing, then say why it lands. Tap Had it or Pass.',
   plain:'A flat sentence comes up. Say it with heat, the way it really feels. Tap Had it when yours lands. Show me gives lines from Gestalts.',
   feel:'A feeling comes up. Say any line that carries it, from Gestalts or your own mouth. Show me gives a few.',
   rapid:'Flat sentences, a new one every six seconds. Put heat in it before it moves on. Tap Had it when one comes.'};
-let sub='today',curPh=null,curSh=null,curG=null,shItem=null,game='finish',bTag='',bShelf='',bQ='',bDel=null,phT,shT,addS='living',addT=new Set();
+let sub='today',curPh=null,curSh=null,curG=null,shItem=null,game='finish',bTag='',bShelf='',bQ='',bDel=null,phT,shT,addK='gestalt',addT=new Set(),editId=null,mKind='';
 const dayN=k=>{const [y,m,dd]=k.split('-').map(Number);return Math.round(Date.UTC(y,m-1,dd)/864e5)};
 function phraseOf(k=today()){const d=S.days[k];if(d&&d.phrase){const f=findLine(d.phrase);if(f)return f}const L=LIB();return L.length?L[(dayN(k)*7907)%L.length]:null}
 const coreOf=p=>toks(String(p).replace(/\(.*?\)/g,' ').replace(/_+\w*/g,' ')).slice(0,5);
 function usedCount(p,text){const c=coreOf(p),w=toks(text);if(!c.length)return 0;let n=0;for(let i=0;i+c.length<=w.length;i++)if(c.every((x,j)=>w[i+j]===x))n++;return n}
 const withTag=(t,n,not)=>{const xs=LIB().filter(x=>x.t.includes(t)&&x.p!==not),s=[];while(s.length<n&&s.length<xs.length){const y=pick(xs);if(!s.includes(y))s.push(y)}return s};
-const shelfName=x=>x.mine?'yours':x.s==='deep'?'deep line':'living phrase';
+const GKINDS=[['gestalt','Gestalt','Gestalts'],['phrase','Phrase','Phrases'],['insult','Insult','Insults'],['quote','Quote','Quotes']];
+const kindName=k=>(GKINDS.find(x=>x[0]===k)||[])[1]||'';
+const shelfName=x=>x.mine?('yours'+(x.k?' · '+kindName(x.k).toLowerCase():'')):x.s==='deep'?'deep line':'living phrase';
 const byOf=x=>x.by||(x.mine?'You':'');
 const phBusy=()=>!!(T&&String(T.view).startsWith('ph-'))||starting;
 function setSub(x){if(SUBS.some(s=>s[0]===x))sub=x;drawSub()}
 function drawSub(){$('#phsub').innerHTML=SUBS.map(([k,l])=>`<button data-sub="${k}" class="${k===sub?'cur':''}">${l}</button>`).join('');
-  SUBS.forEach(([k])=>$('#ph-'+k).classList.toggle('on',k===sub));if(sub==='bank')renderBank()}
+  SUBS.forEach(([k])=>$('#ph-'+k).classList.toggle('on',k===sub));if(sub==='bank')renderBank();if(sub==='add')renderMine()}
 $('#phsub').addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(!b||phBusy())return;sub=b.dataset.sub;drawSub()});
 
 /* line loaded */
@@ -791,7 +812,7 @@ function renderPhrase(){const it=phraseOf(),none=!it;
   $('#phstat').textContent=phStat(curPh);
   const xs=atts('phrase').slice().reverse();
   $('#phlog').innerHTML=xs.length?xs.slice(0,60).map(a=>`<div><b>${esc(a.phrase)}</b><span>${esc((a.text||'').slice(0,160))}</span><span class="small" style="flex:none">${esc(nice(a.date))}</span></div>`).join(''):'<p class="small">Each line you say and answer gets filed here.</p>';
-  renderShift();renderGames();if(sub==='bank')renderBank()}
+  renderShift();renderGames();if(sub==='bank')renderBank();if(sub==='add')renderMine()}
 $('#phswap').onclick=()=>{if(phBusy())return;const cur=phraseOf(),pool=LIB().filter(x=>x!==cur);if(!pool.length)return;curPh=null;$('#phtext').value='';$('#phplay').replaceChildren();saveDay({phrase:pick(pool).p})};
 function phEdit(){sofar('ph-today',$('#phtext').value);if(!curPh)return;curPh.text=$('#phtext').value;$('#phstat').textContent=phStat(curPh);
   if(curPh.done){clearTimeout(phT);phT=setTimeout(()=>{saveAtt(curPh);render()},700)}}
@@ -871,43 +892,109 @@ $('#gtext').addEventListener('input',gEdit);
 /* the library */
 function saveLib(l){l.upd=Date.now();S.lib[l.id]=l;put('lists/lib/'+l.id,l)}
 function drawAddTags(){$('#addt').innerHTML=FEEL.map(t=>`<button data-at="${t}" class="${addT.has(t)?'cur':''}">${t}</button>`).join('');
-  $('#adds').innerHTML=[['living','Living phrase'],['deep','Deep line']].map(([k,l])=>`<button data-s="${k}" class="${k===addS?'cur':''}">${l}</button>`).join('')}
+  $('#addk').innerHTML=GKINDS.map(([k,l])=>`<button data-k="${k}" class="${k===addK?'cur':''}">${l}</button>`).join('')}
 $('#addt').addEventListener('click',e=>{const b=e.target.closest('[data-at]');if(!b)return;const t=b.dataset.at;addT.has(t)?addT.delete(t):addT.add(t);drawAddTags()});
-$('#adds').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;addS=b.dataset.s;drawAddTags()});
+$('#addk').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;addK=b.dataset.k;drawAddTags()});
+function clearAdd(){['#addp','#addby','#addtx','#addw','#addm'].forEach(s=>{$(s).value=''});addT=new Set();editId=null;
+  $('#addhd').textContent='Add a line';$('#addgo').textContent='Add to Gestalts';$('#addcancel').hidden=true;drawAddTags()}
+function editLine(id){const l=S.lib[id];if(!l||!l.mine)return;if(phBusy())return;editId=id;addK=l.k||'gestalt';addT=new Set(l.t||[]);
+  $('#addp').value=l.p;$('#addby').value=l.by||'';$('#addw').value=l.w||'';$('#addm').value=l.m||'';
+  const extra=(l.t||[]).filter(t=>!FEEL.includes(t));$('#addtx').value=extra.join(', ');extra.forEach(t=>addT.delete(t));
+  $('#addhd').textContent='Change your line';$('#addgo').textContent='Save changes';$('#addcancel').hidden=false;$('#addstat').textContent='';
+  drawAddTags();sub='add';drawSub();try{$('#addhd').scrollIntoView({block:'start'})}catch(e){}}
+$('#addcancel').onclick=()=>{clearAdd();$('#addstat').textContent=''};
+$('#goadd').onclick=()=>{if(phBusy())return;sub='add';drawSub();window.scrollTo(0,0)};
 $('#addgo').onclick=()=>{const p=$('#addp').value.trim().replace(/\s+/g,' '),st=t=>{$('#addstat').textContent=t};
   if(toks(p).length<2)return st('A line needs at least two words.');
-  if(LIB().some(x=>normL(x.p)===normL(p)))return st('That one is already in Gestalts.');
+  if(LIB().some(x=>x.id!==editId&&normL(x.p)===normL(p)))return st('That one is already in Gestalts.');
   const t=[...addT].concat($('#addtx').value.split(',').map(x=>x.trim().toLowerCase()).filter(Boolean)).filter((x,i,a)=>a.indexOf(x)===i);
-  saveLib({id:'m'+newId(),mine:true,p,by:$('#addby').value.trim(),s:addS,t,w:$('#addw').value.trim(),at:Date.now()});
-  ['#addp','#addby','#addtx','#addw'].forEach(s=>{$(s).value=''});addT=new Set();drawAddTags();bShelf='mine';bTag='';st('Added. It\'s under Yours, and it joins the daily line and the games.');render()};
+  const was=editId&&S.lib[editId],fields={p,by:$('#addby').value.trim(),k:addK,s:addK==='quote'?'deep':'living',t,w:$('#addw').value.trim(),m:$('#addm').value.trim()};
+  if(was){const old=was.p;saveLib(Object.assign(was,fields));const d=S.days[today()];if(d&&d.phrase===old)saveDay({phrase:p});clearAdd();st('Saved your changes.')}
+  else{saveLib(Object.assign({id:'m'+newId(),mine:true,at:Date.now()},fields));clearAdd();st('Added. It\'s in Yours below, and it joins the daily line, the games and the Book.')}
+  mKind='';render()};
+function renderMine(){const M=MINE().sort((a,b)=>b.at-a.at),cnt=k=>M.filter(x=>(x.k||'')===k).length;
+  $('#mineh').textContent='Yours'+(M.length?' · '+M.length:'');
+  $('#mkind').innerHTML=M.length?[['','All',M.length]].concat(GKINDS.map(([k,,pl])=>[k,pl,cnt(k)]).filter(x=>x[2])).map(([k,l,n])=>`<button data-mk="${k}" class="${k===mKind?'cur':''}">${l} ${n}</button>`).join(''):'';
+  const xs=M.filter(x=>!mKind||(x.k||'')===mKind);
+  $('#mlist').innerHTML=xs.map(x=>`<div class="it"><b class="${x.s==='deep'?'deep':''}">${x.k?`<span class="kind">${esc(kindName(x.k))}</span><br>`:''}${esc(x.p)}</b>${x.by?`<p class="n">${esc(x.by)}</p>`:''}${x.m?`<p><span class="small">What it means</span><br>${esc(x.m)}</p>`:''}${x.w?`<p>When you'd say it: ${esc(x.w)}</p>`:''}<div class="tags">${(x.t||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="row"><button class="btn hear" data-hear="${esc(x.id)}" data-tts>Hear it</button><button class="btn quiet" data-edit="${esc(x.id)}">Change</button><button class="btn quiet" data-mload="${esc(x.id)}">Make this today's line</button><button class="btn quiet" data-moff="${esc(x.id)}">${bDel===x.id?'Remove for good?':'Remove'}</button></div></div>`).join('')||'<p class="small">Nothing here yet. Your first one goes in above.</p>';
+  ttsShow()}
+$('#mkind').addEventListener('click',e=>{const b=e.target.closest('[data-mk]');if(!b)return;mKind=b.dataset.mk;renderMine()});
+$('#mlist').addEventListener('click',e=>{const ed=e.target.closest('[data-edit]'),ld=e.target.closest('[data-mload]'),of=e.target.closest('[data-moff]');
+  if(ed)return editLine(ed.dataset.edit);
+  if(ld){if(phBusy())return;const it=LIB().find(x=>x.id===ld.dataset.mload);if(!it)return;curPh=null;$('#phtext').value='';$('#phplay').replaceChildren();sub='today';drawSub();saveDay({phrase:it.p});window.scrollTo(0,0);return}
+  if(of){const id=of.dataset.moff;if(bDel!==id){bDel=id;renderMine();return}bDel=null;if(editId===id)clearAdd();saveLib(Object.assign(S.lib[id],{off:true}));shItem=null;render()}});
+
+/* typing by voice, for the add form (words only, nothing recorded) */
+let dict=null;
+$('#adddict').onclick=()=>{const st=t=>{$('#adddst').textContent=t},btn=$('#adddict');
+  if(dict){try{dict.stop()}catch(e){}return}
+  if(!SR||C)return st(C?'Stop the drill that is listening first.':'This browser can\'t write your words. Tap the box and use your keyboard\'s microphone key.');
+  let r;try{r=new SR()}catch(e){return st('Tap the box and use your keyboard\'s microphone key.')}
+  const box=$('#addp'),base=box.value.trim();dict=r;r.continuous=false;r.interimResults=true;r.lang=localStorage.getItem('speech-lang')||navigator.language||'en-US';
+  btn.textContent='Stop';btn.classList.add('main');st('Listening. Say the line.');
+  r.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;box.value=(base?base+' ':'')+t.trim()};
+  r.onerror=e=>{const er=e&&e.error;st(er==='not-allowed'||er==='service-not-allowed'?'The microphone is blocked for this app. Allow it in your browser\'s settings, or use your keyboard\'s microphone key.':er==='no-speech'?'I didn\'t catch anything. Tap Say it and try again.':'')};
+  r.onend=()=>{dict=null;btn.textContent='Say it';btn.classList.remove('main');if($('#adddst').textContent.startsWith('Listening'))st(box.value.trim()?'Got it. Fix any word by tapping the box.':'')};
+  try{r.start()}catch(e){dict=null;btn.textContent='Say it';btn.classList.remove('main');st('Tap the box and use your keyboard\'s microphone key.')}};
+
+/* reading lines aloud with the phone's own voices */
+const TTS=('speechSynthesis' in window)&&window.SpeechSynthesisUtterance?window.speechSynthesis:null;
+const RATES=[['0.8','Slower'],['1','Usual'],['1.15','Quicker']];
+let ttsBtn=null,ttsLabel='';
+function voices(){try{return TTS?TTS.getVoices():[]}catch(e){return[]}}
+function drawVoices(){const sel=$('#ttsv');if(!sel)return;const all=voices(),lg=(navigator.language||'en').slice(0,2).toLowerCase();
+  const vs=all.filter(v=>(v.lang||'').toLowerCase().startsWith(lg));const list=(vs.length?vs:all);
+  sel.innerHTML='<option value="">The phone\'s usual voice</option>'+list.map(v=>`<option value="${esc(v.voiceURI)}">${esc(v.name)}${v.lang?' · '+esc(v.lang):''}</option>`).join('');
+  sel.value=list.some(v=>v.voiceURI===localStorage.getItem('speech-voice'))?localStorage.getItem('speech-voice'):'';
+  const r=localStorage.getItem('speech-rate')||'1';$('#ttsr').innerHTML=RATES.map(([k,l])=>`<button data-r="${k}" class="${k===r?'cur':''}">${l}</button>`).join('')}
+function ttsShow(){document.querySelectorAll('[data-tts]').forEach(el=>{el.hidden=!TTS});
+  $('#ttsnote').textContent=TTS?'Hear it uses the voices already on your phone, so it\'s free and works offline once the voice is downloaded.':'This browser can\'t read lines aloud. Chrome on Android or Safari on iPhone can.'}
+function ttsReset(){if(ttsBtn){ttsBtn.textContent=ttsLabel;ttsBtn.classList.remove('main')}ttsBtn=null}
+function speak(text,btn){if(!TTS||!text)return;
+  if(ttsBtn&&ttsBtn===btn&&(TTS.speaking||TTS.pending)){TTS.cancel();ttsReset();return}
+  TTS.cancel();ttsReset();
+  const u=new SpeechSynthesisUtterance(String(text).replace(/\s+\/\s+/g,', '));
+  const v=voices().find(x=>x.voiceURI===localStorage.getItem('speech-voice'));if(v){u.voice=v;u.lang=v.lang}else u.lang=navigator.language||'en-US';
+  u.rate=+(localStorage.getItem('speech-rate')||1);
+  if(btn){ttsBtn=btn;ttsLabel=btn.textContent;btn.textContent='Stop';btn.classList.add('main')}
+  u.onend=u.onerror=()=>{if(ttsBtn===btn)ttsReset()};
+  TTS.speak(u)}
+if(TTS){drawVoices();try{TTS.addEventListener('voiceschanged',drawVoices)}catch(e){TTS.onvoiceschanged=drawVoices}}
+$('#ttsv').onchange=()=>{localStorage.setItem('speech-voice',$('#ttsv').value);speak('You know ball.')};
+$('#ttsr').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;localStorage.setItem('speech-rate',b.dataset.r);drawVoices();speak('If you cross me, everything\'s up.')});
+$('#addhear').onclick=()=>{const t=$('#addp').value.trim();if(!t){$('#adddst').textContent='Type or say a line first, then tap Hear it.';return}speak(t,$('#addhear'))};
+$('#phhear').onclick=()=>{const it=phraseOf();if(it)speak(it.p,$('#phhear'))};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-hear]');if(!b)return;const it=LIB().find(x=>x.id===b.dataset.hear);if(it)speak(it.p,b)});
+ttsShow();
+
 function renderBank(){const L=LIB(),cnt=f=>L.filter(f).length;
   const shelves=[['','All',L.length],['living','Living phrases',cnt(x=>!x.mine&&x.s==='living')],['deep','Deep lines',cnt(x=>!x.mine&&x.s==='deep')],['mine','Yours',cnt(x=>x.mine)]];
   $('#bshelf').innerHTML=shelves.map(([k,l,n])=>`<button data-sh="${k}" class="${k===bShelf?'cur':''}">${l} ${n}</button>`).join('');
   const inShelf=x=>!bShelf||(bShelf==='mine'?x.mine:!x.mine&&x.s===bShelf);
   const tags=FEEL.concat(L.flatMap(x=>x.t)).filter((t,i,a)=>a.indexOf(t)===i&&L.some(x=>inShelf(x)&&x.t.includes(t)));
   $('#btags').innerHTML=[['','Any feeling']].concat(tags.map(t=>[t,t])).map(([k,l])=>`<button data-t="${esc(k)}" class="${k===bTag?'cur':''}">${esc(l)}</button>`).join('');
-  const q=bQ.trim().toLowerCase(),xs=L.filter(x=>inShelf(x)&&(!bTag||x.t.includes(bTag))&&(!q||(x.p+' '+x.by+' '+x.t.join(' ')+' '+x.w).toLowerCase().includes(q)));
+  const q=bQ.trim().toLowerCase(),xs=L.filter(x=>inShelf(x)&&(!bTag||x.t.includes(bTag))&&(!q||(x.p+' '+x.by+' '+x.t.join(' ')+' '+x.w+' '+(x.m||'')+' '+kindName(x.k)).toLowerCase().includes(q)));
   $('#bcount').textContent=xs.length+' of '+L.length+' lines';
-  $('#blist').innerHTML=xs.map(x=>`<div class="it"><b class="${x.s==='deep'?'deep':''}">${esc(x.p)}</b><p class="n">${esc([byOf(x),shelfName(x)].filter(Boolean).join(' · '))}</p>${x.w?`<p>When you'd say it: ${esc(x.w)}</p>`:''}<div class="tags">${x.t.map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="row"><button class="btn quiet" data-load="${esc(x.id)}">Make this today's line</button><button class="btn quiet" data-off="${esc(x.id)}">${bDel===x.id?(x.mine?'Remove for good?':'Hide it?'):(x.mine?'Remove':'Not for me')}</button></div></div>`).join('')||'<p class="small">Nothing matches that yet.</p>';
+  $('#blist').innerHTML=xs.map(x=>`<div class="it"><b class="${x.s==='deep'?'deep':''}">${esc(x.p)}</b><p class="n">${esc([byOf(x),shelfName(x)].filter(Boolean).join(' · '))}</p>${x.w?`<p>When you'd say it: ${esc(x.w)}</p>`:''}<div class="tags">${x.t.map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="row"><button class="btn hear" data-hear="${esc(x.id)}" data-tts>Hear it</button>${x.mine?`<button class="btn quiet" data-edit="${esc(x.id)}">Change</button>`:''}<button class="btn quiet" data-load="${esc(x.id)}">Make this today's line</button><button class="btn quiet" data-off="${esc(x.id)}">${bDel===x.id?(x.mine?'Remove for good?':'Hide it?'):(x.mine?'Remove':'Not for me')}</button></div></div>`).join('')||'<p class="small">Nothing matches that yet.</p>';
   const hid=SEED.filter(x=>S.lib[x.id]&&S.lib[x.id].off).length;
-  $('#bhid').innerHTML=hid?`${hid} line${hid===1?'':'s'} hidden. <button class="btn quiet" id="unhide">Bring them back</button>`:''}
+  $('#bhid').innerHTML=hid?`${hid} line${hid===1?'':'s'} hidden. <button class="btn quiet" id="unhide">Bring them back</button>`:'';ttsShow()}
 $('#bshelf').addEventListener('click',e=>{const b=e.target.closest('[data-sh]');if(!b)return;bShelf=b.dataset.sh;bTag='';renderBank()});
 $('#btags').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;bTag=b.dataset.t;renderBank()});
 $('#bq').addEventListener('input',()=>{bQ=$('#bq').value;renderBank()});
-$('#blist').addEventListener('click',e=>{const ld=e.target.closest('[data-load]'),of=e.target.closest('[data-off]');
+$('#blist').addEventListener('click',e=>{const ld=e.target.closest('[data-load]'),of=e.target.closest('[data-off]'),ed=e.target.closest('[data-edit]');if(ed)return editLine(ed.dataset.edit);
   if(ld){if(phBusy())return;const it=LIB().find(x=>x.id===ld.dataset.load);if(!it)return;
     curPh=null;$('#phtext').value='';$('#phplay').replaceChildren();sub='today';drawSub();saveDay({phrase:it.p});window.scrollTo(0,0);return}
   if(of){const id=of.dataset.off;if(bDel!==id){bDel=id;renderBank();return}bDel=null;
     const mine=S.lib[id]&&S.lib[id].mine;saveLib(mine?Object.assign(S.lib[id],{off:true}):{id,off:true});shItem=null;render()}});
 $('#bhid').addEventListener('click',e=>{if(!e.target.closest('#unhide'))return;SEED.forEach(x=>{const l=S.lib[x.id];if(l&&l.off)saveLib({id:x.id,off:false})});render()});
-drawAddTags();
+drawAddTags();renderMine();
 
 /* ---------- the Book ---------- */
 const MOMS=window.BOOK_MOMENTS||[],BK=window.BOOK||{};
 const F2M={devotion:'love',hunger:'want',longing:'miss',tenderness:'care',surrender:'want',grief:'hurt',ache:'hurt',solitude:'alone',menace:'cross',fury:'cross',warning:'truth',defiance:'worth',judgment:'shade',swagger:'feel',pride:'worth',wit:'shade',faith:'faith',wonder:'awe',freedom:'free',rebirth:'rise'};
 let kMom='',kQ='';
 function bookOf(x){const b=BK[x.id];if(b)return{m:b[0],mean:b[1]};
-  const m=[...new Set(x.t.map(t=>F2M[t]).filter(Boolean))].slice(0,2);return{m:m.length?m:['truth'],mean:x.mine?'Your own line.':''}}
+  const m=[...new Set((x.t||[]).map(t=>F2M[t]).filter(Boolean))].slice(0,2);return{m:m.length?m:x.k==='insult'?['cross','shade']:['truth'],mean:x.m||(x.mine?'Your own line.':'')}}
 const momName=k=>(MOMS.find(m=>m[0]===k)||[k,k])[1];
 function renderBook(){const L=LIB().map(x=>Object.assign({b:bookOf(x)},x)),cnt=k=>L.filter(x=>x.b.m.includes(k)).length;
   $('#kmom').innerHTML=[['','Every moment',L.length]].concat(MOMS.map(m=>[m[0],m[1],cnt(m[0])]),[['mine','Your own lines',L.filter(x=>x.mine).length]])
@@ -919,7 +1006,7 @@ function renderBook(){const L=LIB().map(x=>Object.assign({b:bookOf(x)},x)),cnt=k
   $('#khead').innerHTML=m?`<h3>${esc(m[1])}</h3><p class="mute">${esc(m[2])}</p>`:kMom==='mine'?'<h3>Your own lines</h3>':'';
   const xs=L.filter(x=>(!kMom||(kMom==='mine'?x.mine:x.b.m.includes(kMom)))&&(!q||(x.p+' '+x.by+' '+x.b.mean+' '+x.w+' '+x.b.m.map(momName).join(' ')).toLowerCase().includes(q)));
   $('#kcount').textContent=xs.length+(xs.length===1?' line':' lines');
-  $('#klist').innerHTML=xs.map(x=>`<div class="it"><b class="${x.s==='deep'?'deep':''}">${esc(x.p)}</b><p class="n">${esc([byOf(x),shelfName(x)].filter(Boolean).join(' · '))}</p>${x.b.mean?`<p><span class="small">What it means</span><br>${esc(x.b.mean)}</p>`:''}${x.w?`<p><span class="small">Say it</span><br>${esc(x.w.charAt(0).toUpperCase()+x.w.slice(1))}</p>`:''}<div class="tags">${x.b.m.map(k=>`<span>${esc(momName(k))}</span>`).join('')}</div><div class="row"><button class="btn quiet" data-kload="${esc(x.id)}">Make this today's line</button></div></div>`).join('')||'<p class="mute">Nothing here yet.</p>'}
+  $('#klist').innerHTML=xs.map(x=>`<div class="it"><b class="${x.s==='deep'?'deep':''}">${esc(x.p)}</b><p class="n">${esc([byOf(x),shelfName(x)].filter(Boolean).join(' · '))}</p>${x.b.mean?`<p><span class="small">What it means</span><br>${esc(x.b.mean)}</p>`:''}${x.w?`<p><span class="small">Say it</span><br>${esc(x.w.charAt(0).toUpperCase()+x.w.slice(1))}</p>`:''}<div class="tags">${x.b.m.map(k=>`<span>${esc(momName(k))}</span>`).join('')}</div><div class="row"><button class="btn hear" data-hear="${esc(x.id)}" data-tts>Hear it</button><button class="btn quiet" data-kload="${esc(x.id)}">Make this today's line</button></div></div>`).join('')||'<p class="mute">Nothing here yet.</p>';ttsShow()}
 $('#kmom').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;kMom=b.dataset.k;renderBook();window.scrollTo(0,0)});
 $('#kq').addEventListener('input',()=>{kQ=$('#kq').value;renderBook()});
 $('#klist').addEventListener('click',e=>{const c=e.target.closest('[data-k]');if(c){kMom=c.dataset.k;renderBook();window.scrollTo(0,0);return}
