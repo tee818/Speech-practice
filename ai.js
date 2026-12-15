@@ -107,6 +107,44 @@
     text = text.replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
     return { text, dropped };
   }
+  // Writing her words from a recording, with her own OpenRouter key, for when the browser's own speech service fails.
+  const STT_MODEL = 'openai/whisper-large-v3';
+  const aiHears = () => !!aiCfg().orKey;
+  const fmtOf = t => /webm/.test(t) ? 'webm' : /ogg/.test(t) ? 'ogg' : /(mp4|m4a|aac)/.test(t) ? 'm4a' : /mpeg|mp3/.test(t) ? 'mp3' : /wav/.test(t) ? 'wav' : 'webm';
+  function b64(u8) { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); }
+  const readBuf = blob => blob.arrayBuffer ? blob.arrayBuffer() : new Promise((res, rej) => { const f = new FileReader(); f.onload = () => res(f.result); f.onerror = () => rej(f.error); f.readAsArrayBuffer(blob); });
+  async function toWav(blob) {
+    const AC = window.AudioContext || window.webkitAudioContext, OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    if (!AC || !OAC) throw new Error('no audio tools');
+    const buf = await readBuf(blob), ac = new AC();
+    let ab;
+    try { ab = await new Promise((res, rej) => { const p = ac.decodeAudioData(buf.slice(0), res, rej); if (p && p.then) p.then(res, rej); }); }
+    finally { try { ac.close(); } catch (e) {} }
+    const rate = 16000, len = Math.max(1, Math.ceil(ab.duration * rate)), oc = new OAC(1, len, rate), src = oc.createBufferSource();
+    src.buffer = ab; src.connect(oc.destination); src.start(0);
+    const out = await new Promise((res, rej) => { oc.oncomplete = e => res(e.renderedBuffer); const p = oc.startRendering(); if (p && p.then) p.then(res, rej); });
+    const d = out.getChannelData(0), b = new ArrayBuffer(44 + d.length * 2), v = new DataView(b);
+    const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+    w(0, 'RIFF'); v.setUint32(4, 36 + d.length * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, d.length * 2, true);
+    for (let i = 0; i < d.length; i++) { const x = Math.max(-1, Math.min(1, d[i])); v.setInt16(44 + i * 2, x < 0 ? x * 0x8000 : x * 0x7fff, true); }
+    return new Uint8Array(b);
+  }
+  async function aiTranscribe(blob, opts) {
+    const o = opts || {}, c = aiCfg();
+    if (!c.orKey) { const e = new Error('Writing your words needs your OpenRouter key.'); e.code = 'not_set_up'; throw e; }
+    let data, format;
+    try { data = b64(await toWav(blob)); format = 'wav'; } catch (e) { data = b64(new Uint8Array(await readBuf(blob))); format = fmtOf(blob.type || ''); }
+    const body = { model: STT_MODEL, input_audio: { data, format } };
+    const lang = String(o.lang || '').slice(0, 2).toLowerCase(); if (/^[a-z]{2}$/.test(lang)) body.language = lang;
+    let r;
+    try { r = await fetch('https://openrouter.ai/api/v1/audio/transcriptions', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + c.orKey, 'HTTP-Referer': location.origin, 'X-Title': 'Speech practice' }, body: JSON.stringify(body), signal: o.signal }); }
+    catch (e) { if (e && e.name === 'AbortError') throw e; const er = new Error('Couldn\'t reach OpenRouter to write your words. Check your connection.'); er.code = 'offline'; throw er; }
+    const raw = await r.text(); let j = {}; try { j = JSON.parse(raw); } catch (e) {}
+    if (!r.ok) { let msg = j.error && (j.error.message || j.error) || raw.slice(0, 200); if (typeof msg !== 'string') msg = JSON.stringify(msg);
+      const e = new Error('OpenRouter said (' + r.status + '): ' + (msg || 'no details')); e.code = r.status === 402 ? 'no_credit' : (r.status === 401 || r.status === 403) ? 'not_granted' : 'http_' + r.status; throw e; }
+    return String(j.text || '').trim();
+  }
   async function aiTest() { const j = await aiCall([{ role: 'user', content: 'Reply with the single word: ready' }], { max: 20 }); return j.text; }
-  window.SPAI = { aiOwn: own, aiCfg, aiModels, aiReady, aiSave, aiClear, aiCall, aiTest, seesPictures, DEFAULT_MODEL };
+  window.SPAI = { aiOwn: own, aiCfg, aiModels, aiReady, aiSave, aiClear, aiCall, aiTest, seesPictures, aiHears, aiTranscribe, DEFAULT_MODEL };
 })();

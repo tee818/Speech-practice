@@ -494,6 +494,8 @@ nav{background:rgba(18,9,13,.86);-webkit-backdrop-filter:blur(14px);backdrop-fil
       </details>
       <div class="row"><button class="btn main" id="aiSave">Save and test</button><button class="btn quiet" id="aiOff">Forget my keys</button></div>
       <p class="small" id="aiState"></p>
+      <label class="row" style="gap:10px;align-items:flex-start;margin-top:12px"><input type="checkbox" id="aiStt" style="width:22px;height:22px;flex:none"><span>Write my words with my OpenRouter key when this browser can't. OpenRouter bills a small amount per minute of talk.</span></label>
+      <p class="small" id="aiSttNote" hidden>This phone now writes your words with your key. <button class="btn quiet" id="aiSttReset" style="min-height:34px;padding:2px 10px">Try the browser's own again</button></p>
       <p class="small">Your keys stay on this phone only. They aren't in the app's code and they don't go into backups. Each reply is billed by the provider you picked, from your balance there.</p>
     </details>
     <div class="row" style="margin-top:14px"><button class="btn quiet" id="mtdel">Delete this conversation</button></div>
@@ -549,7 +551,7 @@ nav{background:rgba(18,9,13,.86);-webkit-backdrop-filter:blur(14px);backdrop-fil
 
 <nav><div id="nav"></div></nav>
 
-<script src="ai.js?v=1"></script>
+<script src="ai.js?v=2"></script>
 <script src="phrases.js?v=6"></script>
 <script src="book.js?v=2"></script>
 <script>
@@ -718,7 +720,10 @@ function endCapture(view){const c=C;if(!c||c.view!==view){LS[view]='idle';setHin
   return Promise.all([words,sound]).then(([,blob])=>{if(c.stream)c.stream.getTracks().forEach(t=>t.stop());
     const full=[c.base,c.done,c.sess].filter(Boolean).join(' ').trim();if(c.words&&full&&c.box.value.trim()!==full&&!c.box.value.trim().startsWith(full)){c.box.value=full;c.onText()}
     c.live.textContent='';LS[view]='idle';setHints();sofar(view,c.box.value);
-    if(blob)blob.secs=Math.round((Date.now()-c.t0)/1000);return blob})}
+    if(blob)blob.secs=Math.round((Date.now()-c.t0)/1000);
+    if(blob&&!c.box.value.trim()&&keyHears()){c.live.textContent='Writing your words…';
+      return SPAI.aiTranscribe(blob,{lang:sttLang()}).then(t=>{if(t&&!c.box.value.trim()){c.box.value=t;c.onText();sofar(view,t)}c.live.textContent=''},e=>{c.live.textContent=e.code==='no_credit'?'Your OpenRouter balance is empty, so your words weren\'t written. Your recording is kept.':'Your words couldn\'t be written just now. Your recording is kept.'}).then(()=>blob)}
+    return blob})}
 async function attachRec(id,blob,box){if(!id||!blob)return false;const ok=await recPut(id,blob);if(!ok){urls[id]=URL.createObjectURL(blob)}
   const a=S.attempts[id];if(a){a.rec=blob.type||'audio';a.recSecs=blob.secs||a.secs;saveAtt(a)}
   if(box){if(ok)await playerFor(box,id);else{const m=document.createElement('audio');m.controls=true;m.src=urls[id];box.replaceChildren(m)}}
@@ -1031,16 +1036,8 @@ $('#mlist').addEventListener('click',e=>{const ed=e.target.closest('[data-edit]'
 
 /* typing by voice, for the add form (words only, nothing recorded) */
 let dict=null;
-$('#adddict').onclick=()=>{const st=t=>{$('#adddst').textContent=t},btn=$('#adddict');
-  if(dict){try{dict.stop()}catch(e){}return}
-  if(!SR||C)return st(C?'Stop the drill that is listening first.':'This browser can\'t write your words. Tap the box and use your keyboard\'s microphone key.');
-  let r;try{r=new SR()}catch(e){return st('Tap the box and use your keyboard\'s microphone key.')}
-  const box=$('#addp'),base=box.value.trim();dict=r;r.continuous=false;r.interimResults=true;r.lang=localStorage.getItem('speech-lang')||navigator.language||'en-US';
-  btn.textContent='Stop';btn.classList.add('main');st('Listening. Say the line.');
-  r.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;box.value=(base?base+' ':'')+t.trim()};
-  r.onerror=e=>{const er=e&&e.error;st(er==='not-allowed'||er==='service-not-allowed'?'The microphone is blocked for this app. Allow it in your browser\'s settings, or use your keyboard\'s microphone key.':er==='no-speech'?'I didn\'t catch anything. Tap Say it and try again.':'')};
-  r.onend=()=>{dict=null;btn.textContent='Say it';btn.classList.remove('main');if($('#adddst').textContent.startsWith('Listening'))st(box.value.trim()?'Got it. Fix any word by tapping the box.':'')};
-  try{r.start()}catch(e){dict=null;btn.textContent='Say it';btn.classList.remove('main');st('Tap the box and use your keyboard\'s microphone key.')}};
+$('#adddict').dataset.lbl='Say it';
+$('#adddict').onclick=()=>dictate($('#addp'),$('#adddict'),t=>{$('#adddst').textContent=t});
 
 /* reading lines aloud with the phone's own voices */
 const TTS=('speechSynthesis' in window)&&window.SpeechSynthesisUtterance?window.speechSynthesis:null;
@@ -1308,21 +1305,62 @@ $('#aiSave').onclick=async()=>{const c=aiForm(),st=$('#aiState');
   catch(e){st.textContent=e?.code==='not_granted'?'The provider turned the key down. Check it was copied whole.':e?.code==='no_credit'?'The key works, but that account is out of credit.':e?.code==='rate_limited'?'Saved. The provider is busy right now, so try again in a minute.':e?.code==='offline'?(e.message||'Couldn\'t reach the provider.'):'Saved, but the test didn\'t go through: '+(e?.message||'error')}
   delete st.dataset.busy;mtDraw()};
 $('#aiOff').onclick=()=>{SPAI.aiClear();aiDraw();mtDraw()};
+function sttDraw(){$('#aiStt').checked=localStorage.getItem(STT_OFF)!=='1';$('#aiSttNote').hidden=localStorage.getItem(STT_PREF)!=='key'}
+$('#aiStt').onchange=()=>{if($('#aiStt').checked)localStorage.removeItem(STT_OFF);else localStorage.setItem(STT_OFF,'1');sttDraw()};
+$('#aiSttReset').onclick=()=>{localStorage.removeItem(STT_PREF);sttDraw()};
 aiDraw();
 
 /* say it: voice typing for any box */
 const MICSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>';
+const STT_OFF='speech-stt-off',STT_PREF='speech-stt';
+const keyHears=()=>!!(window.SPAI&&SPAI.aiHears&&SPAI.aiHears())&&localStorage.getItem(STT_OFF)!=='1';
+const sttLang=()=>localStorage.getItem('speech-lang')||navigator.language||'en-US';
+function joinAll(res){let acc='';for(let i=0;i<res.length;i++)acc=joinFinal(acc,res[i][0].transcript);return acc}
+function putWords(box,base,t){t=String(t||'').trim();box.value=(base?base+(t?(/\n$/.test(base)?'':' '):''):'')+t;box.dispatchEvent(new Event('input',{bubbles:true}))}
+const SR_SAY={'not-allowed':'The microphone is blocked for this app. Allow it in your browser\'s site settings, or use your keyboard\'s microphone key.',
+  'service-not-allowed':'This browser won\'t let a web page write your words.','network':'This browser couldn\'t reach its speech service.',
+  'language-not-supported':'This browser can\'t write words in your language setting.','audio-capture':'No microphone was found.','no-speech':'I didn\'t hear anything. Tap the microphone and try again.'};
+const KEYMSG=' Add your OpenRouter key under Gestalts, Your mentor, Connect your AI, and I\'ll write your words with it. Until then, your keyboard\'s microphone key works.';
 function dictate(box,btn,say){const on=b=>{btn.classList.toggle('on',b);btn.setAttribute('aria-pressed',b?'true':'false');if(btn.dataset.lbl)btn.textContent=b?'Stop':btn.dataset.lbl};
-  if(dict){const was=dict.box===box;try{dict.stop()}catch(e){}if(was)return}
+  if(dict){const was=dict.box===box;dict.userStop=true;try{dict.stop()}catch(e){}if(was)return}
   if(C)return say('Stop the drill that is listening first.');
-  if(!SR)return say('This browser can\'t write your words. Tap the box and use your keyboard\'s microphone key.');
-  let r;try{r=new SR()}catch(e){return say('Tap the box and use your keyboard\'s microphone key.')}
-  const multi=box.tagName==='TEXTAREA',base=box.value.replace(/\s+$/,'');dict=r;r.box=box;r.continuous=multi;r.interimResults=true;r.lang=localStorage.getItem('speech-lang')||navigator.language||'en-US';
+  if(!SR||localStorage.getItem(STT_PREF)==='key'){if(keyHears())return keyDictate(box,btn,say,on,'');return say((SR?'':'This browser can\'t write your words.')+KEYMSG)}
+  let r;try{r=new SR()}catch(e){if(keyHears())return keyDictate(box,btn,say,on,'');return say('This browser can\'t write your words.'+KEYMSG)}
+  const base=box.value.replace(/\s+$/,'');let got=false,err='',tries=0,wd=null;dict=r;r.box=box;
+  r.continuous=box.tagName==='TEXTAREA';r.interimResults=true;r.lang=sttLang();
   on(true);say('Listening…');
-  r.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;box.value=(base?base+(/\n$/.test(base)?'':' '):'')+t.trim();box.dispatchEvent(new Event('input',{bubbles:true}))};
-  r.onerror=e=>{const er=e&&e.error;say(er==='not-allowed'||er==='service-not-allowed'?'The microphone is blocked for this app. Allow it in your browser\'s settings, or use your keyboard\'s microphone key.':er==='no-speech'?'I didn\'t catch anything. Tap the microphone and try again.':'')};
-  r.onend=()=>{if(dict===r)dict=null;on(false);say('');box.dispatchEvent(new Event('change',{bubbles:true}))};
-  try{r.start()}catch(e){dict=null;on(false);say('Tap the box and use your keyboard\'s microphone key.')}}
+  wd=setTimeout(()=>{if(!got&&dict===r){err='silent';try{r.abort()}catch(e){}}},9000);
+  r.onresult=e=>{const t=joinAll(e.results);if(t)got=true;putWords(box,base,t)};
+  r.onerror=e=>{err=(e&&e.error)||'unknown'};
+  r.onend=()=>{clearTimeout(wd);if(dict!==r)return;
+    if(!got&&!r.userStop&&err==='unknown'&&tries<1){tries++;err='';setTimeout(()=>{try{r.start();wd=setTimeout(()=>{if(!got&&dict===r){err='silent';try{r.abort()}catch(e){}}},9000)}catch(e){fin()}},350);return}
+    fin()};
+  function fin(){dict=null;on(false);box.dispatchEvent(new Event('change',{bubbles:true}));
+    if(got){say(box.value.trim()?'Got it. Tap the box to fix any word.':'');return}
+    if(r.userStop&&!err){say('');return}
+    const hard=/^(network|service-not-allowed|language-not-supported|silent|unknown)$/.test(err);
+    if(hard&&keyHears()){localStorage.setItem(STT_PREF,'key');sttDraw();return keyDictate(box,btn,say,on,'This browser\'s own speech didn\'t answer, so I\'m listening with your AI key instead. ')}
+    if(err==='no-speech'||err==='not-allowed'||err==='audio-capture')return say(SR_SAY[err]);
+    say((SR_SAY[err]||'No words came through from this browser.')+(hard?KEYMSG:''))}
+  try{r.start()}catch(e){dict=null;clearTimeout(wd);on(false);if(keyHears())return keyDictate(box,btn,say,on,'');say('This browser can\'t write your words.'+KEYMSG)}}
+/* her own key writes the words: record, then OpenRouter's speech-to-text */
+async function keyDictate(box,btn,say,on,lead){
+  if(!canRec)return say('This browser can\'t record here. Use your keyboard\'s microphone key.');
+  let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){return say(SR_SAY['not-allowed'])}
+  const mt=pickMime();let rec;try{rec=mt?new MediaRecorder(stream,{mimeType:mt}):new MediaRecorder(stream)}catch(e){stream.getTracks().forEach(t=>t.stop());return say('This browser can\'t record here. Use your keyboard\'s microphone key.')}
+  const chunks=[],base=box.value.replace(/\s+$/,''),me={box,stop(){if(rec.state!=='inactive')rec.stop()}};dict=me;
+  const cap=setTimeout(()=>me.stop(),180000);
+  rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+  rec.onstop=async()=>{clearTimeout(cap);stream.getTracks().forEach(t=>t.stop());if(dict===me)dict=null;on(false);
+    if(!chunks.length)return say('Nothing was recorded. Try again.');
+    say('Writing your words…');btn.disabled=true;
+    try{const t=await SPAI.aiTranscribe(new Blob(chunks,{type:rec.mimeType||chunks[0].type||'audio/webm'}),{lang:sttLang()});
+      if(!t)say('I couldn\'t make out any words. Try again a little closer to the phone.');else{putWords(box,base,t);box.dispatchEvent(new Event('change',{bubbles:true}));say('Got it. Tap the box to fix any word.')}}
+    catch(e){say(e.code==='no_credit'?'Your OpenRouter balance is empty, so I couldn\'t write your words.':e.message||'I couldn\'t write your words just now.')}
+    finally{btn.disabled=false}};
+  try{rec.start(1000)}catch(e){stream.getTracks().forEach(t=>t.stop());dict=null;return say('This browser can\'t record here. Use your keyboard\'s microphone key.')}
+  on(true);say(lead+'Listening. Tap Stop when you\'re done, and I\'ll write it.')}
+sttDraw();
 $('#mtmic').dataset.lbl='Say it';
 $('#mtmic').onclick=()=>dictate($('#mtin'),$('#mtmic'),t=>{$('#mtstat').textContent=t});
 function addMic(sel){const el=$(sel);if(!el||el.parentNode.classList.contains('micwrap'))return;
@@ -1331,7 +1369,7 @@ function addMic(sel){const el=$(sel);if(!el||el.parentNode.classList.contains('m
   const note=document.createElement('p');note.className='small';note.hidden=true;w.after(note);
   b.onclick=()=>dictate(el,b,t=>{note.textContent=t;note.hidden=!t})}
 ['#wnote','#tx','#rep','#addm','#addw','#addby','#addtx','#bq','#kq'].forEach(addMic);
-if(!SR)document.querySelectorAll('.mic,#mtmic').forEach(b=>b.hidden=true);
+
 window.mtOn=true;if(sub==='talk')mtDraw();
 
 /* ---------- catch a line, on the home page ---------- */
@@ -1367,7 +1405,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ccopy],[da
   if(b.id==='phcopy'){const it=phraseOf();if(it)copyText(it.p,b);return}
   if(b.dataset.mtcopy!=null){const c=mtChat(),m=c&&c.msgs[+b.dataset.mtcopy];if(m)copyText(m.t,b);return}
   const it=LIB().find(x=>x.id===(b.dataset.ccopy||b.dataset.copy));if(it)copyText(it.p,b)});
-ckKinds();if(!SR)$('#cmic').hidden=true;if(!TTS)$('#chear').hidden=true;
+ckKinds();if(!TTS)$('#chear').hidden=true;
 window.ckOn=true;ckDraw();
 
 /* ---------- install hint ---------- */

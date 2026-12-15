@@ -56,3 +56,10 @@ The **Add yours** tab (inside Gestalts) is where your own lines go: pick Gestalt
 - Catch a line: type it, say it or paste it into the big box, pick Gestalt, Phrase, Insult or Quote, add what it means if you like, and tap Keep it. A pasted list keeps each line on its own. Lines already in Gestalts aren't doubled.
 - Copy buttons sit on today's line, every list in Gestalts and the Book, your own lines and the mentor's replies. If the phone blocks the quick copy, the app falls back to the older way, and you can always hold the words to select them.
 - The mentor is a black cat in round glasses. All the art is drawn for this app, in art/.
+
+## When Say it doesn't write your words
+
+- Your words now land in the box while you talk, and if the browser fails, the app tells you why and keeps the message on screen instead of clearing it.
+- If the browser's own speech service doesn't answer (some phones, home-screen apps and browsers like Brave never do), and your OpenRouter key is in Connect your AI, the app records you and writes your words with OpenRouter's speech-to-text. OpenRouter bills a small amount per minute of talk. After the first time, that phone uses your key straight away. "Try the browser's own again" in Connect your AI switches back.
+- The drills do the same: if a drill ends with your recording but no words, your key writes them in.
+- You can turn this off with the box in Connect your AI. Your keyboard's microphone key always works too.
