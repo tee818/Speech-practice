@@ -1,6 +1,6 @@
 // Speech practice: keeps the app working offline. Your data never passes through here.
-const CACHE = 'speech-practice-v12';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './ai.js?v=2', './phrases.js?v=6', './book.js?v=2', './art/domme.svg?v=1', './art/cat.svg?v=1', './art/ink.svg?v=1', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+const CACHE = 'speech-practice-v13';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './ai.js?v=2', './phrases.js?v=6', './book.js?v=2', './feelings.js?v=1', './art/domme.svg?v=1', './art/cat.svg?v=1', './art/ink.svg?v=1', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });

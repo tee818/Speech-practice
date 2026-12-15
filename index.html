@@ -177,6 +177,7 @@ nav a{font-size:11.5px}
 .card2 .q{font:600 clamp(26px,7vw,38px)/1.15 var(--serif);color:var(--acc);overflow-wrap:anywhere}
 .card2 .a{margin-top:12px;color:var(--mute);font-size:15px}
 .card2 .lbl{font-size:13px;color:var(--soft);margin-bottom:8px}
+.glines{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);text-align:left}.glines b{display:block;font:600 20px/1.25 var(--serif);color:var(--acc);margin:6px 0;-webkit-user-select:text;user-select:text}
 .bank{display:grid;gap:10px;margin-top:10px}
 .bank .it{background:var(--panel);border-radius:16px;padding:12px 14px}
 .bank .it b{font:600 22px/1.15 var(--serif);color:var(--acc)}
@@ -501,6 +502,14 @@ nav{background:rgba(18,9,13,.86);-webkit-backdrop-filter:blur(14px);backdrop-fil
     <div class="row" style="margin-top:14px"><button class="btn quiet" id="mtdel">Delete this conversation</button></div>
   </div>
 
+  <div class="sub" id="ph-feel">
+    <p class="mute" style="margin-top:0">225 feeling words with what each one means. Each family runs from soft to strong, so you can find the exact size of what you feel.</p>
+    <input class="search" id="fq" type="search" placeholder="Search a feeling or a meaning">
+    <div class="tags" id="ffam"></div>
+    <p class="small" id="fcount"></p>
+    <div class="bank" id="flist"></div>
+  </div>
+
   <div class="sub" id="ph-bank">
     <div class="row" style="margin-top:0"><button class="btn main" id="goadd">Add your own</button></div>
     <input class="search" id="bq" type="search" placeholder="Search lines, writers or feelings">
@@ -554,6 +563,7 @@ nav{background:rgba(18,9,13,.86);-webkit-backdrop-filter:blur(14px);backdrop-fil
 <script src="ai.js?v=2"></script>
 <script src="phrases.js?v=6"></script>
 <script src="book.js?v=2"></script>
+<script src="feelings.js?v=1"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -887,11 +897,11 @@ const FLAT=[['I care about you a lot.','devotion'],['You matter to me more than 
   ['This moment is beautiful.','wonder'],['I am amazed by you.','wonder'],
   ['I feel alone, even around people.','solitude'],['I need some time by myself.','solitude'],
   ['I came through it changed.','rebirth'],['I am starting over.','rebirth']];
-const SUBS=[['today','Line loaded'],['shift','Say it hotter'],['games','Games'],['bank','Gestalts'],['talk','Your mentor'],['add','Add yours']];
+const SUBS=[['today','Line loaded'],['shift','Say it hotter'],['games','Games'],['bank','Gestalts'],['feel','Feeling words'],['talk','Your mentor'],['add','Add yours']];
 const GAMES=[['finish','Finish the line','Finish'],['plain','Say it hotter','Hotter'],['feel','Feeling to line','Feeling'],['rapid','Rapid heat','Rapid']];
 const GHOW={finish:'You get the start of a line. Say the whole thing, then say why it lands. Tap Had it or Pass.',
-  plain:'A flat sentence comes up. Say it with heat, the way it really feels. Tap Had it when yours lands. Show me gives lines from Gestalts.',
-  feel:'A feeling comes up. Say any line that carries it, from Gestalts or your own mouth. Show me gives a few.',
+  plain:'A flat sentence comes up with two lines from your Gestalts. Say it with heat, the way it really feels. Tap Had it when yours lands.',
+  feel:'A feeling word comes up with what it means and two lines from your Gestalts. Say a line that carries it, borrowed or your own. Tap Had it when it lands.',
   rapid:'Flat sentences, a new one every six seconds. Put heat in it before it moves on. Tap Had it when one comes.'};
 let sub='today',curPh=null,curSh=null,curG=null,shItem=null,game='finish',bTag='',bShelf='',bQ='',bDel=null,phT,shT,addK='gestalt',addT=new Set(),editId=null,mKind='';
 const dayN=k=>{const [y,m,dd]=k.split('-').map(Number);return Math.round(Date.UTC(y,m-1,dd)/864e5)};
@@ -899,6 +909,9 @@ function phraseOf(k=today()){const d=S.days[k];if(d&&d.phrase){const f=findLine(
 const coreOf=p=>toks(String(p).replace(/\(.*?\)/g,' ').replace(/_+\w*/g,' ')).slice(0,5);
 function usedCount(p,text){const c=coreOf(p),w=toks(text);if(!c.length)return 0;let n=0;for(let i=0;i+c.length<=w.length;i++)if(c.every((x,j)=>w[i+j]===x))n++;return n}
 const withTag=(t,n,not)=>{const xs=LIB().filter(x=>x.t.includes(t)&&x.p!==not),s=[];while(s.length<n&&s.length<xs.length){const y=pick(xs);if(!s.includes(y))s.push(y)}return s};
+/* lines to show on a game card: her own first, then the library */
+function gLines(t,n){const L=LIB(),M=L.filter(x=>x.mine),s=withTag(t,n);const add=xs=>{const f=xs.filter(x=>!s.includes(x));while(s.length<n&&f.length){s.push(f.splice(Math.floor(Math.random()*f.length),1)[0])}};
+  if(M.length&&s.length<n&&!s.some(x=>x.mine))add(M.filter(x=>x.t.includes(t)).length?M.filter(x=>x.t.includes(t)):M.slice(-12));add(L);return s.slice(0,n)}
 const GKINDS=[['gestalt','Gestalt','Gestalts'],['phrase','Phrase','Phrases'],['insult','Insult','Insults'],['quote','Quote','Quotes']];
 const kindName=k=>(GKINDS.find(x=>x[0]===k)||[])[1]||'';
 const shelfName=x=>x.mine?('yours'+(x.k?' · '+kindName(x.k).toLowerCase():'')):x.s==='deep'?'deep line':'living phrase';
@@ -906,7 +919,7 @@ const byOf=x=>x.by||(x.mine?'You':'');
 const phBusy=()=>!!(T&&String(T.view).startsWith('ph-'))||starting;
 function setSub(x){if(SUBS.some(s=>s[0]===x))sub=x;drawSub()}
 function drawSub(){$('#phsub').innerHTML=SUBS.map(([k,l])=>`<button data-sub="${k}" class="${k===sub?'cur':''}">${l}</button>`).join('');
-  SUBS.forEach(([k])=>$('#ph-'+k).classList.toggle('on',k===sub));if(sub==='bank')renderBank();if(sub==='add')renderMine();if(sub==='talk'&&window.mtOn)mtDraw()}
+  SUBS.forEach(([k])=>$('#ph-'+k).classList.toggle('on',k===sub));if(sub==='bank')renderBank();if(sub==='feel'&&window.fOn)renderFeel();if(sub==='add')renderMine();if(sub==='talk'&&window.mtOn)mtDraw()}
 $('#phsub').addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(!b||phBusy())return;sub=b.dataset.sub;drawSub()});
 
 /* line loaded */
@@ -961,19 +974,21 @@ $('#shtext').addEventListener('input',shEdit);
 const gBest=(k,g)=>{const xs=atts('game',k).filter(a=>a.game===g).map(a=>a.score||0);return xs.length?Math.max(...xs):null};
 const canPlay=()=>LIB().filter(x=>toks(x.p).length>=4).length>=1;
 function makeCard(g,seen){const L=LIB(),fresh=(xs,key)=>{const f=xs.filter(x=>!seen.has(key(x)));return pick(f.length?f:xs)};
-  if(g==='finish'){const it=fresh(L.filter(x=>toks(x.p).length>=4),x=>x.p),w=it.p.split(' '),h=Math.ceil(w.length/2);seen.add(it.p);
+  if(g==='finish'){const long=L.filter(x=>toks(x.p).length>=4),mine=long.filter(x=>x.mine),it=fresh(mine.length>=3&&Math.random()<.5?mine:long,x=>x.p),w=it.p.split(' '),h=Math.ceil(w.length/2);seen.add(it.p);
     return{lbl:'Finish the line',q:w.slice(0,h).join(' ')+' …',a:it.p,sub:byOf(it)}}
   const tags=new Set(L.flatMap(x=>x.t));
-  if(g==='feel'){const ok=FEEL.concat([...tags]).filter((t,i,a)=>a.indexOf(t)===i&&L.filter(x=>x.t.includes(t)).length>=2),t=ok.length?pick(ok):pick([...tags]);
-    return{lbl:'Something that carries',q:t,a:withTag(t,3).map(x=>x.p).join('\n'),sub:'Any line that carries it counts, yours too.'}}
-  const pool=FLAT.filter(f=>tags.has(f[1])),[f,t]=fresh(pool.length?pool:FLAT,x=>x[0]);seen.add(f);
-  return{lbl:g==='rapid'?'Quick, with heat':'Say it hotter',q:f,a:withTag(t,2).map(x=>x.p).join('\n'),sub:t,formal:true}}
+  if(g==='feel'){const fw=FW.length?fresh(FW,x=>x.w):null;if(fw){seen.add(fw.w);const ls=gLines(fw.w,2);
+      return{lbl:'Say a line that carries',q:fw.w,mean:fw.m,lines:ls,a:ls.map(x=>x.p).join('\n'),sub:'Borrow one of these, or say your own.'}}
+    const ok=FEEL.concat([...tags]).filter((t,i,a)=>a.indexOf(t)===i&&L.filter(x=>x.t.includes(t)).length>=2),t=ok.length?pick(ok):pick([...tags]),ls=gLines(t,2);
+    return{lbl:'Say a line that carries',q:t,lines:ls,a:ls.map(x=>x.p).join('\n'),sub:'Borrow one of these, or say your own.'}}
+  const pool=FLAT.filter(f=>tags.has(f[1])),[f,t]=fresh(pool.length?pool:FLAT,x=>x[0]);seen.add(f);const ls=gLines(t,2);
+  return{lbl:g==='rapid'?'Quick, with heat':'Say it hotter',q:f,lines:ls,a:ls.map(x=>x.p).join('\n'),sub:t,formal:true}}
 function nextCard(){if(!curG)return;curG.card=makeCard(curG.game,curG.seen);curG.cardAt=Date.now();drawCard()}
 function markCard(ok){if(!curG||!curG.card||curG.done)return;const c=curG.card;curG.items.push({q:c.q,a:c.formal?c.q:c.a,ok});curG.total++;if(ok)curG.score++;nextCard();
   $('#gstat').textContent=`${curG.score} of ${curG.total} so far`}
-function drawCard(){const run=!!(T&&T.view==='ph-games'&&curG&&!curG.done);$('#gbtns').hidden=!run;
+function drawCard(){const run=!!(T&&T.view==='ph-games'&&curG&&!curG.done);$('#gbtns').hidden=!run;$('#gshow').hidden=!(curG&&curG.game==='finish');
   let h;const nm=g=>(GAMES.find(x=>x[0]===g)||['',''])[1];
-  if(run&&curG.card){const c=curG.card;h=`<div class="lbl">${esc(c.lbl)}</div><div class="q"${c.formal?' style="font-size:clamp(22px,5.5vw,30px);color:var(--ink)"':''}>${esc(c.q)}</div>${c.shown?`<div class="a"><b style="color:var(--acc);white-space:pre-line">${esc(c.a)}</b><br>${esc(c.sub)}</div>`:''}`}
+  if(run&&curG.card){const c=curG.card;h=`<div class="lbl">${esc(c.lbl)}</div><div class="q"${c.formal?' style="font-size:clamp(22px,5.5vw,30px);color:var(--ink)"':''}>${esc(c.q)}</div>${c.mean?`<div class="a" style="margin-top:4px">${esc(c.mean)}</div>`:''}${c.lines&&c.lines.length?`<div class="glines"><span class="small">From your Gestalts</span>${c.lines.map(x=>`<b>${esc(x.p)}</b>`).join('')}</div>`:c.shown?`<div class="a"><b style="color:var(--acc);white-space:pre-line">${esc(c.a)}</b><br>${esc(c.sub)}</div>`:''}`}
   else if(curG&&curG.done)h=`<div class="lbl">${esc(nm(curG.game))}</div><div class="q">${curG.score} of ${curG.total}</div><div class="a" style="white-space:pre-line">${curG.items.filter(x=>!x.ok).slice(0,6).map(x=>esc(x.a)).join('\n')||'You had every card.'}</div>`;
   else if(!canPlay())h=`<div class="lbl">${esc(nm(game))}</div><div class="a" style="font-size:17px">The games need a few lines in Gestalts first.</div>`;
   else h=`<div class="lbl">${esc(nm(game))}</div><div class="a" style="font-size:17px">Press Start. Cards come up here, and it records you while you play.</div>`;
@@ -1371,6 +1386,21 @@ function addMic(sel){const el=$(sel);if(!el||el.parentNode.classList.contains('m
 ['#wnote','#tx','#rep','#addm','#addw','#addby','#addtx','#bq','#kq'].forEach(addMic);
 
 window.mtOn=true;if(sub==='talk')mtDraw();
+
+/* ---------- feeling words ---------- */
+const FW=(window.FEELINGS||[]).flatMap(([f,ws])=>ws.map(([w,m],i)=>({w,m,f,i,n:ws.length})));
+let fFam='',fQ='';
+function renderFeel(){const fams=(window.FEELINGS||[]).map(x=>x[0]);
+  $('#ffam').innerHTML=[['','All']].concat(fams.map(f=>[f,f])).map(([k,l])=>`<button data-ff="${esc(k)}" class="${k===fFam?'cur':''}">${esc(l)}</button>`).join('');
+  const q=fQ.trim().toLowerCase(),xs=FW.filter(x=>(!fFam||x.f===fFam)&&(!q||x.w.includes(q)||x.m.toLowerCase().includes(q)));
+  $('#fcount').textContent=xs.length+' feeling word'+(xs.length===1?'':'s')+(fFam?' in '+fFam.toLowerCase()+', from soft to strong':'');
+  $('#flist').innerHTML=xs.map(x=>`<div class="it"><b>${esc(x.w)}</b><span class="small" style="float:right">${esc(x.f)}</span><p class="phr">${esc(x.m)}</p><div class="row" style="margin-top:6px"><button class="btn quiet hear" data-fhear="${esc(x.w)}" data-tts>Hear it</button><button class="btn quiet" data-fcopy="${esc(x.w)}">Copy</button></div></div>`).join('')}
+$('#ffam').addEventListener('click',e=>{const b=e.target.closest('[data-ff]');if(!b)return;fFam=b.dataset.ff;renderFeel()});
+$('#fq').addEventListener('input',()=>{fQ=$('#fq').value;renderFeel()});
+$('#flist').addEventListener('click',e=>{const h=e.target.closest('[data-fhear]'),c=e.target.closest('[data-fcopy]');
+  if(h){const x=FW.find(y=>y.w===h.dataset.fhear);if(x)speak(x.w+'. '+x.m,h)}
+  if(c)copyText(c.dataset.fcopy,c)});
+window.fOn=true;if(sub==='feel')renderFeel();
 
 /* ---------- catch a line, on the home page ---------- */
 let ckK='gestalt';

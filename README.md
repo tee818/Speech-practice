@@ -63,3 +63,8 @@ The **Add yours** tab (inside Gestalts) is where your own lines go: pick Gestalt
 - If the browser's own speech service doesn't answer (some phones, home-screen apps and browsers like Brave never do), and your OpenRouter key is in Connect your AI, the app records you and writes your words with OpenRouter's speech-to-text. OpenRouter bills a small amount per minute of talk. After the first time, that phone uses your key straight away. "Try the browser's own again" in Connect your AI switches back.
 - The drills do the same: if a drill ends with your recording but no words, your key writes them in.
 - You can turn this off with the box in Connect your AI. Your keyboard's microphone key always works too.
+
+## Feeling words, and your lines in the games
+
+- Gestalts has a Feeling words tab: 225 feelings in 16 families, each with what it means, running from soft to strong. Search, Hear it, Copy.
+- The games now show lines from your Gestalts right on the card, your own lines first. Feeling to line uses the feeling words with their meanings.
