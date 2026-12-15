@@ -49,3 +49,10 @@ The **Add yours** tab (inside Gestalts) is where your own lines go: pick Gestalt
 - **Connecting the AI:** the same way as Hold the Line and Bloodink. Open **Connect your AI** at the bottom of the mentor page, paste your OpenRouter key (or set up Azure, Featherless or Tinker) and press Save and test. If you already saved a key in Hold the Line in the same browser, this app uses it. Keys stay on the phone only: they aren't in this code and they don't go into backups. Each reply is billed by the provider you picked.
 
 `ai.js` holds the AI connection.
+
+## Home page: catch a line, and the art
+
+- The home page opens with your domme and today's line in a speech bubble. Tap the bubble to open the line.
+- Catch a line: type it, say it or paste it into the big box, pick Gestalt, Phrase, Insult or Quote, add what it means if you like, and tap Keep it. A pasted list keeps each line on its own. Lines already in Gestalts aren't doubled.
+- Copy buttons sit on today's line, every list in Gestalts and the Book, your own lines and the mentor's replies. If the phone blocks the quick copy, the app falls back to the older way, and you can always hold the words to select them.
+- The mentor is a black cat in round glasses. All the art is drawn for this app, in art/.

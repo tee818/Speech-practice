@@ -22,7 +22,7 @@
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+body{background:radial-gradient(900px 520px at 88% -8%,rgba(224,118,138,.16),transparent 70%),radial-gradient(700px 480px at -12% 34%,rgba(242,180,140,.08),transparent 70%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
@@ -217,6 +217,30 @@ nav a{font-size:11.5px}
 #aibox input[type=range]{width:100%}
 #aibox details{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
 #aibox details summary{font-weight:500;font-size:15px}
+.msg,.bank .it,.phr,.cline span,.welcome .q{-webkit-user-select:text;user-select:text}
+.card{background:linear-gradient(160deg,#33191f,#24121a);border:1px solid var(--line)}
+nav{background:rgba(18,9,13,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.welcome{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,190px);gap:10px;align-items:end;margin-top:6px}
+.welcome .art{width:100%;display:block;filter:drop-shadow(0 14px 28px rgba(0,0,0,.45))}
+.welcome .hi{font:600 clamp(30px,8vw,42px)/1.05 var(--serif);margin:10px 0 10px}
+.bubble{position:relative;display:block;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:22px 22px 6px 22px;padding:14px 16px;color:inherit}
+.bubble .lbl{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-bottom:4px}
+.bubble .q{display:block;font:italic 600 clamp(21px,5.6vw,26px)/1.2 var(--serif);color:var(--ink)}
+.bubble .by{display:block;font-size:13px;color:var(--soft);margin-top:6px}
+.catch{margin:16px 0 6px;padding:20px 18px;border-radius:26px;background:linear-gradient(165deg,#3b1a24,#25121a 70%);border:1px solid #5a3440;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.catch h3{margin:0 0 4px;display:flex;align-items:center;gap:10px}
+.catch h3 img{width:40px;height:40px}
+#cin{width:100%;min-height:150px;font:500 21px/1.4 var(--serif);padding:14px 16px;border-radius:18px;border:1px solid var(--line);background:var(--deep);color:var(--ink);resize:vertical;margin-top:8px}
+#cin::placeholder{color:var(--soft);font-style:italic}
+#cm{margin-top:10px}
+.cline{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}
+.cline span{font:600 18px/1.25 var(--serif);color:var(--acc)}
+.cline .btn{min-height:36px;padding:4px 12px;font-size:14px}
+.mentorhead{display:flex;gap:14px;align-items:center}
+.mentorhead img{width:84px;height:84px;flex:none}
+.msg.her.hello{display:flex;gap:10px;align-items:center}
+.msg.her.hello img{width:44px;height:44px;flex:none}
+@media(max-width:420px){.welcome{grid-template-columns:minmax(0,1fr) 140px}}
 </style>
 </head>
 <body>
@@ -228,6 +252,20 @@ nav a{font-size:11.5px}
 <main>
 <div class="dev" id="dev">Checking what this phone can do…</div>
 <section id="today" data-view>
+  <div class="welcome">
+    <div><p class="hi" id="hi">Good evening.</p><button class="bubble" id="tsayb"><span class="lbl">Today's line</span><span id="tsay"></span></button></div>
+    <img class="art" src="art/domme.svg?v=1" alt="Your domme, in a black corset and gloves, holding a riding crop" width="300" height="380">
+  </div>
+  <div class="catch">
+    <h3><img src="art/ink.svg?v=1" alt="" width="40" height="40">Catch a line</h3>
+    <p class="small" style="margin:0">Heard it, read it, thought it. Type it, say it or paste it here, and keep it. Paste a list and each line is kept on its own.</p>
+    <div class="tags" id="ck"></div>
+    <textarea id="cin" placeholder="The line, word for word"></textarea>
+    <input class="search" id="cm" placeholder="What it means to you (optional)">
+    <div class="row" style="margin-top:12px"><button class="btn main" id="ckeep">Keep it</button><button class="btn" id="cmic">Say it</button><button class="btn quiet" id="cpaste">Paste</button><button class="btn quiet hear" id="chear" data-tts>Hear it</button></div>
+    <p class="small" id="cstat"></p>
+    <div id="crecent"></div>
+  </div>
   <div class="hero">
     <div class="ring"><svg viewBox="0 0 120 120" id="ringsvg"></svg>
       <div class="mid"><span>today's word</span><b id="ringword"></b><span id="ringcount"></span></div>
@@ -350,7 +388,7 @@ nav a{font-size:11.5px}
     <p class="ex" id="phex"></p>
     <p class="small" id="phnote" hidden></p>
     <p class="mute" id="phempty" hidden>Your drill history below is all still here.</p>
-    <div class="row"><button class="btn hear" id="phhear" data-tts>Hear it</button><button class="btn quiet" id="phtalk">Talk about it</button><button class="btn quiet" id="phswap">A different line</button></div>
+    <div class="row"><button class="btn hear" id="phhear" data-tts>Hear it</button><button class="btn quiet" id="phtalk">Talk about it</button><button class="btn quiet" id="phcopy">Copy</button><button class="btn quiet" id="phswap">A different line</button></div>
     <p class="mute" style="margin-top:14px">Say it out loud like you mean it. Then answer it, or use it, in three sentences of your own. About your day, someone you love, or one of your characters.</p>
     <div class="dial" data-dial><svg viewBox="0 0 120 120"><circle class="tr" cx="60" cy="60" r="54"/><circle class="pg" cx="60" cy="60" r="54"/></svg><div class="t">1:30</div></div>
     <div class="row" style="justify-content:center"><button class="btn main" id="phgo">Start</button></div>
@@ -424,7 +462,7 @@ nav a{font-size:11.5px}
   </div>
 
   <div class="sub" id="ph-talk">
-    <p class="mute">Someone to talk lines through with: comparisons, turns of phrase, what a line stirs in you, and you. Send a picture too, like a page, a screenshot or a note, and they'll read it.</p>
+    <div class="mentorhead"><img src="art/cat.svg?v=1" alt="Your mentor, a black cat in round glasses" width="84" height="84"><p class="mute" style="margin:0">Someone to talk lines through with: comparisons, turns of phrase, what a line stirs in you, and you. Send a picture too, like a page, a screenshot or a note, and they'll read it.</p></div>
     <div class="row" style="margin-top:0"><select id="mtpick" aria-label="Your conversations"></select><button class="btn quiet" id="mtnew">New conversation</button></div>
     <p class="small" id="mtsetup" hidden>Your mentor needs your AI connection first. Open <b>Connect your AI</b> at the bottom of this page and paste your OpenRouter key.</p>
     <div class="chat" id="mtlog"></div>
@@ -586,7 +624,7 @@ $('#nav').innerHTML=[['today','Today']].concat(DR.filter(d=>d[3]).map(d=>[d[0],d
 window.addEventListener('hashchange',route);
 
 const RINGF=()=>DR.filter(d=>LIB().length||!['phrase','shift'].includes(d[0]));
-function renderToday(){const RING=RINGF(),k=today(),f=doneOf(k),n=RING.filter(d=>f[d[0]]).length;
+function renderToday(){if(window.ckOn)ckDraw();const RING=RINGF(),k=today(),f=doneOf(k),n=RING.filter(d=>f[d[0]]).length;
   $('#date').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
   const C=2*Math.PI*52,seg=C/RING.length;
   $('#ringsvg').innerHTML=`<circle cx="60" cy="60" r="52" stroke="var(--deep)" stroke-width="12"/>`+RING.map((d,i)=>`<circle cx="60" cy="60" r="52" stroke="${f[d[0]]?'var(--acc)':'var(--line)'}" stroke-dasharray="${seg-7} ${C-seg+7}" stroke-dashoffset="${-i*seg-3.5}"/>`).join('');
@@ -983,7 +1021,7 @@ function renderMine(){const M=MINE().sort((a,b)=>b.at-a.at),cnt=k=>M.filter(x=>(
   $('#mineh').textContent='Yours'+(M.length?' · '+M.length:'');
   $('#mkind').innerHTML=M.length?[['','All',M.length]].concat(GKINDS.map(([k,,pl])=>[k,pl,cnt(k)]).filter(x=>x[2])).map(([k,l,n])=>`<button data-mk="${k}" class="${k===mKind?'cur':''}">${l} ${n}</button>`).join(''):'';
   const xs=M.filter(x=>!mKind||(x.k||'')===mKind);
-  $('#mlist').innerHTML=xs.map(x=>`<div class="it"><b class="${x.s==='deep'?'deep':''}">${x.k?`<span class="kind">${esc(kindName(x.k))}</span><br>`:''}${esc(x.p)}</b>${x.by?`<p class="n">${esc(x.by)}</p>`:''}${x.m?`<p><span class="small">What it means</span><br>${esc(x.m)}</p>`:''}${x.w?`<p>When you'd say it: ${esc(x.w)}</p>`:''}<div class="tags">${(x.t||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="row"><button class="btn hear" data-hear="${esc(x.id)}" data-tts>Hear it</button><button class="btn quiet" data-talk="${esc(x.id)}">Talk about it</button><button class="btn quiet" data-edit="${esc(x.id)}">Change</button><button class="btn quiet" data-mload="${esc(x.id)}">Make this today's line</button><button class="btn quiet" data-moff="${esc(x.id)}">${bDel===x.id?'Remove for good?':'Remove'}</button></div></div>`).join('')||'<p class="small">Nothing here yet. Your first one goes in above.</p>';
+  $('#mlist').innerHTML=xs.map(x=>`<div class="it"><b class="${x.s==='deep'?'deep':''}">${x.k?`<span class="kind">${esc(kindName(x.k))}</span><br>`:''}${esc(x.p)}</b>${x.by?`<p class="n">${esc(x.by)}</p>`:''}${x.m?`<p><span class="small">What it means</span><br>${esc(x.m)}</p>`:''}${x.w?`<p>When you'd say it: ${esc(x.w)}</p>`:''}<div class="tags">${(x.t||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="row"><button class="btn hear" data-hear="${esc(x.id)}" data-tts>Hear it</button><button class="btn quiet" data-talk="${esc(x.id)}">Talk about it</button><button class="btn quiet" data-copy="${esc(x.id)}">Copy</button><button class="btn quiet" data-edit="${esc(x.id)}">Change</button><button class="btn quiet" data-mload="${esc(x.id)}">Make this today's line</button><button class="btn quiet" data-moff="${esc(x.id)}">${bDel===x.id?'Remove for good?':'Remove'}</button></div></div>`).join('')||'<p class="small">Nothing here yet. Your first one goes in above.</p>';
   ttsShow()}
 $('#mkind').addEventListener('click',e=>{const b=e.target.closest('[data-mk]');if(!b)return;mKind=b.dataset.mk;renderMine()});
 $('#mlist').addEventListener('click',e=>{const ed=e.target.closest('[data-edit]'),ld=e.target.closest('[data-mload]'),of=e.target.closest('[data-moff]');
@@ -1042,7 +1080,7 @@ function renderBank(){const L=LIB(),cnt=f=>L.filter(f).length;
   $('#btags').innerHTML=[['','Any feeling']].concat(tags.map(t=>[t,t])).map(([k,l])=>`<button data-t="${esc(k)}" class="${k===bTag?'cur':''}">${esc(l)}</button>`).join('');
   const q=bQ.trim().toLowerCase(),xs=L.filter(x=>inShelf(x)&&(!bTag||x.t.includes(bTag))&&(!q||(x.p+' '+x.by+' '+x.t.join(' ')+' '+x.w+' '+(x.m||'')+' '+kindName(x.k)).toLowerCase().includes(q)));
   $('#bcount').textContent=xs.length+' of '+L.length+' lines';
-  $('#blist').innerHTML=xs.map(x=>`<div class="it"><b class="${x.s==='deep'?'deep':''}">${esc(x.p)}</b><p class="n">${esc([byOf(x),shelfName(x)].filter(Boolean).join(' · '))}</p>${x.w?`<p>When you'd say it: ${esc(x.w)}</p>`:''}<div class="tags">${x.t.map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="row"><button class="btn hear" data-hear="${esc(x.id)}" data-tts>Hear it</button><button class="btn quiet" data-talk="${esc(x.id)}">Talk about it</button>${x.mine?`<button class="btn quiet" data-edit="${esc(x.id)}">Change</button>`:''}<button class="btn quiet" data-load="${esc(x.id)}">Make this today's line</button><button class="btn quiet" data-off="${esc(x.id)}">${bDel===x.id?(x.mine?'Remove for good?':'Hide it?'):(x.mine?'Remove':'Not for me')}</button></div></div>`).join('')||'<p class="small">Nothing matches that yet.</p>';
+  $('#blist').innerHTML=xs.map(x=>`<div class="it"><b class="${x.s==='deep'?'deep':''}">${esc(x.p)}</b><p class="n">${esc([byOf(x),shelfName(x)].filter(Boolean).join(' · '))}</p>${x.w?`<p>When you'd say it: ${esc(x.w)}</p>`:''}<div class="tags">${x.t.map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="row"><button class="btn hear" data-hear="${esc(x.id)}" data-tts>Hear it</button><button class="btn quiet" data-talk="${esc(x.id)}">Talk about it</button><button class="btn quiet" data-copy="${esc(x.id)}">Copy</button>${x.mine?`<button class="btn quiet" data-edit="${esc(x.id)}">Change</button>`:''}<button class="btn quiet" data-load="${esc(x.id)}">Make this today's line</button><button class="btn quiet" data-off="${esc(x.id)}">${bDel===x.id?(x.mine?'Remove for good?':'Hide it?'):(x.mine?'Remove':'Not for me')}</button></div></div>`).join('')||'<p class="small">Nothing matches that yet.</p>';
   const hid=SEED.filter(x=>S.lib[x.id]&&S.lib[x.id].off).length;
   $('#bhid').innerHTML=hid?`${hid} line${hid===1?'':'s'} hidden. <button class="btn quiet" id="unhide">Bring them back</button>`:'';ttsShow()}
 $('#bshelf').addEventListener('click',e=>{const b=e.target.closest('[data-sh]');if(!b)return;bShelf=b.dataset.sh;bTag='';renderBank()});
@@ -1073,7 +1111,7 @@ function renderBook(){const L=LIB().map(x=>Object.assign({b:bookOf(x)},x)),cnt=k
   $('#khead').innerHTML=m?`<h3>${esc(m[1])}</h3><p class="mute">${esc(m[2])}</p>`:kMom==='mine'?'<h3>Your own lines</h3>':'';
   const xs=L.filter(x=>(!kMom||(kMom==='mine'?x.mine:x.b.m.includes(kMom)))&&(!q||(x.p+' '+x.by+' '+x.b.mean+' '+x.w+' '+x.b.m.map(momName).join(' ')).toLowerCase().includes(q)));
   $('#kcount').textContent=xs.length+(xs.length===1?' line':' lines');
-  $('#klist').innerHTML=xs.map(x=>`<div class="it"><b class="${x.s==='deep'?'deep':''}">${esc(x.p)}</b><p class="n">${esc([byOf(x),shelfName(x)].filter(Boolean).join(' · '))}</p>${x.b.mean?`<p><span class="small">What it means</span><br>${esc(x.b.mean)}</p>`:''}${x.w?`<p><span class="small">Say it</span><br>${esc(x.w.charAt(0).toUpperCase()+x.w.slice(1))}</p>`:''}<div class="tags">${x.b.m.map(k=>`<span>${esc(momName(k))}</span>`).join('')}</div><div class="row"><button class="btn hear" data-hear="${esc(x.id)}" data-tts>Hear it</button><button class="btn quiet" data-talk="${esc(x.id)}">Talk about it</button><button class="btn quiet" data-kload="${esc(x.id)}">Make this today's line</button></div></div>`).join('')||'<p class="mute">Nothing here yet.</p>';ttsShow()}
+  $('#klist').innerHTML=xs.map(x=>`<div class="it"><b class="${x.s==='deep'?'deep':''}">${esc(x.p)}</b><p class="n">${esc([byOf(x),shelfName(x)].filter(Boolean).join(' · '))}</p>${x.b.mean?`<p><span class="small">What it means</span><br>${esc(x.b.mean)}</p>`:''}${x.w?`<p><span class="small">Say it</span><br>${esc(x.w.charAt(0).toUpperCase()+x.w.slice(1))}</p>`:''}<div class="tags">${x.b.m.map(k=>`<span>${esc(momName(k))}</span>`).join('')}</div><div class="row"><button class="btn hear" data-hear="${esc(x.id)}" data-tts>Hear it</button><button class="btn quiet" data-talk="${esc(x.id)}">Talk about it</button><button class="btn quiet" data-copy="${esc(x.id)}">Copy</button><button class="btn quiet" data-kload="${esc(x.id)}">Make this today's line</button></div></div>`).join('')||'<p class="mute">Nothing here yet.</p>';ttsShow()}
 $('#kmom').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;kMom=b.dataset.k;renderBook();window.scrollTo(0,0)});
 $('#kq').addEventListener('input',()=>{kQ=$('#kq').value;renderBook()});
 $('#klist').addEventListener('click',e=>{const c=e.target.closest('[data-k]');if(c){kMom=c.dataset.k;renderBook();window.scrollTo(0,0);return}
@@ -1176,10 +1214,10 @@ async function mtDraw(){
   const list=Object.values(MT.chats).sort((a,b)=>b.upd-a.upd);
   $('#mtpick').innerHTML=list.length?list.map(c=>`<option value="${esc(c.id)}"${c.id===MT.cur?' selected':''}>${esc((c.title||'New conversation').slice(0,40))} · ${new Date(c.upd).toLocaleDateString(undefined,{month:'short',day:'numeric'})}</option>`).join(''):'<option value="">No conversations yet</option>';
   const c=mtChat(),log=$('#mtlog');
-  if(!c||!c.msgs.length){log.innerHTML='<div class="msg her hello">Bring me a line, a comparison you\'re chasing, or whatever\'s under your skin today.</div>'}
+  if(!c||!c.msgs.length){log.innerHTML='<div class="msg her hello"><img src="art/cat.svg?v=1" alt="" width="44" height="44"><span>Bring me a line, a comparison you\'re chasing, or whatever\'s under your skin today.</span></div>'}
   else{const parts=[];for(let i=0;i<c.msgs.length;i++){const m=c.msgs[i];
       parts.push(m.r==='me'?`<div class="msg me">${m.pics&&m.pics.length?`<div class="pics">${await mtPicsHtml(m.pics)}</div>`:''}${m.t?mtFmt(m.t):''}</div>`
-        :`<div class="msg her">${mtFmt(m.t)}<div class="hm"><button data-mthear="${i}" data-tts>Hear it</button><button data-mtkeep="${i}">Keep a line from this</button></div></div>`)}
+        :`<div class="msg her">${mtFmt(m.t)}<div class="hm"><button data-mthear="${i}" data-tts>Hear it</button><button data-mtcopy="${i}">Copy</button><button data-mtkeep="${i}">Keep a line from this</button></div></div>`)}
     log.innerHTML=parts.join('')}
   if(mtBusy)log.insertAdjacentHTML('beforeend','<div class="msg her" id="mtthink"><span class="dots"><i></i><i></i><i></i></span></div>');
   $('#mtsend').disabled=!!mtBusy;$('#mtstop').hidden=!mtBusy;$('#mtdel').hidden=!c||!c.msgs.length;$('#mtdel').textContent=mtDelArm?'Tap again to delete it':'Delete this conversation';
@@ -1295,6 +1333,42 @@ function addMic(sel){const el=$(sel);if(!el||el.parentNode.classList.contains('m
 ['#wnote','#tx','#rep','#addm','#addw','#addby','#addtx','#bq','#kq'].forEach(addMic);
 if(!SR)document.querySelectorAll('.mic,#mtmic').forEach(b=>b.hidden=true);
 window.mtOn=true;if(sub==='talk')mtDraw();
+
+/* ---------- catch a line, on the home page ---------- */
+let ckK='gestalt';
+function ckKinds(){$('#ck').innerHTML=GKINDS.map(([k,l])=>`<button data-ck="${k}" class="${k===ckK?'cur':''}">${l}</button>`).join('')}
+$('#ck').addEventListener('click',e=>{const b=e.target.closest('[data-ck]');if(!b)return;ckK=b.dataset.ck;ckKinds()});
+function copyText(t,btn){const done=()=>{if(!btn)return;const o=btn.dataset.lbl||btn.textContent;btn.dataset.lbl=o;btn.textContent='Copied';setTimeout(()=>{btn.textContent=o},1400)};
+  const old=()=>{try{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length);const ok=document.execCommand('copy');ta.remove();if(ok)done();else if(btn)btn.textContent='Hold the words to copy'}catch(e){if(btn)btn.textContent='Hold the words to copy'}};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(done,old);else old()}
+function ckDraw(){const M=MINE().sort((a,b)=>b.at-a.at).slice(0,3),td=phraseOf();
+  $('#crecent').innerHTML=M.length?'<p class="small" style="margin:14px 0 4px">Just caught</p>'+M.map(x=>`<div class="cline"><span>${esc(x.p)}</span><button class="btn quiet" data-ccopy="${esc(x.id)}">Copy</button></div>`).join(''):'';
+  $('#tsay').innerHTML=td?`<span class="q">${esc(td.p)}</span><span class="by">${esc(byOf(td)||'')}</span>`:'<span class="q">Bring me something worth saying.</span>';
+  const h=new Date().getHours();$('#hi').textContent=h<5?'Up late.':h<12?'Good morning.':h<17?'Good afternoon.':'Good evening.'}
+$('#ckeep').onclick=()=>{const st=t=>{$('#cstat').textContent=t},raw=$('#cin').value;
+  const parts=raw.split(/\n+/).map(x=>x.trim().replace(/^[-•*\d.)\s]+(?=\S)/,'').replace(/^["“”]+|["“”]+$/g,'').replace(/\s+/g,' ')).filter(Boolean);
+  const many=parts.length>1&&parts.every(x=>toks(x).length>=2),lines=many?parts:[raw.trim().replace(/\s+/g,' ').replace(/^["“”]+|["“”]+$/g,'')].filter(Boolean);
+  if(!lines.length||toks(lines[0]).length<2)return st('A line needs at least two words.');
+  let n=0,dup=0;const m=$('#cm').value.trim();
+  for(const p of lines){if(LIB().some(x=>normL(x.p)===normL(p))){dup++;continue}
+    saveLib({id:'m'+newId(),mine:true,at:Date.now()+n,p,by:'',k:ckK,s:ckK==='quote'?'deep':'living',t:[],w:'',m:lines.length===1?m:''});n++}
+  if(n){$('#cin').value='';$('#cm').value=''}
+  st(n?(n===1?'Kept. It\'s in Gestalts under Yours.':'Kept '+n+' lines. They\'re in Gestalts under Yours.')+(dup?' '+dup+' was already there.':''):'That one is already in Gestalts.');
+  render()};
+$('#cpaste').onclick=async()=>{const st=t=>{$('#cstat').textContent=t},box=$('#cin');
+  try{if(!navigator.clipboard||!navigator.clipboard.readText)throw 0;const t=await navigator.clipboard.readText();if(!t){st('Nothing copied yet.');return}
+    box.value=(box.value.trim()?box.value.replace(/\s+$/,'')+'\n':'')+t.trim();st('Pasted. Tap Keep it when it looks right.')}
+  catch(e){box.focus();st('Long-press inside the box and choose Paste.')}};
+$('#cmic').dataset.lbl='Say it';
+$('#cmic').onclick=()=>dictate($('#cin'),$('#cmic'),t=>{$('#cstat').textContent=t});
+$('#chear').onclick=()=>{const t=$('#cin').value.trim();if(t)speak(t,$('#chear'));else $('#cstat').textContent='Type or say a line first.'};
+$('#tsayb').onclick=()=>{location.hash='phrase-today'};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ccopy],[data-copy],[data-mtcopy],#phcopy');if(!b)return;
+  if(b.id==='phcopy'){const it=phraseOf();if(it)copyText(it.p,b);return}
+  if(b.dataset.mtcopy!=null){const c=mtChat(),m=c&&c.msgs[+b.dataset.mtcopy];if(m)copyText(m.t,b);return}
+  const it=LIB().find(x=>x.id===(b.dataset.ccopy||b.dataset.copy));if(it)copyText(it.p,b)});
+ckKinds();if(!SR)$('#cmic').hidden=true;if(!TTS)$('#chear').hidden=true;
+window.ckOn=true;ckDraw();
 
 /* ---------- install hint ---------- */
 const standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
