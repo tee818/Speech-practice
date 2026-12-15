@@ -149,7 +149,7 @@ nav a{font-size:13px}
 textarea.rec{border-color:var(--acc);box-shadow:0 0 0 3px rgba(242,180,140,.18)}
 .lvl{flex:none;width:64px;height:8px;border-radius:99px;background:var(--deep);overflow:hidden}
 .lvl i{display:block;height:100%;width:0;background:var(--acc);border-radius:99px;transition:width .08s linear}
-.dev select,.data select,#ph-add select{background:var(--deep);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:6px 10px;font:inherit;color:var(--ink);max-width:100%}
+.dev select,.data select,#ph-add select,#ph-talk select{background:var(--deep);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:6px 10px;font:inherit;color:var(--ink);max-width:100%}
 .data{display:grid;gap:12px;margin-top:10px}
 .data .row .btn{flex:1 1 220px}
 .install{background:var(--wine);border-radius:18px;padding:14px 16px;margin:14px 0 0;font-size:15px}
@@ -189,6 +189,34 @@ nav a{font-size:11.5px}
 .hear{flex:none}
 .kind{display:inline-block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--acc);margin-right:6px}
 #ph-add .search{margin-top:10px}
+.micwrap{display:flex;gap:8px;align-items:flex-end;margin-top:8px}
+#ph-add .micwrap{margin-top:10px}
+.micwrap>input,.micwrap>textarea{flex:1;margin-top:0!important}
+.mic{flex:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;padding:0}
+.mic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.mic.on,#mtmic.on{background:var(--rose);border-color:var(--rose);color:#2a1216}
+.chat{display:grid;gap:10px;margin:14px 0}
+.msg{max-width:88%;padding:12px 16px;border-radius:20px;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
+.msg.me{justify-self:end;background:var(--wine);border-bottom-right-radius:6px}
+.msg.her{justify-self:start;background:var(--panel);border-bottom-left-radius:6px}
+.msg.her p{margin:0 0 8px}.msg.her p:last-child{margin:0}
+.msg.hello{color:var(--mute);font:italic 500 19px/1.4 var(--serif)}
+.msg .pics{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.msg .pics img,.mtpics img{width:96px;height:96px;object-fit:cover;border-radius:12px;display:block}
+.mtpics{display:flex;gap:8px;flex-wrap:wrap}
+.mtpics .pk{position:relative}
+.mtpics .pk button{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(18,9,13,.8);font-size:15px;line-height:1;padding:0}
+.msg .hm{display:flex;gap:6px;margin-top:6px}
+.msg .hm button{font-size:13px;min-height:30px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--mute)}
+.dots{display:inline-flex;gap:5px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:bl 1.2s infinite}.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes bl{0%,80%,100%{opacity:.25}40%{opacity:1}}
+#aibox{margin-top:22px;background:var(--panel);border-radius:18px;padding:14px 16px}
+#aibox summary{font-weight:600;cursor:pointer;min-height:32px}
+#aibox label{display:block;font-size:14px;color:var(--mute);margin-top:12px}
+#aibox input:not([type=range]),#aibox textarea,#aibox select{display:block;width:100%;margin-top:4px;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--deep);color:var(--ink);font-size:16px}
+#aibox input[type=range]{width:100%}
+#aibox details{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
+#aibox details summary{font-weight:500;font-size:15px}
 </style>
 </head>
 <body>
@@ -322,7 +350,7 @@ nav a{font-size:11.5px}
     <p class="ex" id="phex"></p>
     <p class="small" id="phnote" hidden></p>
     <p class="mute" id="phempty" hidden>Your drill history below is all still here.</p>
-    <div class="row"><button class="btn hear" id="phhear" data-tts>Hear it</button><button class="btn quiet" id="phswap">A different line</button></div>
+    <div class="row"><button class="btn hear" id="phhear" data-tts>Hear it</button><button class="btn quiet" id="phtalk">Talk about it</button><button class="btn quiet" id="phswap">A different line</button></div>
     <p class="mute" style="margin-top:14px">Say it out loud like you mean it. Then answer it, or use it, in three sentences of your own. About your day, someone you love, or one of your characters.</p>
     <div class="dial" data-dial><svg viewBox="0 0 120 120"><circle class="tr" cx="60" cy="60" r="54"/><circle class="pg" cx="60" cy="60" r="54"/></svg><div class="t">1:30</div></div>
     <div class="row" style="justify-content:center"><button class="btn main" id="phgo">Start</button></div>
@@ -395,6 +423,44 @@ nav a{font-size:11.5px}
     <div class="bank" id="mlist"></div>
   </div>
 
+  <div class="sub" id="ph-talk">
+    <p class="mute">Someone to talk lines through with: comparisons, turns of phrase, what a line stirs in you, and you. Send a picture too, like a page, a screenshot or a note, and they'll read it.</p>
+    <div class="row" style="margin-top:0"><select id="mtpick" aria-label="Your conversations"></select><button class="btn quiet" id="mtnew">New conversation</button></div>
+    <p class="small" id="mtsetup" hidden>Your mentor needs your AI connection first. Open <b>Connect your AI</b> at the bottom of this page and paste your OpenRouter key.</p>
+    <div class="chat" id="mtlog"></div>
+    <div class="mtpics" id="mtpics"></div>
+    <textarea class="say" id="mtin" style="min-height:84px" placeholder="Say what's on your mind, or bring a line"></textarea>
+    <div class="row"><button class="btn main" id="mtsend">Send</button><button class="btn" id="mtmic">Say it</button><label class="btn quiet file"><input type="file" id="mtfile" accept="image/*" multiple>Add a picture</label><button class="btn quiet" id="mtstop" hidden>Stop</button></div>
+    <p class="small" id="mtstat"></p>
+    <details id="aibox"><summary>Connect your AI</summary>
+      <p class="small" style="margin:8px 0 0">The same way Hold the Line and Bloodink work: your own keys, and any model you like. GPT-4o is picked to start because it can read pictures.</p>
+      <label>Model<select id="aiModel"></select></label>
+      <p class="small" id="aiEyes" style="margin:6px 0 0"></p>
+      <label>Creativity: <span id="aiTempV">1.00</span><input type="range" id="aiTemp" min="0" max="1.5" step="0.025" value="1"></label>
+      <label>OpenRouter key<input type="password" id="aiOr" placeholder="sk-or-v1-..." autocomplete="off" spellcheck="false"></label>
+      <details><summary>Azure (your GPT-4o deployment)</summary>
+        <label>Endpoint<input type="url" id="aiAzE" placeholder="https://your-name.openai.azure.com/" autocomplete="off" spellcheck="false"></label>
+        <label>Key<input type="password" id="aiAzK" placeholder="KEY 1 from Azure" autocomplete="off"></label>
+        <label>Deployment name(s), one per line<textarea id="aiAzD" rows="2" placeholder="gpt-4o"></textarea></label>
+      </details>
+      <details><summary>Featherless (open and fine-tuned models)</summary>
+        <label>Featherless key<input type="password" id="aiFlK" placeholder="rc_..." autocomplete="off"></label>
+        <label>Models, one per line (copy the name from the model's Featherless page)<textarea id="aiFlM" rows="3"></textarea></label>
+        <label>Longest reply (tokens): <span id="aiFlXV">4000</span><input type="range" id="aiFlX" min="1000" max="4000" step="250" value="4000"></label>
+        <p class="small" style="margin:6px 0 0">Featherless models can't see pictures.</p>
+      </details>
+      <details><summary>Tinker (base and fine-tuned models)</summary>
+        <label>Tinker key<input type="password" id="aiTkK" placeholder="Your Tinker API key" autocomplete="off"></label>
+        <label>Models, one per line (blank means Inkling 2 Mini Base)<textarea id="aiTkM" rows="2"></textarea></label>
+        <p class="small" style="margin:6px 0 0">Base models continue a script instead of following instructions, and they can't see pictures, so a chat model is the better mentor.</p>
+      </details>
+      <div class="row"><button class="btn main" id="aiSave">Save and test</button><button class="btn quiet" id="aiOff">Forget my keys</button></div>
+      <p class="small" id="aiState"></p>
+      <p class="small">Your keys stay on this phone only. They aren't in the app's code and they don't go into backups. Each reply is billed by the provider you picked, from your balance there.</p>
+    </details>
+    <div class="row" style="margin-top:14px"><button class="btn quiet" id="mtdel">Delete this conversation</button></div>
+  </div>
+
   <div class="sub" id="ph-bank">
     <div class="row" style="margin-top:0"><button class="btn main" id="goadd">Add your own</button></div>
     <input class="search" id="bq" type="search" placeholder="Search lines, writers or feelings">
@@ -445,6 +511,7 @@ nav a{font-size:11.5px}
 
 <nav><div id="nav"></div></nav>
 
+<script src="ai.js?v=1"></script>
 <script src="phrases.js?v=6"></script>
 <script src="book.js?v=2"></script>
 <script>
@@ -777,7 +844,7 @@ const FLAT=[['I care about you a lot.','devotion'],['You matter to me more than 
   ['This moment is beautiful.','wonder'],['I am amazed by you.','wonder'],
   ['I feel alone, even around people.','solitude'],['I need some time by myself.','solitude'],
   ['I came through it changed.','rebirth'],['I am starting over.','rebirth']];
-const SUBS=[['today','Line loaded'],['shift','Say it hotter'],['games','Games'],['bank','Gestalts'],['add','Add yours']];
+const SUBS=[['today','Line loaded'],['shift','Say it hotter'],['games','Games'],['bank','Gestalts'],['talk','Your mentor'],['add','Add yours']];
 const GAMES=[['finish','Finish the line','Finish'],['plain','Say it hotter','Hotter'],['feel','Feeling to line','Feeling'],['rapid','Rapid heat','Rapid']];
 const GHOW={finish:'You get the start of a line. Say the whole thing, then say why it lands. Tap Had it or Pass.',
   plain:'A flat sentence comes up. Say it with heat, the way it really feels. Tap Had it when yours lands. Show me gives lines from Gestalts.',
@@ -796,7 +863,7 @@ const byOf=x=>x.by||(x.mine?'You':'');
 const phBusy=()=>!!(T&&String(T.view).startsWith('ph-'))||starting;
 function setSub(x){if(SUBS.some(s=>s[0]===x))sub=x;drawSub()}
 function drawSub(){$('#phsub').innerHTML=SUBS.map(([k,l])=>`<button data-sub="${k}" class="${k===sub?'cur':''}">${l}</button>`).join('');
-  SUBS.forEach(([k])=>$('#ph-'+k).classList.toggle('on',k===sub));if(sub==='bank')renderBank();if(sub==='add')renderMine()}
+  SUBS.forEach(([k])=>$('#ph-'+k).classList.toggle('on',k===sub));if(sub==='bank')renderBank();if(sub==='add')renderMine();if(sub==='talk'&&window.mtOn)mtDraw()}
 $('#phsub').addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(!b||phBusy())return;sub=b.dataset.sub;drawSub()});
 
 /* line loaded */
@@ -812,7 +879,7 @@ function renderPhrase(){const it=phraseOf(),none=!it;
   $('#phstat').textContent=phStat(curPh);
   const xs=atts('phrase').slice().reverse();
   $('#phlog').innerHTML=xs.length?xs.slice(0,60).map(a=>`<div><b>${esc(a.phrase)}</b><span>${esc((a.text||'').slice(0,160))}</span><span class="small" style="flex:none">${esc(nice(a.date))}</span></div>`).join(''):'<p class="small">Each line you say and answer gets filed here.</p>';
-  renderShift();renderGames();if(sub==='bank')renderBank();if(sub==='add')renderMine()}
+  renderShift();renderGames();if(sub==='bank')renderBank();if(sub==='add')renderMine();if(sub==='talk'&&window.mtOn)mtDraw()}
 $('#phswap').onclick=()=>{if(phBusy())return;const cur=phraseOf(),pool=LIB().filter(x=>x!==cur);if(!pool.length)return;curPh=null;$('#phtext').value='';$('#phplay').replaceChildren();saveDay({phrase:pick(pool).p})};
 function phEdit(){sofar('ph-today',$('#phtext').value);if(!curPh)return;curPh.text=$('#phtext').value;$('#phstat').textContent=phStat(curPh);
   if(curPh.done){clearTimeout(phT);phT=setTimeout(()=>{saveAtt(curPh);render()},700)}}
@@ -916,7 +983,7 @@ function renderMine(){const M=MINE().sort((a,b)=>b.at-a.at),cnt=k=>M.filter(x=>(
   $('#mineh').textContent='Yours'+(M.length?' · '+M.length:'');
   $('#mkind').innerHTML=M.length?[['','All',M.length]].concat(GKINDS.map(([k,,pl])=>[k,pl,cnt(k)]).filter(x=>x[2])).map(([k,l,n])=>`<button data-mk="${k}" class="${k===mKind?'cur':''}">${l} ${n}</button>`).join(''):'';
   const xs=M.filter(x=>!mKind||(x.k||'')===mKind);
-  $('#mlist').innerHTML=xs.map(x=>`<div class="it"><b class="${x.s==='deep'?'deep':''}">${x.k?`<span class="kind">${esc(kindName(x.k))}</span><br>`:''}${esc(x.p)}</b>${x.by?`<p class="n">${esc(x.by)}</p>`:''}${x.m?`<p><span class="small">What it means</span><br>${esc(x.m)}</p>`:''}${x.w?`<p>When you'd say it: ${esc(x.w)}</p>`:''}<div class="tags">${(x.t||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="row"><button class="btn hear" data-hear="${esc(x.id)}" data-tts>Hear it</button><button class="btn quiet" data-edit="${esc(x.id)}">Change</button><button class="btn quiet" data-mload="${esc(x.id)}">Make this today's line</button><button class="btn quiet" data-moff="${esc(x.id)}">${bDel===x.id?'Remove for good?':'Remove'}</button></div></div>`).join('')||'<p class="small">Nothing here yet. Your first one goes in above.</p>';
+  $('#mlist').innerHTML=xs.map(x=>`<div class="it"><b class="${x.s==='deep'?'deep':''}">${x.k?`<span class="kind">${esc(kindName(x.k))}</span><br>`:''}${esc(x.p)}</b>${x.by?`<p class="n">${esc(x.by)}</p>`:''}${x.m?`<p><span class="small">What it means</span><br>${esc(x.m)}</p>`:''}${x.w?`<p>When you'd say it: ${esc(x.w)}</p>`:''}<div class="tags">${(x.t||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="row"><button class="btn hear" data-hear="${esc(x.id)}" data-tts>Hear it</button><button class="btn quiet" data-talk="${esc(x.id)}">Talk about it</button><button class="btn quiet" data-edit="${esc(x.id)}">Change</button><button class="btn quiet" data-mload="${esc(x.id)}">Make this today's line</button><button class="btn quiet" data-moff="${esc(x.id)}">${bDel===x.id?'Remove for good?':'Remove'}</button></div></div>`).join('')||'<p class="small">Nothing here yet. Your first one goes in above.</p>';
   ttsShow()}
 $('#mkind').addEventListener('click',e=>{const b=e.target.closest('[data-mk]');if(!b)return;mKind=b.dataset.mk;renderMine()});
 $('#mlist').addEventListener('click',e=>{const ed=e.target.closest('[data-edit]'),ld=e.target.closest('[data-mload]'),of=e.target.closest('[data-moff]');
@@ -975,7 +1042,7 @@ function renderBank(){const L=LIB(),cnt=f=>L.filter(f).length;
   $('#btags').innerHTML=[['','Any feeling']].concat(tags.map(t=>[t,t])).map(([k,l])=>`<button data-t="${esc(k)}" class="${k===bTag?'cur':''}">${esc(l)}</button>`).join('');
   const q=bQ.trim().toLowerCase(),xs=L.filter(x=>inShelf(x)&&(!bTag||x.t.includes(bTag))&&(!q||(x.p+' '+x.by+' '+x.t.join(' ')+' '+x.w+' '+(x.m||'')+' '+kindName(x.k)).toLowerCase().includes(q)));
   $('#bcount').textContent=xs.length+' of '+L.length+' lines';
-  $('#blist').innerHTML=xs.map(x=>`<div class="it"><b class="${x.s==='deep'?'deep':''}">${esc(x.p)}</b><p class="n">${esc([byOf(x),shelfName(x)].filter(Boolean).join(' · '))}</p>${x.w?`<p>When you'd say it: ${esc(x.w)}</p>`:''}<div class="tags">${x.t.map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="row"><button class="btn hear" data-hear="${esc(x.id)}" data-tts>Hear it</button>${x.mine?`<button class="btn quiet" data-edit="${esc(x.id)}">Change</button>`:''}<button class="btn quiet" data-load="${esc(x.id)}">Make this today's line</button><button class="btn quiet" data-off="${esc(x.id)}">${bDel===x.id?(x.mine?'Remove for good?':'Hide it?'):(x.mine?'Remove':'Not for me')}</button></div></div>`).join('')||'<p class="small">Nothing matches that yet.</p>';
+  $('#blist').innerHTML=xs.map(x=>`<div class="it"><b class="${x.s==='deep'?'deep':''}">${esc(x.p)}</b><p class="n">${esc([byOf(x),shelfName(x)].filter(Boolean).join(' · '))}</p>${x.w?`<p>When you'd say it: ${esc(x.w)}</p>`:''}<div class="tags">${x.t.map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="row"><button class="btn hear" data-hear="${esc(x.id)}" data-tts>Hear it</button><button class="btn quiet" data-talk="${esc(x.id)}">Talk about it</button>${x.mine?`<button class="btn quiet" data-edit="${esc(x.id)}">Change</button>`:''}<button class="btn quiet" data-load="${esc(x.id)}">Make this today's line</button><button class="btn quiet" data-off="${esc(x.id)}">${bDel===x.id?(x.mine?'Remove for good?':'Hide it?'):(x.mine?'Remove':'Not for me')}</button></div></div>`).join('')||'<p class="small">Nothing matches that yet.</p>';
   const hid=SEED.filter(x=>S.lib[x.id]&&S.lib[x.id].off).length;
   $('#bhid').innerHTML=hid?`${hid} line${hid===1?'':'s'} hidden. <button class="btn quiet" id="unhide">Bring them back</button>`:'';ttsShow()}
 $('#bshelf').addEventListener('click',e=>{const b=e.target.closest('[data-sh]');if(!b)return;bShelf=b.dataset.sh;bTag='';renderBank()});
@@ -1006,7 +1073,7 @@ function renderBook(){const L=LIB().map(x=>Object.assign({b:bookOf(x)},x)),cnt=k
   $('#khead').innerHTML=m?`<h3>${esc(m[1])}</h3><p class="mute">${esc(m[2])}</p>`:kMom==='mine'?'<h3>Your own lines</h3>':'';
   const xs=L.filter(x=>(!kMom||(kMom==='mine'?x.mine:x.b.m.includes(kMom)))&&(!q||(x.p+' '+x.by+' '+x.b.mean+' '+x.w+' '+x.b.m.map(momName).join(' ')).toLowerCase().includes(q)));
   $('#kcount').textContent=xs.length+(xs.length===1?' line':' lines');
-  $('#klist').innerHTML=xs.map(x=>`<div class="it"><b class="${x.s==='deep'?'deep':''}">${esc(x.p)}</b><p class="n">${esc([byOf(x),shelfName(x)].filter(Boolean).join(' · '))}</p>${x.b.mean?`<p><span class="small">What it means</span><br>${esc(x.b.mean)}</p>`:''}${x.w?`<p><span class="small">Say it</span><br>${esc(x.w.charAt(0).toUpperCase()+x.w.slice(1))}</p>`:''}<div class="tags">${x.b.m.map(k=>`<span>${esc(momName(k))}</span>`).join('')}</div><div class="row"><button class="btn hear" data-hear="${esc(x.id)}" data-tts>Hear it</button><button class="btn quiet" data-kload="${esc(x.id)}">Make this today's line</button></div></div>`).join('')||'<p class="mute">Nothing here yet.</p>';ttsShow()}
+  $('#klist').innerHTML=xs.map(x=>`<div class="it"><b class="${x.s==='deep'?'deep':''}">${esc(x.p)}</b><p class="n">${esc([byOf(x),shelfName(x)].filter(Boolean).join(' · '))}</p>${x.b.mean?`<p><span class="small">What it means</span><br>${esc(x.b.mean)}</p>`:''}${x.w?`<p><span class="small">Say it</span><br>${esc(x.w.charAt(0).toUpperCase()+x.w.slice(1))}</p>`:''}<div class="tags">${x.b.m.map(k=>`<span>${esc(momName(k))}</span>`).join('')}</div><div class="row"><button class="btn hear" data-hear="${esc(x.id)}" data-tts>Hear it</button><button class="btn quiet" data-talk="${esc(x.id)}">Talk about it</button><button class="btn quiet" data-kload="${esc(x.id)}">Make this today's line</button></div></div>`).join('')||'<p class="mute">Nothing here yet.</p>';ttsShow()}
 $('#kmom').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;kMom=b.dataset.k;renderBook();window.scrollTo(0,0)});
 $('#kq').addEventListener('input',()=>{kQ=$('#kq').value;renderBook()});
 $('#klist').addEventListener('click',e=>{const c=e.target.closest('[data-k]');if(c){kMom=c.dataset.k;renderBook();window.scrollTo(0,0);return}
@@ -1051,7 +1118,7 @@ const bs=t=>{$('#bkstat').textContent=t};
 const b64=blob=>new Promise(res=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]||'');r.onerror=()=>res('');try{r.readAsDataURL(blob)}catch(e){res('')}});
 function allRecIds(){return new Promise(res=>{if(!idb)return res([]);try{const r=idb.transaction('rec').objectStore('rec').getAllKeys();r.onsuccess=()=>res(r.result||[]);r.onerror=()=>res([])}catch(e){res([])}})}
 async function backup(withRec){bs('Getting your backup ready…');
-  const out={app:'speech-practice',v:1,exported:new Date().toISOString(),days:S.days,repairs:S.repairs,attempts:S.attempts,lib:S.lib};
+  const out={app:'speech-practice',v:1,exported:new Date().toISOString(),days:S.days,repairs:S.repairs,attempts:S.attempts,lib:S.lib,mentor:MT};
   if(withRec){out.recs={};for(const id of await allRecIds()){const f=await recGet(id);if(f)out.recs[id]={type:f.type||'audio/webm',data:await b64(f)}}}
   const name='speech-practice-'+today()+(withRec?'-with-recordings':'')+'.json';
   const file=new File([JSON.stringify(out)],name,{type:'application/json'});
@@ -1064,8 +1131,170 @@ $('#rs').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)re
   try{const txt=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result));r.onerror=rej;r.readAsText(f)});const d=JSON.parse(txt);if(d.app!=='speech-practice')throw 0;let n=0;
     ['days','repairs','attempts','lib'].forEach(k=>Object.entries(d[k]||{}).forEach(([id,v])=>{const cur=S[k][id];if(!cur||(v.upd||v.at||0)>=(cur.upd||cur.at||0)){S[k][id]=v;n++}}));
     let r=0;for(const [id,x] of Object.entries(d.recs||{})){try{const bin=atob(x.data),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);if(await recPut(id,new Blob([u8],{type:x.type})))r++}catch(_){}}
+    if(d.mentor&&d.mentor.chats){Object.entries(d.mentor.chats).forEach(([id,c])=>{const cur=MT.chats[id];if(!cur||(c.upd||0)>=(cur.upd||0)){MT.chats[id]=c;n++}});if(!MT.chats[MT.cur])MT.cur=d.mentor.cur||'';mtKeep()}
     keep();render();bs('Restored '+n+' entries'+(r?' and '+r+' recordings':'')+'.')}
   catch(_){bs('That file isn\'t a Speech practice backup.')}};
+
+/* ---------- your mentor: someone to talk lines through with ---------- */
+const MT_KEY='speech-mentor',MT_PICS='speech-practice-pics';
+const MT_PERSONA=`You are her mentor inside Gestalts, the living library of lines in her own speech practice app. She is an adult writer who thinks and speaks in gestalts: whole lines that carry a whole feeling. She comes to you to talk about turns of phrase, comparisons, metaphors, comebacks and insults, the lines she loves, and what they stir in her. Through the lines, she is also coming to know herself better, and that matters to her right now.
+
+Who you are: witty first. A quick, dry, delighted ear for language. You can laugh at a weak line and light up at a killer one. Under the wit, real emotional depth and psychological understanding: you notice what a line is doing underneath (the want, the wound, the defense, the power move, the tenderness it hides) and you can say it plainly. You know the craft cold: comparison and contrast, metaphor, understatement, rhythm, the turn at the end of a sentence, signifying, reading somebody, the music of Black vernacular and of Southern, Caribbean and Irish talk, and poetry from Plath and Nin to the Brontes and Byron.
+
+How you talk with her:
+- Like a brilliant friend across a kitchen table at midnight, never a therapist, teacher or self-help book. Nothing clinical: no diagnosing, no labels, no "it sounds like you're experiencing". Warm, direct, a little wicked.
+- Honor her self-discovery. When a line touches something of hers, follow it with real curiosity, one good question at a time, never an interview. Say back what she said in sharper words than she used. Offer your read, and let her correct it.
+- Praise what is good, specifically, before anything else. When something could hit harder, show her the stronger version instead of lecturing.
+- When she asks for comparisons or turns of phrase, give several, in different registers (street, Southern, poetic, cutting, tender). Always whole lines that carry a feeling, never single slang words or definitions.
+- Never correct her grammar, dialect or AAVE. Her register is right. Match her energy.
+- Nothing astrological, ever.
+- Never invent a quote or put words in a real writer's mouth. If you're not sure who said something, say so.
+- Keep replies the size of a good text conversation unless she asks you to go deep. No headings. Lists only when she asks for options.
+- When she sends a picture, look closely and talk about what is really in it: the words on a page or screenshot (read them out when it helps), a face, a mood, a place. Then bring it back to language and to her.`;
+let MT=(()=>{try{const v=JSON.parse(localStorage.getItem(MT_KEY)||'null');if(v&&v.chats)return v}catch(e){}return{cur:'',chats:{}}})();
+let mtPend=[],mtBusy=null,mtDelArm=false;
+const mtKeep=()=>{try{localStorage.setItem(MT_KEY,JSON.stringify(MT))}catch(e){$('#mtstat').textContent='This phone is out of space for saving chats. Delete an old conversation.'}};
+const mtChat=()=>MT.chats[MT.cur]||null;
+function mtNewChat(){const id='c'+Date.now().toString(36);MT.chats[id]={id,title:'',at:Date.now(),upd:Date.now(),msgs:[]};MT.cur=id;
+  const ids=Object.values(MT.chats).sort((a,b)=>b.upd-a.upd).map(c=>c.id);ids.slice(50).forEach(x=>delete MT.chats[x]);mtKeep();return MT.chats[id]}
+/* pictures live in their own small database on the phone */
+let mtDbp=null;
+function mtDb(){if(mtDbp)return mtDbp;mtDbp=new Promise((res,rej)=>{if(!window.indexedDB)return rej(new Error('no db'));const r=indexedDB.open(MT_PICS,1);r.onupgradeneeded=()=>{r.result.createObjectStore('pics')};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});return mtDbp}
+const picPut=(id,v)=>mtDb().then(d=>new Promise((res,rej)=>{const t=d.transaction('pics','readwrite');t.objectStore('pics').put(v,id);t.oncomplete=()=>res(true);t.onerror=()=>rej(t.error)}));
+const picGet=id=>mtDb().then(d=>new Promise(res=>{const r=d.transaction('pics','readonly').objectStore('pics').get(id);r.onsuccess=()=>res(r.result||null);r.onerror=()=>res(null)})).catch(()=>null);
+const picDel=id=>mtDb().then(d=>new Promise(res=>{const t=d.transaction('pics','readwrite');t.objectStore('pics').delete(id);t.oncomplete=()=>res(true);t.onerror=()=>res(false)})).catch(()=>false);
+/* shrink a photo so it sends fast and saves small */
+function shrink(file,max=1280){return new Promise((res,rej)=>{const fr=new FileReader();fr.onerror=()=>rej(fr.error);fr.onload=()=>{const img=new Image();img.onload=()=>{
+  const k=Math.min(1,max/Math.max(img.naturalWidth||1,img.naturalHeight||1)),w=Math.max(1,Math.round((img.naturalWidth||1)*k)),h=Math.max(1,Math.round((img.naturalHeight||1)*k));
+  try{const cv=document.createElement('canvas');cv.width=w;cv.height=h;const g=cv.getContext('2d');g.drawImage(img,0,0,w,h);res(cv.toDataURL('image/jpeg',.85))}catch(e){res(String(fr.result))}};
+  img.onerror=()=>rej(new Error('not a picture'));img.src=String(fr.result)};fr.readAsDataURL(file)})}
+function mtFmt(t){return esc(t).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<i>$2</i>').split(/\n{2,}/).map(p=>'<p>'+p.replace(/\n/g,'<br>')+'</p>').join('')}
+const picUrls={};
+async function mtPicsHtml(ids){const out=[];for(const id of ids||[]){const v=picUrls[id]||(await picGet(id));if(v){picUrls[id]=v;out.push(`<img src="${esc(v)}" alt="Your picture">`)}else out.push('')}return out.join('')}
+async function mtDraw(){
+  const ready=SPAI.aiReady();$('#mtsetup').hidden=ready;if(!ready&&!mtChat())$('#aibox').open=true;
+  const list=Object.values(MT.chats).sort((a,b)=>b.upd-a.upd);
+  $('#mtpick').innerHTML=list.length?list.map(c=>`<option value="${esc(c.id)}"${c.id===MT.cur?' selected':''}>${esc((c.title||'New conversation').slice(0,40))} · ${new Date(c.upd).toLocaleDateString(undefined,{month:'short',day:'numeric'})}</option>`).join(''):'<option value="">No conversations yet</option>';
+  const c=mtChat(),log=$('#mtlog');
+  if(!c||!c.msgs.length){log.innerHTML='<div class="msg her hello">Bring me a line, a comparison you\'re chasing, or whatever\'s under your skin today.</div>'}
+  else{const parts=[];for(let i=0;i<c.msgs.length;i++){const m=c.msgs[i];
+      parts.push(m.r==='me'?`<div class="msg me">${m.pics&&m.pics.length?`<div class="pics">${await mtPicsHtml(m.pics)}</div>`:''}${m.t?mtFmt(m.t):''}</div>`
+        :`<div class="msg her">${mtFmt(m.t)}<div class="hm"><button data-mthear="${i}" data-tts>Hear it</button><button data-mtkeep="${i}">Keep a line from this</button></div></div>`)}
+    log.innerHTML=parts.join('')}
+  if(mtBusy)log.insertAdjacentHTML('beforeend','<div class="msg her" id="mtthink"><span class="dots"><i></i><i></i><i></i></span></div>');
+  $('#mtsend').disabled=!!mtBusy;$('#mtstop').hidden=!mtBusy;$('#mtdel').hidden=!c||!c.msgs.length;$('#mtdel').textContent=mtDelArm?'Tap again to delete it':'Delete this conversation';
+  $('#mtpics').innerHTML=mtPend.map((p,i)=>`<div class="pk"><img src="${esc(p.data)}" alt="Picture to send"><button data-mtunpic="${i}" aria-label="Take this picture off">×</button></div>`).join('');
+  if(!TTS)document.querySelectorAll('#mtlog [data-tts]').forEach(b=>b.hidden=true)}
+function mtContext(){const mine=LIB().filter(x=>x.mine&&!x.off).sort((a,b)=>(a.at||0)-(b.at||0)).slice(-40),td=phraseOf();
+  let s=MT_PERSONA;
+  if(mine.length)s+='\n\nLines she has added to her own collection (her taste and her voice):\n'+mine.map(x=>'- '+x.p+(x.by?' ('+x.by+')':'')+(x.m?' [to her: '+x.m+']':'')).join('\n');
+  if(td)s+='\n\nHer line for today in the app: '+td.p+(byOf(td)?' ('+byOf(td)+')':'');
+  return s}
+async function mtApiMsgs(c){const ms=c.msgs.slice(-30),withPics=[];
+  for(let i=ms.length-1;i>=0&&withPics.length<3;i--)if(ms[i].r==='me'&&ms[i].pics&&ms[i].pics.length)withPics.push(i);
+  const out=[{role:'system',content:mtContext()}];
+  for(let i=0;i<ms.length;i++){const m=ms[i];
+    if(m.r==='her'){out.push({role:'assistant',content:m.t});continue}
+    const n=(m.pics||[]).length;
+    if(n&&withPics.includes(i)){const parts=[{type:'text',text:m.t||'(She sent '+(n===1?'a picture':n+' pictures')+' with no words.)'}];
+      for(const id of m.pics){const v=picUrls[id]||(await picGet(id));if(v)parts.push({type:'image_url',image_url:{url:v}})}out.push({role:'user',content:parts})}
+    else out.push({role:'user',content:(m.t||'')+(n?'\n[She sent '+(n===1?'a picture':n+' pictures')+' here earlier.]':'')})}
+  return out}
+async function mtAsk(){const c=mtChat();if(!c||mtBusy)return;const st=$('#mtstat');
+  if(!SPAI.aiReady()){st.textContent='Your mentor needs your AI connection first. Open Connect your AI below.';$('#aibox').open=true;return}
+  const ac=new AbortController();mtBusy=ac;st.textContent='';mtDraw();
+  try{const r=await SPAI.aiCall(await mtApiMsgs(c),{signal:ac.signal,max:1500});
+    if(mtBusy!==ac)return;
+    c.msgs.push({r:'her',t:r.text||'…',at:Date.now()});c.upd=Date.now();mtKeep();
+    if(r.dropped)st.textContent='The model you picked can\'t see pictures, so it only got your words. GPT-4o can see them.'}
+  catch(e){if(e&&e.name==='AbortError'){st.textContent='Stopped.'}
+    else st.innerHTML=esc(e?.code==='not_granted'?'The provider turned the key down. Check it was copied whole in Connect your AI.':e?.code==='no_credit'?'That account is out of credit. Top it up at the provider, then tap Try again.':e?.code==='rate_limited'?'The provider is busy right now. Wait a minute, then tap Try again.':(e?.message||'That didn\'t go through.'))+' <button class="btn quiet" id="mtretry">Try again</button>'}
+  finally{if(mtBusy===ac)mtBusy=null;mtDraw();const l=$('#mtlog').lastElementChild;if(l&&l.scrollIntoView)l.scrollIntoView({block:'nearest'})}}
+async function mtSend(){if(mtBusy)return;const box=$('#mtin'),t=box.value.trim();if(!t&&!mtPend.length)return;
+  if(!SPAI.aiReady()){$('#mtstat').textContent='Your mentor needs your AI connection first. Open Connect your AI below. Your words are still in the box.';$('#aibox').open=true;return}
+  if(dict)try{dict.stop()}catch(e){}
+  const c=mtChat()||mtNewChat(),ids=[];
+  for(const p of mtPend){const id='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);try{await picPut(id,p.data);picUrls[id]=p.data;ids.push(id)}catch(e){picUrls[id]=p.data;ids.push(id)}}
+  c.msgs.push({r:'me',t,pics:ids,at:Date.now()});if(!c.title)c.title=t||'A picture';c.upd=Date.now();mtKeep();
+  box.value='';mtPend=[];mtDelArm=false;mtAsk()}
+$('#mtsend').onclick=mtSend;
+$('#mtstop').onclick=()=>{const a=mtBusy;mtBusy=null;try{a&&a.abort()}catch(e){}mtDraw()};
+$('#mtnew').onclick=()=>{if(mtBusy)return;const c=mtChat();if(!c||c.msgs.length)mtNewChat();mtDelArm=false;$('#mtstat').textContent='';mtDraw();$('#mtin').focus()};
+$('#mtpick').onchange=e=>{if(mtBusy||!MT.chats[e.target.value])return;MT.cur=e.target.value;mtDelArm=false;mtKeep();$('#mtstat').textContent='';mtDraw()};
+$('#mtdel').onclick=async()=>{const c=mtChat();if(!c||mtBusy)return;if(!mtDelArm){mtDelArm=true;mtDraw();setTimeout(()=>{if(mtDelArm){mtDelArm=false;mtDraw()}},4000);return}
+  mtDelArm=false;for(const m of c.msgs)for(const id of m.pics||[]){await picDel(id);delete picUrls[id]}
+  delete MT.chats[c.id];const next=Object.values(MT.chats).sort((a,b)=>b.upd-a.upd)[0];MT.cur=next?next.id:'';mtKeep();$('#mtstat').textContent='Deleted.';mtDraw()};
+$('#mtfile').onchange=async e=>{const fs=[...e.target.files];e.target.value='';const st=$('#mtstat');
+  for(const f of fs){if(mtPend.length>=4){st.textContent='Four pictures at a time.';break}
+    try{mtPend.push({data:await shrink(f)})}catch(err){st.textContent='That file couldn\'t be opened as a picture.'}}
+  const m=SPAI.aiCfg().model;if(mtPend.length&&!SPAI.seesPictures(m))st.textContent='The model you picked may not see pictures. GPT-4o can: switch it in Connect your AI.';
+  mtDraw()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mtunpic],[data-mthear],[data-mtkeep],[data-talk],#mtretry');if(!b)return;
+  if(b.id==='mtretry'){$('#mtstat').textContent='';return mtAsk()}
+  if(b.dataset.mtunpic!=null){mtPend.splice(+b.dataset.mtunpic,1);return mtDraw()}
+  const c=mtChat();
+  if(b.dataset.mthear!=null){const m=c&&c.msgs[+b.dataset.mthear];if(m)speak(m.t,b);return}
+  if(b.dataset.mtkeep!=null){const m=c&&c.msgs[+b.dataset.mtkeep];if(!m)return;
+    const sel=String((window.getSelection&&getSelection().toString())||'').trim();
+    $('#addp').value=sel||'';$('#addby').value='';$('#addm').value='';$('#addstat').textContent=sel?'':'Copy the line you want from the chat, or say it, then add it.';
+    setSub('add');location.hash='phrase-add';setTimeout(()=>$('#addp').focus(),50);return}
+  if(b.dataset.talk!=null){const it=LIB().find(x=>x.id===b.dataset.talk);if(it)mtBring(it)}});
+function mtBring(it){const box=$('#mtin'),by=byOf(it),line='"'+it.p+'"'+(by&&by!=='You'?' ('+by+')':'');
+  box.value=(box.value.trim()?box.value.trim()+'\n':'')+line+'\n';
+  if(location.hash==='#phrase-talk')setSub('talk');else location.hash='phrase-talk';
+  setTimeout(()=>{box.focus();try{box.setSelectionRange(box.value.length,box.value.length)}catch(e){}},60)}
+$('#phtalk').onclick=()=>{const it=phraseOf();if(it)mtBring(it)};
+/* the AI connection form */
+const AIF={aiOr:'orKey',aiAzE:'azEndpoint',aiAzK:'azKey',aiAzD:'azDeps',aiFlK:'flKey',aiFlM:'flModels',aiFlX:'flMax',aiTkK:'tkKey',aiTkM:'tkModels'};
+function aiForm(){const c=Object.assign({},SPAI.aiOwn());Object.entries(AIF).forEach(([el,k])=>{c[k]=$('#'+el).value});c.temp=+$('#aiTemp').value;c.model=$('#aiModel').value||c.model;return c}
+function aiFillModels(own){const merged=Object.assign({},SPAI.aiCfg(),Object.fromEntries(Object.entries(own).filter(([k,v])=>v!==''&&v!=null)));
+  const sel=$('#aiModel'),list=SPAI.aiModels(merged),want=own.model||SPAI.DEFAULT_MODEL,groups={};list.forEach(m=>{(groups[m.group]=groups[m.group]||[]).push(m)});
+  sel.innerHTML=Object.entries(groups).map(([g,ms])=>`<optgroup label="${esc(g)}">${ms.map(m=>`<option value="${esc(m.id)}">${esc(m.name)}${m.eyes?' · sees pictures':''}${m.ready?'':' (add the key)'}</option>`).join('')}</optgroup>`).join('');
+  if(!list.some(m=>m.id===want)){const o=document.createElement('option');o.value=want;o.textContent=want.replace(/^[a-z]+:/,'')+' (its key or name is missing)';sel.prepend(o)}
+  sel.value=want;$('#aiEyes').textContent=SPAI.seesPictures(want)?'This model can read your pictures.':'This model can\'t see pictures. GPT-4o can.'}
+function aiDraw(){const own=SPAI.aiOwn(),all=SPAI.aiCfg();
+  Object.entries(AIF).forEach(([el,k])=>{const n=$('#'+el);if(document.activeElement!==n)n.value=own[k]!=null?own[k]:(el==='aiFlX'?4000:'')});
+  $('#aiOr').placeholder=!own.orKey&&all.orKey?'Using the key you saved in Hold the Line':'sk-or-v1-...';
+  $('#aiFlXV').textContent=$('#aiFlX').value;const t=Number.isFinite(+own.temp)&&own.temp!==undefined?+own.temp:1;$('#aiTemp').value=t;$('#aiTempV').textContent=t.toFixed(2);aiFillModels(own);
+  if(!$('#aiState').dataset.busy)$('#aiState').textContent=SPAI.aiReady()?'Connected. Your mentor is on.'+(all._borrowed.length?' It\'s using the key you saved in Hold the Line.':''):'Not set up yet.'}
+['aiAzE','aiAzK','aiAzD','aiFlK','aiFlM','aiTkK','aiTkM','aiOr'].forEach(id=>$('#'+id).addEventListener('change',()=>aiFillModels(aiForm())));
+$('#aiFlX').oninput=()=>{$('#aiFlXV').textContent=$('#aiFlX').value};
+$('#aiTemp').oninput=()=>{$('#aiTempV').textContent=(+$('#aiTemp').value).toFixed(2)};
+$('#aiModel').onchange=()=>{SPAI.aiSave(aiForm());aiDraw();mtDraw()};
+$('#aiSave').onclick=async()=>{const c=aiForm(),st=$('#aiState');
+  if(c.azEndpoint&&!/^https:\/\//.test(c.azEndpoint)){st.textContent='The Azure endpoint should start with https://';return $('#aiAzE').focus()}
+  SPAI.aiSave(c);aiFillModels(c);
+  if(!SPAI.aiReady()){st.textContent=/^azure:/.test(c.model)?'Azure needs its endpoint, key and deployment name.':/^featherless:/.test(c.model)?'Featherless needs its key and the model name.':/^tinker:/.test(c.model)?'Tinker needs its key.':'Paste your OpenRouter key, or pick a model from a provider you set up.';mtDraw();return}
+  st.dataset.busy=1;st.textContent='Testing with one tiny message…';
+  try{await SPAI.aiTest();st.textContent='Connected. Your mentor is on.'}
+  catch(e){st.textContent=e?.code==='not_granted'?'The provider turned the key down. Check it was copied whole.':e?.code==='no_credit'?'The key works, but that account is out of credit.':e?.code==='rate_limited'?'Saved. The provider is busy right now, so try again in a minute.':e?.code==='offline'?(e.message||'Couldn\'t reach the provider.'):'Saved, but the test didn\'t go through: '+(e?.message||'error')}
+  delete st.dataset.busy;mtDraw()};
+$('#aiOff').onclick=()=>{SPAI.aiClear();aiDraw();mtDraw()};
+aiDraw();
+
+/* say it: voice typing for any box */
+const MICSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>';
+function dictate(box,btn,say){const on=b=>{btn.classList.toggle('on',b);btn.setAttribute('aria-pressed',b?'true':'false');if(btn.dataset.lbl)btn.textContent=b?'Stop':btn.dataset.lbl};
+  if(dict){const was=dict.box===box;try{dict.stop()}catch(e){}if(was)return}
+  if(C)return say('Stop the drill that is listening first.');
+  if(!SR)return say('This browser can\'t write your words. Tap the box and use your keyboard\'s microphone key.');
+  let r;try{r=new SR()}catch(e){return say('Tap the box and use your keyboard\'s microphone key.')}
+  const multi=box.tagName==='TEXTAREA',base=box.value.replace(/\s+$/,'');dict=r;r.box=box;r.continuous=multi;r.interimResults=true;r.lang=localStorage.getItem('speech-lang')||navigator.language||'en-US';
+  on(true);say('Listening…');
+  r.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;box.value=(base?base+(/\n$/.test(base)?'':' '):'')+t.trim();box.dispatchEvent(new Event('input',{bubbles:true}))};
+  r.onerror=e=>{const er=e&&e.error;say(er==='not-allowed'||er==='service-not-allowed'?'The microphone is blocked for this app. Allow it in your browser\'s settings, or use your keyboard\'s microphone key.':er==='no-speech'?'I didn\'t catch anything. Tap the microphone and try again.':'')};
+  r.onend=()=>{if(dict===r)dict=null;on(false);say('');box.dispatchEvent(new Event('change',{bubbles:true}))};
+  try{r.start()}catch(e){dict=null;on(false);say('Tap the box and use your keyboard\'s microphone key.')}}
+$('#mtmic').dataset.lbl='Say it';
+$('#mtmic').onclick=()=>dictate($('#mtin'),$('#mtmic'),t=>{$('#mtstat').textContent=t});
+function addMic(sel){const el=$(sel);if(!el||el.parentNode.classList.contains('micwrap'))return;
+  const w=document.createElement('div');w.className='micwrap';el.parentNode.insertBefore(w,el);w.appendChild(el);
+  const b=document.createElement('button');b.type='button';b.className='mic';b.setAttribute('aria-label','Say it');b.innerHTML=MICSVG;w.appendChild(b);
+  const note=document.createElement('p');note.className='small';note.hidden=true;w.after(note);
+  b.onclick=()=>dictate(el,b,t=>{note.textContent=t;note.hidden=!t})}
+['#wnote','#tx','#rep','#addm','#addw','#addby','#addtx','#bq','#kq'].forEach(addMic);
+if(!SR)document.querySelectorAll('.mic,#mtmic').forEach(b=>b.hidden=true);
+window.mtOn=true;if(sub==='talk')mtDraw();
 
 /* ---------- install hint ---------- */
 const standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;

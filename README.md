@@ -40,3 +40,12 @@ A tab of its own. Every line in the library is sorted into the moments you'd rea
 
 ## Add yours, and Hear it
 The **Add yours** tab (inside Gestalts) is where your own lines go: pick Gestalt, Phrase, Insult or Quote, type the line or tap **Say it** and talk it in, add what it means if you like, and save. **Hear it** reads a line aloud with the voices already on your phone (free, no account); choose the voice and speed under "The reading voice". Every line in Gestalts, the Book and today's line has its own Hear it button. Your lines can be changed or removed from the Yours list, and they go into backups like everything else.
+
+## Your mentor, pictures and Say it everywhere
+
+- **Gestalts → Your mentor:** someone to talk lines through with. Witty, with real emotional depth, there for comparisons, turns of phrase and what a line stirs in you. Every line in Gestalts, the Book and today's line has a **Talk about it** button that brings it into the chat. Conversations save on this phone; New conversation starts fresh, and the list keeps the earlier ones.
+- **Pictures:** tap **Add a picture** in the mentor chat (a page, a screenshot, a note). It's shrunk on the phone and sent with your words, so the mentor can read it. GPT-4o is the starting model because it can see pictures.
+- **Say it:** a microphone on every box you type in, including searches. Tap it, talk, tap again to stop.
+- **Connecting the AI:** the same way as Hold the Line and Bloodink. Open **Connect your AI** at the bottom of the mentor page, paste your OpenRouter key (or set up Azure, Featherless or Tinker) and press Save and test. If you already saved a key in Hold the Line in the same browser, this app uses it. Keys stay on the phone only: they aren't in this code and they don't go into backups. Each reply is billed by the provider you picked.
+
+`ai.js` holds the AI connection.
