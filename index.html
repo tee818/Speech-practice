@@ -182,6 +182,7 @@ nav a{font-size:11.5px}
 .bank .it{background:var(--panel);border-radius:16px;padding:12px 14px}
 .bank .it b{font:600 22px/1.15 var(--serif);color:var(--acc)}
 .bank .it p{margin:4px 0;font-size:15px}
+.bank .it a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 .bank .it .n{color:var(--soft);font-size:13px}
 .search{width:100%;min-height:48px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--deep);font-size:16px;margin-top:8px}
 .phr.long{font-size:clamp(24px,6vw,34px);line-height:1.2}
@@ -510,6 +511,11 @@ nav{background:rgba(18,9,13,.86);-webkit-backdrop-filter:blur(14px);backdrop-fil
     <div class="bank" id="flist"></div>
   </div>
 
+  <div class="sub" id="ph-poets">
+    <p class="mute" style="margin-top:0">Li-Young Lee and Ocean Vuong, free to read. Open a poem, find the line that catches in you, then bring it home: the poet's name is already filled in.</p>
+    <div id="polist"></div>
+  </div>
+
   <div class="sub" id="ph-bank">
     <div class="row" style="margin-top:0"><button class="btn main" id="goadd">Add your own</button></div>
     <input class="search" id="bq" type="search" placeholder="Search lines, writers or feelings">
@@ -564,6 +570,7 @@ nav{background:rgba(18,9,13,.86);-webkit-backdrop-filter:blur(14px);backdrop-fil
 <script src="phrases.js?v=6"></script>
 <script src="book.js?v=2"></script>
 <script src="feelings.js?v=1"></script>
+<script src="poets.js?v=1"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -897,7 +904,7 @@ const FLAT=[['I care about you a lot.','devotion'],['You matter to me more than 
   ['This moment is beautiful.','wonder'],['I am amazed by you.','wonder'],
   ['I feel alone, even around people.','solitude'],['I need some time by myself.','solitude'],
   ['I came through it changed.','rebirth'],['I am starting over.','rebirth']];
-const SUBS=[['today','Line loaded'],['shift','Say it hotter'],['games','Games'],['bank','Gestalts'],['feel','Feeling words'],['talk','Your mentor'],['add','Add yours']];
+const SUBS=[['today','Line loaded'],['shift','Say it hotter'],['games','Games'],['bank','Gestalts'],['feel','Feeling words'],['poets','Lee and Vuong'],['talk','Your mentor'],['add','Add yours']];
 const GAMES=[['finish','Finish the line','Finish'],['plain','Say it hotter','Hotter'],['feel','Feeling to line','Feeling'],['rapid','Rapid heat','Rapid']];
 const GHOW={finish:'You get the start of a line. Say the whole thing, then say why it lands. Tap Had it or Pass.',
   plain:'A flat sentence comes up with two lines from your Gestalts. Say it with heat, the way it really feels. Tap Had it when yours lands.',
@@ -919,7 +926,7 @@ const byOf=x=>x.by||(x.mine?'You':'');
 const phBusy=()=>!!(T&&String(T.view).startsWith('ph-'))||starting;
 function setSub(x){if(SUBS.some(s=>s[0]===x))sub=x;drawSub()}
 function drawSub(){$('#phsub').innerHTML=SUBS.map(([k,l])=>`<button data-sub="${k}" class="${k===sub?'cur':''}">${l}</button>`).join('');
-  SUBS.forEach(([k])=>$('#ph-'+k).classList.toggle('on',k===sub));if(sub==='bank')renderBank();if(sub==='feel'&&window.fOn)renderFeel();if(sub==='add')renderMine();if(sub==='talk'&&window.mtOn)mtDraw()}
+  SUBS.forEach(([k])=>$('#ph-'+k).classList.toggle('on',k===sub));if(sub==='bank')renderBank();if(sub==='feel'&&window.fOn)renderFeel();if(sub==='poets')drawPoets();if(sub==='add')renderMine();if(sub==='talk'&&window.mtOn)mtDraw()}
 $('#phsub').addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(!b||phBusy())return;sub=b.dataset.sub;drawSub()});
 
 /* line loaded */
@@ -1041,13 +1048,27 @@ function renderMine(){const M=MINE().sort((a,b)=>b.at-a.at),cnt=k=>M.filter(x=>(
   $('#mineh').textContent='Yours'+(M.length?' · '+M.length:'');
   $('#mkind').innerHTML=M.length?[['','All',M.length]].concat(GKINDS.map(([k,,pl])=>[k,pl,cnt(k)]).filter(x=>x[2])).map(([k,l,n])=>`<button data-mk="${k}" class="${k===mKind?'cur':''}">${l} ${n}</button>`).join(''):'';
   const xs=M.filter(x=>!mKind||(x.k||'')===mKind);
-  $('#mlist').innerHTML=xs.map(x=>`<div class="it"><b class="${x.s==='deep'?'deep':''}">${x.k?`<span class="kind">${esc(kindName(x.k))}</span><br>`:''}${esc(x.p)}</b>${x.by?`<p class="n">${esc(x.by)}</p>`:''}${x.m?`<p><span class="small">What it means</span><br>${esc(x.m)}</p>`:''}${x.w?`<p>When you'd say it: ${esc(x.w)}</p>`:''}<div class="tags">${(x.t||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="row"><button class="btn hear" data-hear="${esc(x.id)}" data-tts>Hear it</button><button class="btn quiet" data-talk="${esc(x.id)}">Talk about it</button><button class="btn quiet" data-copy="${esc(x.id)}">Copy</button><button class="btn quiet" data-edit="${esc(x.id)}">Change</button><button class="btn quiet" data-mload="${esc(x.id)}">Make this today's line</button><button class="btn quiet" data-moff="${esc(x.id)}">${bDel===x.id?'Remove for good?':'Remove'}</button></div></div>`).join('')||'<p class="small">Nothing here yet. Your first one goes in above.</p>';
+  $('#mlist').innerHTML=xs.map(x=>`<div class="it"><b class="${x.s==='deep'?'deep':''}">${x.k?`<span class="kind">${esc(kindName(x.k))}</span><br>`:''}${esc(x.p)}</b>${x.by?`<p class="n">${esc(x.by)}</p>`:''}${x.m?`<p><span class="small">What it means</span><br>${esc(x.m)}</p>`:''}${x.w?`<p>When you'd say it: ${esc(x.w)}</p>`:''}<div class="tags">${(x.t||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="row"><button class="btn hear" data-hear="${esc(x.id)}" data-tts>Hear it</button><button class="btn quiet" data-talk="${esc(x.id)}">Talk about it</button><button class="btn quiet" data-copy="${esc(x.id)}">Copy</button><button class="btn quiet" data-wsend="${esc(x.id)}">Send to my widget</button><button class="btn quiet" data-edit="${esc(x.id)}">Change</button><button class="btn quiet" data-mload="${esc(x.id)}">Make this today's line</button><button class="btn quiet" data-moff="${esc(x.id)}">${bDel===x.id?'Remove for good?':'Remove'}</button></div></div>`).join('')||'<p class="small">Nothing here yet. Your first one goes in above.</p>';
   ttsShow()}
 $('#mkind').addEventListener('click',e=>{const b=e.target.closest('[data-mk]');if(!b)return;mKind=b.dataset.mk;renderMine()});
 $('#mlist').addEventListener('click',e=>{const ed=e.target.closest('[data-edit]'),ld=e.target.closest('[data-mload]'),of=e.target.closest('[data-moff]');
   if(ed)return editLine(ed.dataset.edit);
   if(ld){if(phBusy())return;const it=LIB().find(x=>x.id===ld.dataset.mload);if(!it)return;curPh=null;$('#phtext').value='';$('#phplay').replaceChildren();sub='today';drawSub();saveDay({phrase:it.p});window.scrollTo(0,0);return}
   if(of){const id=of.dataset.moff;if(bDel!==id){bDel=id;renderMine();return}bDel=null;if(editId===id)clearAdd();saveLib(Object.assign(S.lib[id],{off:true}));shItem=null;render()}});
+
+/* the Lee and Vuong shelf: links to read, and the add form with the poet filled in */
+function drawPoets(){const el=$('#polist');if(!el||el.dataset.on||!window.POETS)return;el.dataset.on='1';
+  el.innerHTML=window.POETS.map(([who,about,xs],i)=>`<h3>${esc(who)}</h3><p class="mute">${esc(about)}</p><div class="bank">${xs.map(([kind,t,at,url,n],j)=>`<div class="it"><b class="deep">${esc(t)}</b><p class="n">${esc(kind)} · ${esc(at)}</p><p>${esc(n)}</p><div class="row"><a class="btn quiet" href="${esc(url)}" target="_blank" rel="noopener">Read it</a><button class="btn quiet" data-poadd="${i}.${j}">Add a line from it</button></div></div>`).join('')}</div>`).join('')}
+$('#polist').addEventListener('click',e=>{const b=e.target.closest('[data-poadd]');if(!b||phBusy())return;const [i,j]=b.dataset.poadd.split('.'),P=window.POETS[i],x=P[2][j];
+  if(editId)clearAdd();addK='quote';drawAddTags();$('#addby').value=P[0]+', '+x[1];$('#addstat').textContent='';
+  sub='add';drawSub();try{$('#addhd').scrollIntoView({block:'start'})}catch(err){}
+  setTimeout(()=>$('#addp').focus({preventScroll:true}),50)});
+
+/* a line of yours, out to the Daily Epigraph widget through the phone's share sheet */
+$('#mlist').addEventListener('click',async e=>{const b=e.target.closest('[data-wsend]');if(!b)return;const l=S.lib[b.dataset.wsend];if(!l)return;
+  const text=l.p+(l.by?' — '+l.by:'');
+  if(!navigator.share)return copyText(text,b);
+  try{await navigator.share({text})}catch(err){if(!err||err.name!=='AbortError')copyText(text,b)}});
 
 /* typing by voice, for the add form (words only, nothing recorded) */
 let dict=null;
