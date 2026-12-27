@@ -71,5 +71,5 @@ The **Add yours** tab (inside Gestalts) is where your own lines go: pick Gestalt
 
 ## Lee and Vuong, and the daily widget
 
-- Gestalts has a Lee and Vuong tab: poems and interviews by Li-Young Lee and Ocean Vuong that are free to read on pages with the right to share them. Their poems are in copyright, so no lines are copied into the app. **Read it** opens the page; **Add a line from it** opens Add yours with the poet and title filled in. The list lives in `poets.js`; new finds go at the end of a poet's list.
+- Gestalts has a Lee and Vuong tab: poems and interviews by Li-Young Lee and Ocean Vuong that are free to read on pages with the right to share them. Their poems are in copyright, so no lines from the poems are copied into the app. What they said aloud in interviews is in the library (`phrases.js`, at the end), a few short quotes from any one interview, each with where it was said. **Read it** opens the page; **Add a line from it** opens Add yours with the poet and title filled in. The list lives in `poets.js`; new finds go at the end of a poet's list.
 - **Send to my widget**, on each line in Yours, hands the line to the phone's share sheet so it can go to the Daily Epigraph widget. The widget reads the deep lines in `phrases.js` from the live site, so keep that file's name and format.

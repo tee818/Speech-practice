@@ -775,6 +775,66 @@ It's as easy to catch a cold in a King's castle as in a shepherd's hut. | Irish 
 It is the place below that is meant for you, you devil. | Irish curse (Irish Times) | L | menace, fury | when someone is truly wicked
 More than you can shake a stick at. | Southern grandma saying (Yahoo) | L | swagger, wit | when there's plenty
 Too many cooks spoil the gravy. | Southern grandma saying (Yahoo) | L | wit, judgment | when too many people are involved
+The poem is an altar. This altar, traditionally, is the place a human being makes exchanges with the divine realms: the dead, the upper worlds, the lower worlds. | Li-Young Lee, in Tricycle | D | devotion, wonder, faith
+There is an inner room in me, and I think my mother either helped me build that room, or I inherited it from her. | Li-Young Lee, in Tricycle | D | solitude, tenderness
+I never knew if I was trying to win my mother's heart or God's when I wrote poems. | Li-Young Lee, in Tricycle | D | devotion, longing
+You know, I think I was kidnapped by poetry. | Li-Young Lee, on Tricycle's podcast | D | surrender, wonder
+So by the end of our lives, we're able to read the meaning of our lives, but there's no life left. | Li-Young Lee, on Tricycle's podcast | D | grief, ache
+When we make verbal meaning, we use the dying breath. | Li-Young Lee, with Tina Chang, poets.org | D | ache, wonder
+As we die, the meaning of our life gets disclosed. | Li-Young Lee, with Tina Chang, poets.org | D | grief, wonder
+I think poetry is the mind of God. | Li-Young Lee, in the Los Angeles Review of Books | D | wonder, faith
+But I'm this mortal, temporal human being bound in a body. How is it I'm surrounded by all these things that I recognize as infinite and eternal? | Li-Young Lee, in the Los Angeles Review of Books | D | wonder, ache
+I just wanted to go to a deeper understanding, a deeper music, deeper arguments with God, deeper encounters with God. | Li-Young Lee, in Poets & Writers | D | hunger, devotion
+We use the voice to make the silence more present. | Li-Young Lee, in The Sun | D | solitude, wonder
+I feel that God is a mystery, but it's the only subject for me, because I sense that God is our deepest identity. | Li-Young Lee, in The Sun | D | faith, devotion
+I'm just trying to pay attention to the heart that's afraid, that's jubilant, sad, happy, clapping, singing, grieving. It seems to me that it's all the same heart. | Li-Young Lee, in Rattle | D | tenderness, ache
+All that's left for me is to break the oil over his feet. All that's left are love songs to God. | Li-Young Lee, at The Rabbit Room | D | devotion, surrender
+Everything is saturated with God. | Li-Young Lee, in Image | D | wonder, faith
+My whole life will be a question. I will be a question mark. | Li-Young Lee, in Image | D | wonder, surrender
+The deepest possible silence is the silence of God. | Li-Young Lee, in The Writer's Chronicle | D | solitude, faith
+The thing that obsesses me is always beyond language. Language is almost an inconvenience. | Li-Young Lee, in The Writer's Chronicle | D | longing, hunger
+As creativity, desire is redeemed. As consumption, desire is debased. | Li-Young Lee, in World Literature Today | D | hunger, judgment
+We are the lamp that we see by. | Li-Young Lee, in The Missouri Review | D | wonder, pride
+When he died he took part of me with him, and part of me lives there among the dead. | Li-Young Lee, in The Missouri Review | D | grief, longing
+I feel eternally that I am a guest and a stranger. | Li-Young Lee, in The Missouri Review | D | solitude, longing
+I want to write with a daemon hand and a Christ-like heart. | Li-Young Lee, in Electric Literature | D | hunger, devotion
+All of my poems are a dialogue between lover and beloved. | Li-Young Lee, in Electric Literature | D | devotion, tenderness
+Before you fall in love, before you find somebody who loves you, you're isolated, and terrified, and lonely. | Li-Young Lee, at Literary Arts, Portland | D | solitude, longing
+Sometimes I feel my whole life has been distracted by contemplating eternity, death, and God. | Li-Young Lee, in Sixtysix | D | wonder, wit
+Poetry is language in extremis. | Li-Young Lee, in Sixtysix | D | ache, hunger
+There's something backward about me: I assume the spirit; I question the material. | Li-Young Lee, in Books & Culture | D | faith, wit
+The body is the ultimate witness to love. | Ocean Vuong, on On Being | D | devotion, tenderness
+But I think the future is actually in your mouth. | Ocean Vuong, on On Being | D | freedom, wonder
+It's the wound that I am told will never heal. | Ocean Vuong, on Fresh Air | D | grief
+You know, in a way, language is a wheel. It comes back to us. | Ocean Vuong, on Fresh Air | D | wonder
+She left me her thinking, and I find myself thinking the way she did. | Ocean Vuong, on Fresh Air | D | grief, tenderness
+There's a fountain in us, and it's always moving, and the work just captures it in time. | Ocean Vuong, on Fresh Air | D | wonder, freedom
+Beauty becomes a medicinal response to the ugliness, and it doesn't erase the ugliness at all. | Ocean Vuong, on Wild Card | D | ache, rebirth
+The body becomes the record of memory. | Ocean Vuong, in Poets & Writers | D | ache, grief
+If you keep enriching a plot of soil, even when you move away, something will grow. | Ocean Vuong, in Poets & Writers | D | faith, tenderness
+The way you touch someone, the pressure of the hand on the skin, that's language. | Ocean Vuong, in the Los Angeles Review of Books | D | tenderness, devotion
+For the Vietnamese, a lot of love is articulated through service. | Ocean Vuong, in the Los Angeles Review of Books | D | devotion, tenderness
+The line between desire and elimination, to me, can be so small. | Ocean Vuong, in The Paris Review | D | hunger, menace
+But these bodies do know joy, and they know it by acknowledging and honoring the tribulations they outlived. | Ocean Vuong, in The Paris Review | D | rebirth, pride
+My writing is my Buddhist practice, my Buddhist practice is my life, and my life is my art. | Ocean Vuong, in The White Review | D | devotion, faith
+I think that's very true to how we live: sometimes the feeling is much more than the world can support. | Ocean Vuong, in The White Review | D | ache, longing
+But death needs no vehicle. It is itself. | Ocean Vuong, on Tricycle's podcast | D | grief, solitude
+To me, to get close to the terror is to get close to the human, and that's the job. | Ocean Vuong, on Tricycle's podcast | D | defiance, tenderness
+This is a country filled with ghosts. | Ocean Vuong, on Tricycle's podcast | D | grief, menace
+The body in the present has always a chance at redemption. | Ocean Vuong, on Tricycle's podcast | D | rebirth, faith
+We are the archive. We are the library. | Ocean Vuong, on Tricycle's podcast | D | pride, wonder
+When I see a rose, it is my mother at her most powerful. | Ocean Vuong, in the Marginalia Review | D | devotion, grief
+She worshiped at the altar of language. | Ocean Vuong, on Emily Dickinson, in the Marginalia Review | D | devotion, faith
+Her death launched me deeper into the world. | Ocean Vuong, on Writers & Company | D | grief, rebirth
+Nobody survives by accident. Survival is a creative act. | Ocean Vuong, on Writers & Company | D | pride, defiance
+The challenge is, can you look at the world long enough to worship the potential of it? | Ocean Vuong, on NPR | D | wonder, devotion
+To be a mammal is to be born and to lose your mother. | Ocean Vuong, on Audible's blog | D | grief
+I think ultimately that's what reading is too: being very still while another world moves inside you. | Ocean Vuong, on Audible's blog | D | solitude, wonder
+The danger is that we go through our whole life talking, but never finding out who we are to one another. | Ocean Vuong, in The Creative Independent | D | longing, warning
+There is liberty in speaking, even if no one is going to hear it. | Ocean Vuong, in The Creative Independent | D | freedom, solitude
+Speech is like a spell. | Ocean Vuong, in The Adroit Journal | D | wonder, warning
+To be lost, then, is never to be wrong—but simply more. | Ocean Vuong, in Electric Literature | D | freedom, rebirth
+Survival is not a destination but a continual growth. | Ocean Vuong, at the Poetry Foundation | D | rebirth, pride
 `;
 const norm=s=>s.toLowerCase().replace(/\s+/g,' ').trim();
 const hid=s=>{let h=5381;for(const c of norm(s))h=((h<<5)+h+c.codePointAt(0))>>>0;return 's'+h.toString(36)};
